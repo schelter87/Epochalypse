@@ -362,6 +362,7 @@ table.out tr.src td { background: rgba(51,255,102,.06); }
         <option value="ms" data-i18n="kind.ms"></option>
         <option value="hex" data-i18n="kind.hex"></option>
         <option value="bin" data-i18n="kind.bin"></option>
+        <option value="beat" data-i18n="kind.beat"></option>
       </select>
       <label for="convPicker" data-i18n="conv.picker"></label>
       <input id="convPicker" type="datetime-local" step="1">
@@ -534,13 +535,14 @@ const I18N = {
     'conv.picker': 'Kalender',
     'conv.now': 'Jetzt',
     'conv.examples': 'Beispiele:',
-    'conv.hint': 'Datum: TT.MM.JJJJ hh:mm[:ss], JJJJ-MM-TT hh:mm[:ss] oder TT/MM/JJJJ. Ohne Zusatz gilt die Ortszeit deines Systems, mit „Z“, „UTC“ oder „+02:00“ die angegebene Zone. Hex- und Binärwerte werden als Unix-Sekunden gelesen (Präfix 0x bzw. 0b optional). Binär ohne 0b wird erkannt, wenn es in 8er-Gruppen mit Leerzeichen (z. B. „01111111 11111111 …“, wie in der Live-Anzeige) oder mit genau 32 bzw. 64 Ziffern geschrieben ist. Ganze Zahlen ab 100 Milliarden werden automatisch als Millisekunden erkannt.',
+    'conv.hint': 'Datum: TT.MM.JJJJ hh:mm[:ss], JJJJ-MM-TT hh:mm[:ss] oder TT/MM/JJJJ. Ohne Zusatz gilt die Ortszeit deines Systems, mit „Z“, „UTC“ oder „+02:00“ die angegebene Zone. Hex- und Binärwerte werden als Unix-Sekunden gelesen (Präfix 0x bzw. 0b optional). Binär ohne 0b wird erkannt, wenn es in 8er-Gruppen mit Leerzeichen (z. B. „01111111 11111111 …“, wie in der Live-Anzeige) oder mit genau 32 bzw. 64 Ziffern geschrieben ist. Swatch Internet Time: „@500“ oder „@500.25“ (0 bis 999.99), optional mit Datum davor („30.11.2026 @500“); das Datum gilt in Biel (UTC+1), ohne Datum wird das heutige Biel-Datum verwendet. Ganze Zahlen ab 100 Milliarden werden automatisch als Millisekunden erkannt.',
     'kind.auto': 'Automatisch erkennen',
     'kind.date': 'Datum / Uhrzeit',
     'kind.sec': 'Unix-Sekunden',
     'kind.ms': 'Unix-Millisekunden',
     'kind.hex': 'Hexadezimal (Sekunden)',
     'kind.bin': 'Binär (Sekunden)',
+    'kind.beat': 'Swatch Internet Time (.beat)',
     'conv.detected': (k) => `Erkannt als: ${k}`,
     'conv.binHint': (b) => `Meintest du Binär? → ${b}`,
     'out.sec': 'Unix-Sekunden',
@@ -558,6 +560,8 @@ const I18N = {
     'err.invalid': 'Eingabe nicht erkannt. Bitte Format prüfen oder oben auswählen.',
     'err.date': 'Ungültiges Datum oder ungültige Uhrzeit (z. B. 31.02. oder 25:00).',
     'err.range': 'Außerhalb des darstellbaren Bereichs (ca. Jahr −271821 bis 275760).',
+    'err.beat': 'Ungültiger .beat-Wert: erlaubt sind @0 bis @999.99 mit höchstens 2 Nachkommastellen, optional mit Datum davor (z. B. 30.11.2026 @500).',
+    'info.beatToday': 'Ohne Datum: heutiges Datum in Biel (UTC+1)',
     'warn.gap': (x) => `Diese Ortszeit gibt es wegen der Zeitumstellung nicht – verwendet wurde ${x}.`,
     'warn.ambiguous': (x) => `Diese Ortszeit kommt wegen der Zeitumstellung zweimal vor – verwendet wurde der erste Zeitpunkt (${x}).`,
     'warn.y2038': 'Dieser Wert passt nicht in eine vorzeichenbehaftete 32-Bit-Zahl – genau hier schlägt das Jahr-2038-Problem zu.',
@@ -704,13 +708,14 @@ const I18N = {
     'conv.picker': 'Date picker',
     'conv.now': 'Now',
     'conv.examples': 'Examples:',
-    'conv.hint': 'Date: YYYY-MM-DD hh:mm[:ss], DD.MM.YYYY hh:mm[:ss] or MM/DD/YYYY (US) resp. DD/MM/YYYY (other English locales), optionally with AM/PM. Without a suffix your system’s local time is used; with “Z”, “UTC” or “+02:00” the given zone. Hex and binary values are read as Unix seconds (prefix 0x / 0b optional). Binary without 0b is detected when written in groups of 8 digits separated by spaces (e.g. “01111111 11111111 …”, as in the live display) or with exactly 32 or 64 digits. Integers from 100 billion upwards are detected as milliseconds.',
+    'conv.hint': 'Date: YYYY-MM-DD hh:mm[:ss], DD.MM.YYYY hh:mm[:ss] or MM/DD/YYYY (US) resp. DD/MM/YYYY (other English locales), optionally with AM/PM. Without a suffix your system’s local time is used; with “Z”, “UTC” or “+02:00” the given zone. Hex and binary values are read as Unix seconds (prefix 0x / 0b optional). Binary without 0b is detected when written in groups of 8 digits separated by spaces (e.g. “01111111 11111111 …”, as in the live display) or with exactly 32 or 64 digits. Swatch Internet Time: “@500” or “@500.25” (0 to 999.99), optionally preceded by a date (“2026-11-30 @500”); the date refers to Biel (UTC+1), without a date today’s date in Biel is used. Integers from 100 billion upwards are detected as milliseconds.',
     'kind.auto': 'Detect automatically',
     'kind.date': 'Date / time',
     'kind.sec': 'Unix seconds',
     'kind.ms': 'Unix milliseconds',
     'kind.hex': 'Hexadecimal (seconds)',
     'kind.bin': 'Binary (seconds)',
+    'kind.beat': 'Swatch Internet Time (.beat)',
     'conv.detected': (k) => `Detected as: ${k}`,
     'conv.binHint': (b) => `Did you mean binary? → ${b}`,
     'out.sec': 'Unix seconds',
@@ -728,6 +733,8 @@ const I18N = {
     'err.invalid': 'Input not recognised. Please check the format or choose one above.',
     'err.date': 'Invalid date or time (e.g. Feb 31 or 25:00).',
     'err.range': 'Out of the representable range (approx. year −271821 to 275760).',
+    'err.beat': 'Invalid .beat value: allowed are @0 to @999.99 with at most 2 decimal places, optionally preceded by a date (e.g. 2026-11-30 @500).',
+    'info.beatToday': 'No date given: today’s date in Biel (UTC+1)',
     'warn.gap': (x) => `This local time does not exist because of a clock change – ${x} was used instead.`,
     'warn.ambiguous': (x) => `This local time occurs twice because of a clock change – the first occurrence was used (${x}).`,
     'warn.y2038': 'This value does not fit into a signed 32-bit integer – this is exactly where the year 2038 problem strikes.',
@@ -1012,6 +1019,38 @@ function parseDate(str, slashMDY) {
   return { error: 'invalid' };
 }
 
+/**
+ * Swatch Internet Time als Eingabe: „@500“, „@500.25“, „30.11.2026 @500“, „2026-11-30 @500,25“
+ * (im Modus „.beat“ auch ohne @). Das Datum gilt als Datum in Biel (BMT = UTC+1, ohne Sommerzeit);
+ * Zeitpunkt = 00:00 BMT + Hundertstel-Beats × 864 ms. Ohne Datum: heutiges Datum in Biel.
+ */
+const RE_BEAT_DATE = '(?:([+-]\\d{6}|\\d{4})-(\\d{1,2})-(\\d{1,2})|(\\d{1,2})\\.(\\d{1,2})\\.(\\d{4}))';
+const RE_BEAT = new RegExp('^(?:' + RE_BEAT_DATE + '(?:\\s*,?\\s+|\\s*(?=@)))?(@)?\\s*([-+]?\\d+)(?:[.,](\\d+))?$', 'i');
+const RE_BEAT_AUTO = new RegExp('^(?:' + RE_BEAT_DATE + '\\s*,?\\s*)?@', 'i');
+function parseBeat(str, requireAt, now) {
+  const m = RE_BEAT.exec(str);
+  if (!m || (requireAt && !m[7])) return { error: 'beat' };
+  const int = m[8], frac = m[9] || '';
+  if (/^[-+]/.test(int) || int.length > 3 || frac.length > 2) return { error: 'beat' };
+  const cb = +int * 100 + +(frac + '00').slice(0, 2);   // Hundertstel-Beats, 0 … 99999
+  if (cb > 99999) return { error: 'beat' };
+  let y, mo, d, today = false;
+  if (m[1]) { y = +m[1]; mo = +m[2]; d = +m[3]; }
+  else if (m[4]) { y = +m[6]; mo = +m[5]; d = +m[4]; }
+  else {
+    const b = new Date(now + HOUR);   // heutiges Datum in Biel (UTC+1)
+    y = b.getUTCFullYear(); mo = b.getUTCMonth() + 1; d = b.getUTCDate(); today = true;
+  }
+  if (!validYMD(y, mo, d)) return { error: 'date' };
+  const u = new Date(0);
+  u.setUTCFullYear(y, mo - 1, d);
+  const v = u.getTime() - HOUR + cb * 864;
+  if (!Number.isFinite(v) || Math.abs(v) > MAX_MS) return { error: 'range' };
+  const r = { ms: v, kind: 'beat' };
+  if (today) r.info = 'beatToday';
+  return r;
+}
+
 function secBigToResult(big, kind) {
   if (big > 8640000000000n || big < -8640000000000n) return { error: 'range' };
   return { ms: Number(big) * SEC, kind };
@@ -1029,13 +1068,15 @@ function parseNumber(str) {
 
 /**
  * Wandelt eine Eingabe in Millisekunden um.
- * mode: 'auto' | 'date' | 'sec' | 'ms' | 'hex' | 'bin'
+ * mode: 'auto' | 'date' | 'sec' | 'ms' | 'hex' | 'bin' | 'beat'
+ * opts: { slashMDY?, now? (nur für .beat ohne Datum; Standard Date.now()) }
  * Rückgabe: { ms, kind, warn? } oder { error: 'invalid' | 'date' | 'range' } oder null (leer)
  */
 function parseInput(raw, mode, opts) {
   const str = String(raw || '').trim();
   if (!str) return null;
   const slashMDY = !!(opts && opts.slashMDY);
+  const now = opts && Number.isFinite(opts.now) ? opts.now : Date.now();
   const compact = str.replace(/[\s_]/g, '');
   const parseHex = () => {
     const m = /^([-+]?)(?:0x)?([0-9a-f]+)$/i.exec(compact);
@@ -1060,8 +1101,10 @@ function parseInput(raw, mode, opts) {
     case 'sec': return fromNum(parseNumber(str), 'sec');
     case 'ms': return fromNum(parseNumber(str), 'ms');
     case 'date': return parseDate(str, slashMDY);
+    case 'beat': return parseBeat(str, false, now);
   }
   // automatisch
+  if (RE_BEAT_AUTO.test(str)) return parseBeat(str, true, now);
   if (/^[-+]?0x/i.test(compact)) return parseHex();
   if (/^[-+]?0b/i.test(compact)) return parseBin();
   // Binär ohne 0b: in 8er-Gruppen mit Leerzeichen (wie in der Live-Anzeige) oder genau 32/64 Ziffern
@@ -1677,6 +1720,7 @@ function renderConverter() {
   const beat = swatchBeat(ms);
   const secStr = ms % SEC === 0 ? String(sec) : (ms / SEC).toFixed(3);
   const msgs = [`<div class="dim">${esc(t('conv.detected', t('kind.' + res.kind)))}</div>`];
+  if (res.info) msgs.push(`<div class="dim">ⓘ ${esc(t('info.' + res.info))}</div>`);
   if (res.warn) msgs.push(`<div class="warn">⚠ ${esc(t('warn.' + res.warn, F.localFull.format(new Date(ms))))}</div>`);
   if (sec > Y2038 || sec < -2147483648) msgs.push(`<div class="warn">⚠ ${esc(t('warn.y2038'))}</div>`);
   if (ms % SEC !== 0) msgs.push(`<div class="dim">${esc(t('warn.frac'))}</div>`);
