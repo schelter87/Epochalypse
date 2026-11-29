@@ -130,6 +130,8 @@ input[type=datetime-local]::-webkit-calendar-picker-indicator { filter: invert(.
 .hint { color: var(--muted); font-size: .85rem; margin: 10px 0 0; }
 .status { margin: 12px 0 6px; min-height: 1.5em; }
 .status div { margin-bottom: 4px; }
+.status button.linkbtn { background: none; border: 0; padding: 0; margin: 0; font: inherit; color: var(--fg-soft); text-decoration: underline; cursor: pointer; text-align: left; overflow-wrap: anywhere; }
+.status button.linkbtn:hover, .status button.linkbtn:focus-visible { color: var(--fg); }
 table { width: 100%; border-collapse: collapse; }
 table.out td { border-top: 1px solid var(--border); padding: 7px 6px; vertical-align: top; }
 table.out td.l { color: var(--muted); white-space: nowrap; width: 1%; }
@@ -532,7 +534,7 @@ const I18N = {
     'conv.picker': 'Kalender',
     'conv.now': 'Jetzt',
     'conv.examples': 'Beispiele:',
-    'conv.hint': 'Datum: TT.MM.JJJJ hh:mm[:ss], JJJJ-MM-TT hh:mm[:ss] oder TT/MM/JJJJ. Ohne Zusatz gilt die Ortszeit deines Systems, mit „Z“, „UTC“ oder „+02:00“ die angegebene Zone. Hex- und Binärwerte werden als Unix-Sekunden gelesen (Präfix 0x bzw. 0b optional). Ganze Zahlen ab 100 Milliarden werden automatisch als Millisekunden erkannt.',
+    'conv.hint': 'Datum: TT.MM.JJJJ hh:mm[:ss], JJJJ-MM-TT hh:mm[:ss] oder TT/MM/JJJJ. Ohne Zusatz gilt die Ortszeit deines Systems, mit „Z“, „UTC“ oder „+02:00“ die angegebene Zone. Hex- und Binärwerte werden als Unix-Sekunden gelesen (Präfix 0x bzw. 0b optional). Binär ohne 0b wird erkannt, wenn es in 8er-Gruppen mit Leerzeichen (z. B. „01111111 11111111 …“, wie in der Live-Anzeige) oder mit genau 32 bzw. 64 Ziffern geschrieben ist. Ganze Zahlen ab 100 Milliarden werden automatisch als Millisekunden erkannt.',
     'kind.auto': 'Automatisch erkennen',
     'kind.date': 'Datum / Uhrzeit',
     'kind.sec': 'Unix-Sekunden',
@@ -540,6 +542,7 @@ const I18N = {
     'kind.hex': 'Hexadezimal (Sekunden)',
     'kind.bin': 'Binär (Sekunden)',
     'conv.detected': (k) => `Erkannt als: ${k}`,
+    'conv.binHint': (b) => `Meintest du Binär? → ${b}`,
     'out.sec': 'Unix-Sekunden',
     'out.ms': 'Unix-Millisekunden',
     'out.hex': 'Hexadezimal',
@@ -701,7 +704,7 @@ const I18N = {
     'conv.picker': 'Date picker',
     'conv.now': 'Now',
     'conv.examples': 'Examples:',
-    'conv.hint': 'Date: YYYY-MM-DD hh:mm[:ss], DD.MM.YYYY hh:mm[:ss] or MM/DD/YYYY (US) resp. DD/MM/YYYY (other English locales), optionally with AM/PM. Without a suffix your system’s local time is used; with “Z”, “UTC” or “+02:00” the given zone. Hex and binary values are read as Unix seconds (prefix 0x / 0b optional). Integers from 100 billion upwards are detected as milliseconds.',
+    'conv.hint': 'Date: YYYY-MM-DD hh:mm[:ss], DD.MM.YYYY hh:mm[:ss] or MM/DD/YYYY (US) resp. DD/MM/YYYY (other English locales), optionally with AM/PM. Without a suffix your system’s local time is used; with “Z”, “UTC” or “+02:00” the given zone. Hex and binary values are read as Unix seconds (prefix 0x / 0b optional). Binary without 0b is detected when written in groups of 8 digits separated by spaces (e.g. “01111111 11111111 …”, as in the live display) or with exactly 32 or 64 digits. Integers from 100 billion upwards are detected as milliseconds.',
     'kind.auto': 'Detect automatically',
     'kind.date': 'Date / time',
     'kind.sec': 'Unix seconds',
@@ -709,6 +712,7 @@ const I18N = {
     'kind.hex': 'Hexadecimal (seconds)',
     'kind.bin': 'Binary (seconds)',
     'conv.detected': (k) => `Detected as: ${k}`,
+    'conv.binHint': (b) => `Did you mean binary? → ${b}`,
     'out.sec': 'Unix seconds',
     'out.ms': 'Unix milliseconds',
     'out.hex': 'Hexadecimal',
@@ -1060,8 +1064,16 @@ function parseInput(raw, mode, opts) {
   // automatisch
   if (/^[-+]?0x/i.test(compact)) return parseHex();
   if (/^[-+]?0b/i.test(compact)) return parseBin();
+  // Binär ohne 0b: in 8er-Gruppen mit Leerzeichen (wie in der Live-Anzeige) oder genau 32/64 Ziffern
+  const binDigits = /^([-+]?)([01]+)$/.exec(compact);
+  if (binDigits && (/^[-+]?[01]{8}(?:\s+[01]{8})+$/.test(str) || binDigits[2].length === 32 || binDigits[2].length === 64)) return parseBin();
   const n = parseNumber(str);
-  if (Number.isFinite(n)) return fromNum(n, Math.abs(n) >= 1e11 && Number.isInteger(n) ? 'ms' : 'sec');
+  if (Number.isFinite(n)) {
+    const r = fromNum(n, Math.abs(n) >= 1e11 && Number.isInteger(n) ? 'ms' : 'sec');
+    // nur 0 und 1 → Hinweis „Meintest du Binär?“ (einstellige Werte ausgenommen)
+    if (binDigits && binDigits[2].length > 1) r.binHint = (binDigits[1] === '-' ? '-' : '') + '0b' + binDigits[2];
+    return r;
+  }
   if (/^[0-9a-f]+$/i.test(compact) && /[a-f]/i.test(compact)) return parseHex();
   return parseDate(str, slashMDY);
 }
@@ -1647,8 +1659,9 @@ function renderConverter() {
   const status = $('convStatus'), table = $('convOut');
   const res = parseInput(input, mode, { slashMDY: /^en-US$/i.test(state.locale) });
   if (!res) { status.innerHTML = ''; table.hidden = true; return; }
+  const binHint = res.binHint ? `<div><button type="button" class="linkbtn" id="convBinHint">${esc(t('conv.binHint', res.binHint))}</button></div>` : '';
   if (res.error) {
-    status.innerHTML = `<div class="err">${esc(t('err.' + res.error))}</div>`;
+    status.innerHTML = `<div class="err">${esc(t('err.' + res.error))}</div>` + binHint;
     table.hidden = true;
     return;
   }
@@ -1667,6 +1680,7 @@ function renderConverter() {
   if (res.warn) msgs.push(`<div class="warn">⚠ ${esc(t('warn.' + res.warn, F.localFull.format(new Date(ms))))}</div>`);
   if (sec > Y2038 || sec < -2147483648) msgs.push(`<div class="warn">⚠ ${esc(t('warn.y2038'))}</div>`);
   if (ms % SEC !== 0) msgs.push(`<div class="dim">${esc(t('warn.frac'))}</div>`);
+  if (binHint) msgs.push(binHint);
   status.innerHTML = msgs.join('');
 
   const rows = [
@@ -1831,6 +1845,11 @@ document.querySelectorAll('[data-ex]').forEach(b => b.addEventListener('click', 
   $('convType').value = 'auto';
   renderConverter();
 }));
+$('convStatus').addEventListener('click', e => {
+  if (!e.target.closest('#convBinHint')) return;
+  $('convType').value = 'bin';
+  renderConverter();
+});
 $('convOut').addEventListener('click', e => {
   const b = e.target.closest('button.copy');
   if (b) copyText($('convOut')._vals[+b.dataset.i], b);
