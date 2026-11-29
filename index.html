@@ -1,0 +1,1166 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Datenschutz: Diese Richtlinie verbietet jede Netzwerkanfrage (fetch, Bilder, Schriften, Skripte von außen). -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="dark">
+<title>Epochalypse</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='2' fill='%23050805'/%3E%3Cpath d='M3 4l4 4-4 4' stroke='%2333ff66' stroke-width='2' fill='none'/%3E%3Cpath d='M8 12h5' stroke='%2333ff66' stroke-width='2'/%3E%3C/svg%3E">
+<style>
+:root {
+  --bg: #050805;
+  --panel: #0a110b;
+  --fg: #33ff66;
+  --fg-soft: #9dffb5;
+  --dim: #1fa347;
+  --muted: #5f8f6a;
+  --border: #174d27;
+  --warn: #ffd23f;
+  --err: #ff6b5f;
+  --glow: 0 0 6px rgba(51, 255, 102, .45);
+  --mono: ui-monospace, "Cascadia Mono", "Cascadia Code", Consolas, "SF Mono", Menlo, "DejaVu Sans Mono", "Liberation Mono", "Courier New", monospace;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--mono);
+  font-size: 15px;
+  line-height: 1.5;
+}
+body::after { /* dezente Scanlines */
+  content: "";
+  position: fixed; inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(to bottom, rgba(0,0,0,0) 0 2px, rgba(0,0,0,.18) 2px 3px);
+}
+.wrap { max-width: 980px; margin: 0 auto; padding: 16px 16px 40px; }
+a { color: var(--fg-soft); }
+button, select, input { font: inherit; color: inherit; }
+button {
+  background: transparent; border: 1px solid var(--border); color: var(--fg);
+  padding: 4px 10px; border-radius: 3px; cursor: pointer;
+}
+button:hover { border-color: var(--fg); background: rgba(51,255,102,.07); }
+:focus-visible { outline: 2px solid var(--fg); outline-offset: 2px; }
+
+.top { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.brand { display: flex; align-items: baseline; gap: 10px; }
+.brand .prompt { color: var(--dim); font-size: 1.4rem; }
+h1 { margin: 0; font-size: clamp(1.4rem, 5vw, 2rem); letter-spacing: .18em; text-shadow: var(--glow); }
+.cursor { animation: blink 1s steps(1) infinite; font-size: 1.4rem; }
+@keyframes blink { 50% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .cursor { animation: none; } }
+.lang { display: flex; align-items: center; gap: 4px; }
+.lang span { color: var(--muted); }
+.lang button[aria-pressed="true"] { background: var(--fg); color: var(--bg); border-color: var(--fg); font-weight: bold; }
+.sub { color: var(--muted); margin: 6px 0 18px; }
+
+.panel {
+  border: 1px solid var(--border); background: var(--panel);
+  border-radius: 4px; padding: 16px; margin-bottom: 18px;
+}
+h2 { font-size: 1.05rem; margin: 0 0 12px; color: var(--fg-soft); }
+h2 .gt, h3 .gt { color: var(--dim); }
+h3 { font-size: .98rem; margin: 20px 0 8px; color: var(--fg-soft); }
+hr { border: 0; border-top: 1px dashed var(--border); margin: 16px 0; }
+.dim { color: var(--muted); }
+.warn { color: var(--warn); }
+.err { color: var(--err); }
+
+.clock {
+  font-size: clamp(3rem, 16vw, 7.5rem); line-height: 1.05; font-weight: bold;
+  text-align: center; text-shadow: 0 0 14px rgba(51,255,102,.55); letter-spacing: .03em;
+  font-variant-numeric: tabular-nums;
+}
+.clock.manual { color: var(--warn); text-shadow: 0 0 14px rgba(255,210,63,.45); }
+.date { text-align: center; color: var(--fg-soft); margin: 4px 0 14px; }
+.banner {
+  border: 1px solid var(--warn); color: var(--warn); background: rgba(255,210,63,.06);
+  padding: 8px 12px; border-radius: 3px; margin-bottom: 12px;
+}
+dl.kv { margin: 0; display: grid; grid-template-columns: max-content 1fr; gap: 4px 16px; }
+dl.kv > div { display: contents; }
+dl.kv dt { color: var(--muted); }
+dl.kv dd { margin: 0; overflow-wrap: anywhere; }
+.unix { text-align: center; }
+.unix .lbl { display: block; color: var(--muted); }
+.unix .big2 {
+  display: block; font-size: clamp(1.9rem, 9vw, 3.6rem); font-weight: bold;
+  text-shadow: var(--glow); font-variant-numeric: tabular-nums; overflow-wrap: anywhere;
+}
+.unix .grp { display: block; color: var(--fg-soft); margin-bottom: 12px; }
+.bin { word-break: break-all; }
+
+.seg { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+.seg label {
+  display: inline-flex; align-items: center; gap: 6px; cursor: pointer;
+  border: 1px solid var(--border); padding: 5px 12px; border-radius: 3px;
+}
+.seg input { accent-color: var(--fg); margin: 0; }
+.seg label:has(input:checked) { border-color: var(--fg); background: rgba(51,255,102,.1); }
+.trans { margin: 8px 0; padding-left: 12px; border-left: 2px solid var(--border); }
+.trans .k { color: var(--fg-soft); display: block; }
+details.info { margin-top: 14px; border-top: 1px dashed var(--border); padding-top: 10px; }
+details.info summary { cursor: pointer; color: var(--fg-soft); }
+details.info ul { padding-left: 1.2em; }
+details.info li { margin-bottom: 6px; }
+
+.conv-in label.blk { display: block; color: var(--muted); margin-bottom: 4px; }
+input[type=text], select, input[type=datetime-local] {
+  background: #020402; border: 1px solid var(--border); border-radius: 3px; padding: 7px 9px;
+  color: var(--fg); min-width: 0;
+}
+input[type=text] { width: 100%; font-size: 1.05rem; }
+input[type=text]:focus, select:focus, input[type=datetime-local]:focus { border-color: var(--fg); outline: none; box-shadow: var(--glow); }
+input[type=datetime-local]::-webkit-calendar-picker-indicator { filter: invert(.7) sepia(1) saturate(5) hue-rotate(70deg); }
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-top: 10px; }
+.row label { color: var(--muted); }
+.examples { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.examples .dim { margin-right: 4px; }
+.chip { font-size: .85rem; padding: 2px 8px; }
+.hint { color: var(--muted); font-size: .85rem; margin: 10px 0 0; }
+.status { margin: 12px 0 6px; min-height: 1.5em; }
+.status div { margin-bottom: 4px; }
+table { width: 100%; border-collapse: collapse; }
+table.out td { border-top: 1px solid var(--border); padding: 7px 6px; vertical-align: top; }
+table.out td.l { color: var(--muted); white-space: nowrap; width: 1%; }
+table.out td.v { overflow-wrap: anywhere; word-break: break-word; }
+table.out td.v .s { display: block; color: var(--muted); font-size: .85rem; }
+table.out td.c { width: 1%; text-align: right; }
+table.out .copy { font-size: .8rem; padding: 2px 8px; white-space: nowrap; }
+
+.target { color: var(--fg-soft); }
+.countdown {
+  font-size: clamp(1.7rem, 8vw, 3.2rem); font-weight: bold; text-align: center;
+  text-shadow: var(--glow); margin: 10px 0 2px; font-variant-numeric: tabular-nums;
+}
+.countdown .u { font-size: .5em; color: var(--fg-soft); font-weight: normal; margin: 0 .3em; }
+.cdsec { text-align: center; color: var(--fg-soft); }
+.progress { height: 14px; border: 1px solid var(--border); margin: 14px 0 4px; border-radius: 2px; overflow: hidden; }
+.progress > div { height: 100%; background: repeating-linear-gradient(90deg, var(--fg) 0 8px, var(--dim) 8px 10px); box-shadow: var(--glow); }
+.progtext { text-align: right; color: var(--muted); font-size: .85rem; margin: 0; }
+table.ms th { text-align: left; color: var(--muted); font-weight: normal; padding: 4px 6px; border-bottom: 1px solid var(--border); }
+table.ms td { padding: 5px 6px; border-bottom: 1px dashed var(--border); vertical-align: top; }
+table.ms td.n { white-space: nowrap; font-variant-numeric: tabular-nums; }
+table.ms .tag { display: block; color: var(--warn); font-size: .8rem; }
+.highlight { border-left: 3px solid var(--fg); padding: 6px 10px; background: rgba(51,255,102,.05); }
+.popup-row { margin-top: 18px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+footer { color: var(--muted); font-size: .85rem; border-top: 1px dashed var(--border); padding-top: 12px; }
+
+@media (max-width: 600px) {
+  body { font-size: 14px; }
+  .panel { padding: 12px; }
+  dl.kv { grid-template-columns: 1fr; gap: 0; }
+  dl.kv dd { margin-bottom: 8px; }
+  table.out tr { display: grid; grid-template-columns: 1fr auto; }
+  table.out td.l { grid-column: 1 / -1; width: auto; border-top: 1px solid var(--border); padding-bottom: 0; }
+  table.out td.v, table.out td.c { border-top: 0; }
+  table.ms th:nth-child(3), table.ms td:nth-child(3) { display: none; }
+  .row select, .row input[type=datetime-local] { flex: 1 1 100%; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <div class="brand"><span class="prompt" aria-hidden="true">$</span><h1>EPOCHALYPSE</h1><span class="cursor" aria-hidden="true">█</span></div>
+  <div class="lang" role="group" aria-label="Sprache / Language">
+    <button type="button" data-lang="de" aria-pressed="false" lang="de" title="Deutsch">DE</button>
+    <span aria-hidden="true">/</span>
+    <button type="button" data-lang="en" aria-pressed="false" lang="en" title="English">EN</button>
+  </div>
+</header>
+<p class="sub" data-i18n="subtitle"></p>
+
+<!-- LIVE -->
+<section class="panel" aria-labelledby="h-live">
+  <h2 id="h-live"><span class="gt">&gt;</span> <span data-i18n="live.heading"></span></h2>
+  <div id="manualBanner" class="banner" hidden></div>
+  <div class="clock" id="clock">--:--:--</div>
+  <div class="date" id="localDate">&nbsp;</div>
+  <dl class="kv">
+    <div><dt data-i18n="live.tz"></dt><dd id="tzName"></dd></div>
+    <div><dt data-i18n="live.offset"></dt><dd id="tzOffset"></dd></div>
+    <div><dt data-i18n="live.dst"></dt><dd id="tzDst"></dd></div>
+  </dl>
+  <hr>
+  <div class="unix">
+    <span class="lbl" data-i18n="live.unix"></span>
+    <span class="big2" id="unixVal">----------</span>
+    <span class="grp" id="unixGrp"></span>
+  </div>
+  <dl class="kv">
+    <div><dt data-i18n="live.hex"></dt><dd id="unixHex"></dd></div>
+    <div><dt data-i18n="live.bin"></dt><dd id="unixBin" class="bin"></dd></div>
+    <div><dt data-i18n="live.utc"></dt><dd id="utcVal"></dd></div>
+  </dl>
+</section>
+
+<!-- SOMMER-/WINTERZEIT -->
+<section class="panel" aria-labelledby="h-dst">
+  <h2 id="h-dst"><span class="gt">&gt;</span> <span data-i18n="dst.heading"></span></h2>
+  <div class="seg" role="radiogroup" aria-labelledby="h-dst">
+    <label><input type="radio" name="dstmode" value="auto"><span data-i18n="mode.auto"></span></label>
+    <label><input type="radio" name="dstmode" value="summer"><span data-i18n="mode.summer"></span></label>
+    <label><input type="radio" name="dstmode" value="winter"><span data-i18n="mode.winter"></span></label>
+  </div>
+  <div id="dstInfo" aria-live="polite"></div>
+  <details class="info">
+    <summary data-i18n="dst.infoSummary"></summary>
+    <div data-i18n-html="dst.infoBody"></div>
+  </details>
+</section>
+
+<!-- UMRECHNER -->
+<section class="panel" aria-labelledby="h-conv">
+  <h2 id="h-conv"><span class="gt">&gt;</span> <span data-i18n="conv.heading"></span></h2>
+  <div class="conv-in">
+    <label class="blk" for="convInput" data-i18n="conv.input"></label>
+    <input id="convInput" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" data-i18n-ph="conv.placeholder">
+    <div class="row">
+      <label for="convType" data-i18n="conv.type"></label>
+      <select id="convType">
+        <option value="auto" data-i18n="kind.auto"></option>
+        <option value="date" data-i18n="kind.date"></option>
+        <option value="sec" data-i18n="kind.sec"></option>
+        <option value="ms" data-i18n="kind.ms"></option>
+        <option value="hex" data-i18n="kind.hex"></option>
+        <option value="bin" data-i18n="kind.bin"></option>
+      </select>
+      <label for="convPicker" data-i18n="conv.picker"></label>
+      <input id="convPicker" type="datetime-local" step="1">
+      <button type="button" id="convNow" data-i18n="conv.now"></button>
+    </div>
+    <div class="examples">
+      <span class="dim" data-i18n="conv.examples"></span>
+      <button type="button" class="chip" data-ex="2147483647">2147483647</button>
+      <button type="button" class="chip" data-ex="0x7FFFFFFF">0x7FFFFFFF</button>
+      <button type="button" class="chip" data-ex="0b1110111001101011001010000000000">0b111…</button>
+      <button type="button" class="chip" data-ex="2033-05-18 03:33:20Z">2033-05-18 03:33:20Z</button>
+      <button type="button" class="chip" data-ex="01.01.2000 00:00">01.01.2000 00:00</button>
+      <button type="button" class="chip" data-ex="0">0</button>
+    </div>
+    <p class="hint" data-i18n="conv.hint"></p>
+  </div>
+  <div id="convStatus" class="status" aria-live="polite"></div>
+  <table id="convOut" class="out" hidden><tbody></tbody></table>
+</section>
+
+<!-- GAG -->
+<section class="panel" aria-labelledby="h-gag">
+  <h2 id="h-gag"><span class="gt">&gt;</span> <span data-i18n="gag.heading"></span></h2>
+  <p class="target" id="cdTarget"></p>
+  <div class="countdown" id="countdown"></div>
+  <div class="cdsec" id="cdSec"></div>
+  <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" id="progBox"><div id="progBar"></div></div>
+  <p class="progtext" id="progText"></p>
+  <div data-i18n-html="gag.explain"></div>
+
+  <h3><span class="gt">&gt;&gt;</span> <span data-i18n="ms.heading"></span></h3>
+  <p class="highlight" id="msHighlight"></p>
+  <table class="ms">
+    <thead><tr><th data-i18n="ms.value"></th><th data-i18n="ms.date"></th><th data-i18n="ms.left"></th></tr></thead>
+    <tbody id="msBody"></tbody>
+  </table>
+  <p class="dim" id="msLast"></p>
+
+  <div class="popup-row">
+    <button type="button" id="popupBtn" data-i18n="popup.button"></button>
+    <span id="popupMsg" class="dim" aria-live="polite"></span>
+  </div>
+</section>
+
+<footer data-i18n-html="footer"></footer>
+</div>
+
+<script>
+'use strict';
+(function () {
+
+/* =====================================================================
+   Texte (immer beide Sprachen pflegen!)
+   ===================================================================== */
+const plural = (n, one, many) => (n === 1 ? one : many);
+const I18N = {
+  de: {
+    subtitle: 'Unix-Zeit, Zeitzonen und das Jahr-2038-Problem – läuft komplett offline.',
+    'live.heading': 'Jetzt',
+    'live.tz': 'Zeitzone',
+    'live.offset': 'UTC-Abstand',
+    'live.dst': 'Sommer-/Winterzeit',
+    'live.unix': 'Unix-Zeit (Sekunden seit 01.01.1970 00:00:00 UTC)',
+    'live.hex': 'Hexadezimal',
+    'live.bin': 'Binär (32 Bit)',
+    'live.utc': 'UTC',
+    'live.system': 'System',
+    'st.summer': 'Sommerzeit aktiv',
+    'st.winter': 'Winterzeit / Normalzeit aktiv',
+    'st.none': 'keine Zeitumstellung in dieser Zeitzone',
+    'st.manual': 'manuell',
+    'mode.auto': 'Automatisch',
+    'mode.summer': 'Sommerzeit',
+    'mode.winter': 'Winterzeit / Normalzeit',
+    'manual.diff': (m, d) => `⚠ Manuelle Einstellung „${m}“: Die angezeigte Uhrzeit weicht um ${d} von der Systemzeit ab. Unix-Zeit und UTC sind davon nicht betroffen.`,
+    'manual.same': (m) => `⚠ Manuelle Einstellung „${m}“: Stimmt gerade mit der Systemzeit überein, folgt aber nicht der automatischen Zeitumstellung. Unix-Zeit und UTC sind davon nicht betroffen.`,
+    'dur.h': 'Std.', 'dur.min': 'Min.',
+    'dst.heading': 'Sommer-/Winterzeit',
+    'dst.none': 'In deiner Zeitzone gibt es keine Zeitumstellung.',
+    'dst.noneDetail': (tz, off) => `Zeitzone ${tz} gilt ganzjährig mit ${off}.`,
+    'dst.has': (tz, std, dst) => `Deine Zeitzone ${tz} hat eine Zeitumstellung: Normalzeit ${std}, Sommerzeit ${dst}.`,
+    'dst.nowSummer': 'Aktuell gilt laut System: Sommerzeit.',
+    'dst.nowWinter': 'Aktuell gilt laut System: Winterzeit / Normalzeit.',
+    'dst.start': 'Nächster Beginn der Sommerzeit',
+    'dst.end': 'Nächstes Ende der Sommerzeit',
+    'dst.other': 'Nächste Zeitumstellung',
+    'dst.fwd': (d) => `Uhren werden um ${d} vorgestellt`,
+    'dst.back': (d) => `Uhren werden um ${d} zurückgestellt`,
+    'dst.noFuture': 'Laut den Zeitzonendaten deines Systems ist in den nächsten 13 Monaten keine Umstellung geplant.',
+    'dst.manualNote': 'Hinweis: Diese Angaben beschreiben die Systemzeit – deine manuelle Auswahl ändert nur die Anzeige.',
+    'dst.infoSummary': 'Wo gibt es Sommerzeit? (grobe Übersicht)',
+    'dst.infoBody': `<ul>
+      <li><b>Sommerzeit gilt u. a. in:</b> Europa (z. B. EU, Großbritannien, Schweiz, Norwegen), im Großteil der USA und Kanadas, in Teilen Australiens (New South Wales, Victoria, Tasmanien, South Australia, ACT), in Neuseeland und Chile. Paraguay hatte bis 2024 Sommerzeit und gilt seither ganzjährig mit UTC−3.</li>
+      <li><b>Südhalbkugel umgekehrt:</b> Dort beginnt die Sommerzeit etwa im September/Oktober und endet im März/April.</li>
+      <li><b>Keine Sommerzeit</b> in den meisten Ländern Asiens und Afrikas, in Russland, im Großteil Mexikos (seit 2022) sowie z. B. in Island, der Türkei, Arizona (außer Navajo Nation), Hawaii, Queensland, Western Australia und dem Northern Territory.</li>
+    </ul>
+    <p class="dim">Stand 2026, Regeln können sich ändern; maßgeblich ist die Zeitzone deines Systems.</p>`,
+    'conv.heading': 'Umrechner',
+    'conv.input': 'Eingabe: Datum mit Uhrzeit, Unix-Zeit, Hex- oder Binärwert',
+    'conv.placeholder': 'z. B. 19.01.2038 04:14:07 · 2147483647 · 0x7FFFFFFF',
+    'conv.type': 'Format',
+    'conv.picker': 'Kalender',
+    'conv.now': 'Jetzt',
+    'conv.examples': 'Beispiele:',
+    'conv.hint': 'Datum: TT.MM.JJJJ hh:mm[:ss], JJJJ-MM-TT hh:mm[:ss] oder TT/MM/JJJJ. Ohne Zusatz gilt die Ortszeit deines Systems, mit „Z“, „UTC“ oder „+02:00“ die angegebene Zone. Hex- und Binärwerte werden als Unix-Sekunden gelesen (Präfix 0x bzw. 0b optional). Ganze Zahlen ab 100 Milliarden werden automatisch als Millisekunden erkannt.',
+    'kind.auto': 'Automatisch erkennen',
+    'kind.date': 'Datum / Uhrzeit',
+    'kind.sec': 'Unix-Sekunden',
+    'kind.ms': 'Unix-Millisekunden',
+    'kind.hex': 'Hexadezimal (Sekunden)',
+    'kind.bin': 'Binär (Sekunden)',
+    'conv.detected': (k) => `Erkannt als: ${k}`,
+    'out.sec': 'Unix-Sekunden',
+    'out.ms': 'Unix-Millisekunden',
+    'out.hex': 'Hexadezimal',
+    'out.bin': 'Binär',
+    'out.local': (tz) => `Datum lokal (${tz})`,
+    'out.utc': 'UTC',
+    'out.iso': 'ISO 8601 (UTC)',
+    'out.isoLocal': 'ISO 8601 (lokal)',
+    'out.rel': 'Relativ zu jetzt',
+    'copy': 'Kopieren',
+    'copied': 'Kopiert!',
+    'err.invalid': 'Eingabe nicht erkannt. Bitte Format prüfen oder oben auswählen.',
+    'err.date': 'Ungültiges Datum oder ungültige Uhrzeit (z. B. 31.02. oder 25:00).',
+    'err.range': 'Außerhalb des darstellbaren Bereichs (ca. Jahr −271821 bis 275760).',
+    'warn.gap': (x) => `Diese Ortszeit gibt es wegen der Zeitumstellung nicht – verwendet wurde ${x}.`,
+    'warn.ambiguous': (x) => `Diese Ortszeit kommt wegen der Zeitumstellung zweimal vor – verwendet wurde der erste Zeitpunkt (${x}).`,
+    'warn.y2038': 'Dieser Wert passt nicht in eine vorzeichenbehaftete 32-Bit-Zahl – genau hier schlägt das Jahr-2038-Problem zu.',
+    'warn.frac': 'Hex- und Binärwert beziehen sich auf ganze Sekunden.',
+    'gag.heading': 'Epochalypse 2038',
+    'gag.target': (utc, local) => `Countdown bis ${utc} UTC (bei dir: ${local})`,
+    'gag.days': (n) => plural(n, 'Tag', 'Tage'),
+    'gag.secLeft': (n) => `= ${n} Sekunden`,
+    'gag.done': 'Die Epochalypse ist da. Hoffentlich rechnet dein System mit 64 Bit.',
+    'gag.progress': (p) => `${p} des 32-Bit-Zählers verbraucht`,
+    'gag.explain': `<p>Viele ältere Systeme speichern die Unix-Zeit als <b>vorzeichenbehaftete 32-Bit-Ganzzahl</b>. Deren größter Wert ist 2.147.483.647 (2³¹ − 1) – erreicht am <b>19.01.2038 um 03:14:07 UTC</b>. Eine Sekunde später läuft der Zähler über und springt auf −2.147.483.648, also auf den 13.12.1901. Betroffen sind vor allem alte Embedded-Geräte, Dateiformate und Datenbanken. Systeme mit 64-Bit-Zeitstempeln reichen dagegen rund 292 Milliarden Jahre.</p>`,
+    'ms.heading': 'Runde Meilensteine',
+    'ms.value': 'Unix-Zeit',
+    'ms.date': 'Datum (lokal)',
+    'ms.left': 'Wann',
+    'ms.highlightFuture': (n, d, r) => `Unix-Zeit <b>${n}</b> wird am <b>${d}</b> erreicht – ${r}.`,
+    'ms.highlightPast': (n, d, r) => `Unix-Zeit <b>${n}</b> wurde am <b>${d}</b> erreicht – ${r}.`,
+    'ms.last': (n, d) => `Zuletzt erreicht: ${n} am ${d}.`,
+    'tag.y2038': 'Jahr-2038-Problem (2³¹ − 1)',
+    'tag.u32': 'Ende von unsigned 32 Bit (2³² − 1)',
+    'tag.2bn': 'Zwei Milliarden',
+    'tag.seq': 'Zahlenfolge',
+    'tag.rep': 'Schnapszahl',
+    'popup.button': 'In neuem Fenster öffnen',
+    'popup.blocked': 'Das Fenster wurde blockiert. Bitte Pop-ups für diese Seite erlauben.',
+    'popup.opened': 'Mini-Fenster geöffnet.',
+    'footer': '<p><b>Datenschutz:</b> Diese Seite verwendet ausschließlich die Systemuhr und die Zeitzonen-Einstellung deines Geräts (über die Browser-Funktion Intl). Es gibt keine Standortabfrage, keine IP-Ermittlung und keine Anfragen ins Internet – das wird zusätzlich per Content-Security-Policy blockiert. Gespeichert werden nur Sprache und Sommerzeit-Modus, lokal in deinem Browser.</p>'
+  },
+  en: {
+    subtitle: 'Unix time, time zones and the year 2038 problem – runs fully offline.',
+    'live.heading': 'Now',
+    'live.tz': 'Time zone',
+    'live.offset': 'UTC offset',
+    'live.dst': 'Summer/winter time',
+    'live.unix': 'Unix time (seconds since 1970-01-01 00:00:00 UTC)',
+    'live.hex': 'Hexadecimal',
+    'live.bin': 'Binary (32 bit)',
+    'live.utc': 'UTC',
+    'live.system': 'system',
+    'st.summer': 'Daylight saving time (summer time) active',
+    'st.winter': 'Standard time (winter time) active',
+    'st.none': 'no daylight saving time in this time zone',
+    'st.manual': 'manual',
+    'mode.auto': 'Automatic',
+    'mode.summer': 'Summer time (DST)',
+    'mode.winter': 'Winter time / standard time',
+    'manual.diff': (m, d) => `⚠ Manual setting “${m}”: the time shown differs from your system time by ${d}. Unix time and UTC are not affected.`,
+    'manual.same': (m) => `⚠ Manual setting “${m}”: currently matches your system time, but will not follow automatic clock changes. Unix time and UTC are not affected.`,
+    'dur.h': 'h', 'dur.min': 'min',
+    'dst.heading': 'Daylight saving time',
+    'dst.none': 'There is no daylight saving time in your time zone.',
+    'dst.noneDetail': (tz, off) => `Time zone ${tz} uses ${off} all year round.`,
+    'dst.has': (tz, std, dst) => `Your time zone ${tz} observes daylight saving time: standard time ${std}, summer time ${dst}.`,
+    'dst.nowSummer': 'According to your system, summer time is currently in effect.',
+    'dst.nowWinter': 'According to your system, standard (winter) time is currently in effect.',
+    'dst.start': 'Next start of summer time',
+    'dst.end': 'Next end of summer time',
+    'dst.other': 'Next clock change',
+    'dst.fwd': (d) => `clocks go forward ${d}`,
+    'dst.back': (d) => `clocks go back ${d}`,
+    'dst.noFuture': 'According to your system’s time zone data, no clock change is scheduled within the next 13 months.',
+    'dst.manualNote': 'Note: these details describe the system time – your manual selection only changes the display.',
+    'dst.infoSummary': 'Where is daylight saving time observed? (overview)',
+    'dst.infoBody': `<ul>
+      <li><b>DST is observed in, among others:</b> Europe (e.g. the EU, the UK, Switzerland, Norway), most of the USA and Canada, parts of Australia (New South Wales, Victoria, Tasmania, South Australia, ACT), New Zealand and Chile. Paraguay observed DST until 2024 and has stayed on UTC−3 all year since.</li>
+      <li><b>Reversed in the southern hemisphere:</b> summer time there starts around September/October and ends in March/April.</li>
+      <li><b>No DST</b> in most countries of Asia and Africa, in Russia, in most of Mexico (since 2022), and e.g. in Iceland, Turkey, Arizona (except the Navajo Nation), Hawaii, Queensland, Western Australia and the Northern Territory.</li>
+    </ul>
+    <p class="dim">As of 2026, rules may change; your system’s time zone is what counts.</p>`,
+    'conv.heading': 'Converter',
+    'conv.input': 'Input: date and time, Unix time, hex or binary value',
+    'conv.placeholder': 'e.g. 2038-01-19 03:14:07Z · 2147483647 · 0x7FFFFFFF',
+    'conv.type': 'Format',
+    'conv.picker': 'Date picker',
+    'conv.now': 'Now',
+    'conv.examples': 'Examples:',
+    'conv.hint': 'Date: YYYY-MM-DD hh:mm[:ss], DD.MM.YYYY hh:mm[:ss] or MM/DD/YYYY (US) resp. DD/MM/YYYY (other English locales), optionally with AM/PM. Without a suffix your system’s local time is used; with “Z”, “UTC” or “+02:00” the given zone. Hex and binary values are read as Unix seconds (prefix 0x / 0b optional). Integers from 100 billion upwards are detected as milliseconds.',
+    'kind.auto': 'Detect automatically',
+    'kind.date': 'Date / time',
+    'kind.sec': 'Unix seconds',
+    'kind.ms': 'Unix milliseconds',
+    'kind.hex': 'Hexadecimal (seconds)',
+    'kind.bin': 'Binary (seconds)',
+    'conv.detected': (k) => `Detected as: ${k}`,
+    'out.sec': 'Unix seconds',
+    'out.ms': 'Unix milliseconds',
+    'out.hex': 'Hexadecimal',
+    'out.bin': 'Binary',
+    'out.local': (tz) => `Local date (${tz})`,
+    'out.utc': 'UTC',
+    'out.iso': 'ISO 8601 (UTC)',
+    'out.isoLocal': 'ISO 8601 (local)',
+    'out.rel': 'Relative to now',
+    'copy': 'Copy',
+    'copied': 'Copied!',
+    'err.invalid': 'Input not recognised. Please check the format or choose one above.',
+    'err.date': 'Invalid date or time (e.g. Feb 31 or 25:00).',
+    'err.range': 'Out of the representable range (approx. year −271821 to 275760).',
+    'warn.gap': (x) => `This local time does not exist because of a clock change – ${x} was used instead.`,
+    'warn.ambiguous': (x) => `This local time occurs twice because of a clock change – the first occurrence was used (${x}).`,
+    'warn.y2038': 'This value does not fit into a signed 32-bit integer – this is exactly where the year 2038 problem strikes.',
+    'warn.frac': 'Hex and binary values refer to whole seconds.',
+    'gag.heading': 'Epochalypse 2038',
+    'gag.target': (utc, local) => `Countdown to ${utc} UTC (your time: ${local})`,
+    'gag.days': (n) => plural(n, 'day', 'days'),
+    'gag.secLeft': (n) => `= ${n} seconds`,
+    'gag.done': 'The Epochalypse has arrived. Hopefully your system counts in 64 bits.',
+    'gag.progress': (p) => `${p} of the 32-bit counter used up`,
+    'gag.explain': `<p>Many older systems store Unix time as a <b>signed 32-bit integer</b>. Its largest value is 2,147,483,647 (2³¹ − 1) – reached on <b>19 January 2038 at 03:14:07 UTC</b>. One second later the counter overflows to −2,147,483,648, i.e. 13 December 1901. Old embedded devices, file formats and databases are most at risk. Systems with 64-bit timestamps, on the other hand, are good for about 292 billion years.</p>`,
+    'ms.heading': 'Round milestones',
+    'ms.value': 'Unix time',
+    'ms.date': 'Date (local)',
+    'ms.left': 'When',
+    'ms.highlightFuture': (n, d, r) => `Unix time <b>${n}</b> will be reached on <b>${d}</b> – ${r}.`,
+    'ms.highlightPast': (n, d, r) => `Unix time <b>${n}</b> was reached on <b>${d}</b> – ${r}.`,
+    'ms.last': (n, d) => `Last reached: ${n} on ${d}.`,
+    'tag.y2038': 'Year 2038 problem (2³¹ − 1)',
+    'tag.u32': 'End of unsigned 32 bit (2³² − 1)',
+    'tag.2bn': 'Two billion',
+    'tag.seq': 'Sequence',
+    'tag.rep': 'Repdigit',
+    'popup.button': 'Open in new window',
+    'popup.blocked': 'The window was blocked. Please allow pop-ups for this page.',
+    'popup.opened': 'Mini window opened.',
+    'footer': '<p><b>Privacy:</b> this page only uses your device’s system clock and time zone setting (via the browser’s Intl API). There is no location lookup, no IP detection and no request to the internet – this is additionally blocked by a Content Security Policy. Only your language and DST mode are stored, locally in your browser.</p>'
+  }
+};
+
+/* =====================================================================
+   Kernlogik (ohne DOM, testbar)
+   ===================================================================== */
+const SEC = 1000, MIN = 60 * SEC, HOUR = 60 * MIN, DAY = 24 * HOUR;
+const MAX_MS = 8.64e15;
+const Y2038 = 2147483647;
+
+const partsFmtCache = new Map();
+function partsFmt(tz) {
+  let f = partsFmtCache.get(tz);
+  if (!f) {
+    f = new Intl.DateTimeFormat('en-US', {
+      timeZone: tz, hourCycle: 'h23', era: 'short',
+      year: 'numeric', month: 'numeric', day: 'numeric',
+      hour: 'numeric', minute: 'numeric', second: 'numeric'
+    });
+    partsFmtCache.set(tz, f);
+  }
+  return f;
+}
+
+/** UTC-Abstand der Zeitzone tz zum Zeitpunkt ms, in Minuten (z. B. 60 für UTC+01:00). Nur über Intl. */
+function tzOffsetMin(tz, ms) {
+  const t = Math.floor(ms / SEC) * SEC;
+  const p = {};
+  for (const x of partsFmt(tz).formatToParts(new Date(t))) p[x.type] = x.value;
+  let y = parseInt(p.year, 10);
+  if (p.era && /^B/i.test(p.era)) y = 1 - y;
+  const d = new Date(0);
+  d.setUTCFullYear(y, parseInt(p.month, 10) - 1, parseInt(p.day, 10));
+  d.setUTCHours(parseInt(p.hour, 10) % 24, parseInt(p.minute, 10), parseInt(p.second, 10), 0);
+  return Math.round((d.getTime() - t) / MIN);
+}
+
+/** Sucht Offset-Wechsel zwischen from und to (sekundengenau). */
+function findTransitions(tz, from, to, max) {
+  const step = 6 * HOUR;
+  const out = [];
+  let lo = Math.floor(from / SEC) * SEC;
+  let prev = tzOffsetMin(tz, lo);
+  for (let t = lo + step; t <= to + step && out.length < max; t += step) {
+    const o = tzOffsetMin(tz, t);
+    if (o !== prev) {
+      let a = t - step, b = t;
+      while (b - a > SEC) {
+        const mid = a + Math.floor((b - a) / (2 * SEC)) * SEC;
+        if (tzOffsetMin(tz, mid) === prev) a = mid; else b = mid;
+      }
+      out.push({ at: b, from: prev, to: o });
+      prev = o;
+    }
+  }
+  return out;
+}
+
+/** Ermittelt, ob tz Sommerzeit hat, ob sie aktiv ist und die nächsten Umstellungen. */
+function dstInfo(tz, now) {
+  const y = new Date(now).getUTCFullYear();
+  const jan = tzOffsetMin(tz, Date.UTC(y, 0, 1));
+  const jul = tzOffsetMin(tz, Date.UTC(y, 6, 1));
+  const cur = tzOffsetMin(tz, now);
+  const transitions = findTransitions(tz, now, now + 400 * DAY, 6);
+  const offs = [jan, jul, cur];
+  transitions.forEach(t => offs.push(t.from, t.to));
+  const lo = Math.min(...offs), hi = Math.max(...offs);
+  const hasDst = lo !== hi;
+  const std = hasDst ? lo : cur;
+  const dst = hasDst ? hi : cur;
+  return {
+    tz, cur, std, dst, hasDst,
+    isDst: hasDst && cur > std,
+    delta: hasDst ? dst - std : 60,
+    transitions,
+    nextStart: transitions.find(t => t.to > t.from) || null,
+    nextEnd: transitions.find(t => t.to < t.from) || null,
+    computedAt: now,
+    recalcAt: Math.min(transitions.length ? transitions[0].at : Infinity, now + HOUR)
+  };
+}
+
+/** Effektiver Offset je nach Modus ('auto' | 'summer' | 'winter'). */
+function effectiveOffset(info, cur, mode) {
+  if (mode === 'summer') return info.std + info.delta;
+  if (mode === 'winter') return info.std;
+  return cur;
+}
+
+function formatOffset(min) {
+  const s = min < 0 ? '-' : '+';
+  const a = Math.abs(min);
+  return `UTC${s}${String(Math.floor(a / 60)).padStart(2, '0')}:${String(a % 60).padStart(2, '0')}`;
+}
+
+function toHex(sec) {
+  return (sec < 0 ? '-0x' : '0x') + Math.abs(sec).toString(16).toUpperCase();
+}
+function toBin(sec, pad32) {
+  let s = Math.abs(sec).toString(2);
+  if (pad32 && s.length < 32) s = s.padStart(32, '0');
+  else if (s.length % 8) s = s.padStart(s.length + 8 - (s.length % 8), '0');
+  return (sec < 0 ? '-' : '') + s.replace(/(.{8})(?=.)/g, '$1 ');
+}
+
+function zoneToMin(z) {
+  if (!z) return null;
+  if (/^(z|utc|gmt)$/i.test(z)) return 0;
+  const m = /^([+-])(\d{2}):?(\d{2})?$/.exec(z);
+  if (!m) return NaN;
+  const h = +m[2], mi = +(m[3] || 0);
+  if (h > 23 || mi > 59) return NaN;
+  return (m[1] === '-' ? -1 : 1) * (h * 60 + mi);
+}
+
+function validYMD(y, mo, d) {
+  if (mo < 1 || mo > 12 || d < 1) return false;
+  const u = new Date(0);
+  u.setUTCFullYear(y, mo - 1, d);
+  return u.getUTCMonth() === mo - 1 && u.getUTCDate() === d;
+}
+
+function buildDate(y, mo, d, h, mi, s, ms, zone) {
+  if (!validYMD(y, mo, d) || h > 23 || mi > 59 || s > 59) return { error: 'date' };
+  const zm = zoneToMin(zone);
+  if (Number.isNaN(zm)) return { error: 'date' };
+  if (zm !== null) {
+    const u = new Date(0);
+    u.setUTCFullYear(y, mo - 1, d);
+    u.setUTCHours(h, mi, s, ms);
+    const v = u.getTime() - zm * MIN;
+    return Number.isFinite(v) && Math.abs(v) <= MAX_MS ? { ms: v, kind: 'date' } : { error: 'range' };
+  }
+  // Ortszeit des Systems
+  const L = new Date(2000, 0, 1);
+  L.setFullYear(y, mo - 1, d);
+  L.setHours(h, mi, s, ms);
+  const v = L.getTime();
+  if (!Number.isFinite(v) || Math.abs(v) > MAX_MS) return { error: 'range' };
+  const r = { ms: v, kind: 'date', local: true };
+  if (L.getHours() !== h || L.getMinutes() !== mi || L.getDate() !== d) {
+    r.warn = 'gap';
+  } else {
+    const o1 = new Date(v - DAY).getTimezoneOffset(), o2 = new Date(v + DAY).getTimezoneOffset();
+    if (o1 !== o2) {
+      const alt = new Date(v + Math.abs(o1 - o2) * MIN);
+      if (alt.getHours() === h && alt.getMinutes() === mi && alt.getSeconds() === s && alt.getDate() === d) r.warn = 'ambiguous';
+    }
+  }
+  return r;
+}
+
+const RE_ISO = /^([+-]\d{6}|\d{4})-(\d{1,2})-(\d{1,2})(?:(?:t|\s+)(\d{1,2}):(\d{2})(?::(\d{2})(?:[.,](\d+))?)?)?\s*(z|utc|gmt|[+-]\d{2}(?::?\d{2})?)?$/i;
+const RE_DE = /^(\d{1,2})\.(\d{1,2})\.(\d{4})(?:,?\s+(\d{1,2}):(\d{2})(?::(\d{2}))?)?\s*(?:uhr)?\s*(z|utc|gmt|[+-]\d{2}(?::?\d{2})?)?$/i;
+const RE_SL = /^(\d{1,2})\/(\d{1,2})\/(\d{4})(?:,?\s+(\d{1,2}):(\d{2})(?::(\d{2}))?\s*(am|pm)?)?\s*(z|utc|gmt|[+-]\d{2}(?::?\d{2})?)?$/i;
+
+function parseDate(str, slashMDY) {
+  let m = RE_ISO.exec(str);
+  if (m) {
+    const frac = m[7] ? +(m[7] + '00').slice(0, 3) : 0;
+    return buildDate(+m[1], +m[2], +m[3], +(m[4] || 0), +(m[5] || 0), +(m[6] || 0), frac, m[8]);
+  }
+  m = RE_DE.exec(str);
+  if (m) return buildDate(+m[3], +m[2], +m[1], +(m[4] || 0), +(m[5] || 0), +(m[6] || 0), 0, m[7]);
+  m = RE_SL.exec(str);
+  if (m) {
+    let h = +(m[4] || 0);
+    if (m[7]) {
+      if (h < 1 || h > 12) return { error: 'date' };
+      h = (h % 12) + (/pm/i.test(m[7]) ? 12 : 0);
+    }
+    const mo = slashMDY ? +m[1] : +m[2], d = slashMDY ? +m[2] : +m[1];
+    return buildDate(+m[3], mo, d, h, +(m[5] || 0), +(m[6] || 0), 0, m[8]);
+  }
+  return { error: 'invalid' };
+}
+
+function secBigToResult(big, kind) {
+  if (big > 8640000000000n || big < -8640000000000n) return { error: 'range' };
+  return { ms: Number(big) * SEC, kind };
+}
+
+function parseNumber(str) {
+  const s = str.replace(/[\s_']/g, '');
+  if (/^[-+]?\d{1,3}(?:([.,])\d{3})(?:\1\d{3})*$/.test(s)) {
+    // Tausendertrennzeichen (1.764.000.000 oder 1,764,000,000)
+    return Number(s.replace(/[.,]/g, ''));
+  }
+  if (/^[-+]?\d+(?:[.,]\d+)?$/.test(s)) return Number(s.replace(',', '.'));
+  return NaN;
+}
+
+/**
+ * Wandelt eine Eingabe in Millisekunden um.
+ * mode: 'auto' | 'date' | 'sec' | 'ms' | 'hex' | 'bin'
+ * Rückgabe: { ms, kind, warn? } oder { error: 'invalid' | 'date' | 'range' } oder null (leer)
+ */
+function parseInput(raw, mode, opts) {
+  const str = String(raw || '').trim();
+  if (!str) return null;
+  const slashMDY = !!(opts && opts.slashMDY);
+  const compact = str.replace(/[\s_]/g, '');
+  const parseHex = () => {
+    const m = /^([-+]?)(?:0x)?([0-9a-f]+)$/i.exec(compact);
+    if (!m) return { error: 'invalid' };
+    const v = BigInt('0x' + m[2]);
+    return secBigToResult(m[1] === '-' ? -v : v, 'hex');
+  };
+  const parseBin = () => {
+    const m = /^([-+]?)(?:0b)?([01]+)$/i.exec(compact);
+    if (!m) return { error: 'invalid' };
+    const v = BigInt('0b' + m[2]);
+    return secBigToResult(m[1] === '-' ? -v : v, 'bin');
+  };
+  const fromNum = (n, kind) => {
+    if (!Number.isFinite(n)) return { error: 'invalid' };
+    const ms = kind === 'ms' ? Math.round(n) : Math.round(n * SEC);
+    return Math.abs(ms) <= MAX_MS ? { ms, kind } : { error: 'range' };
+  };
+  switch (mode) {
+    case 'hex': return parseHex();
+    case 'bin': return parseBin();
+    case 'sec': return fromNum(parseNumber(str), 'sec');
+    case 'ms': return fromNum(parseNumber(str), 'ms');
+    case 'date': return parseDate(str, slashMDY);
+  }
+  // automatisch
+  if (/^[-+]?0x/i.test(compact)) return parseHex();
+  if (/^[-+]?0b/i.test(compact)) return parseBin();
+  const n = parseNumber(str);
+  if (Number.isFinite(n)) return fromNum(n, Math.abs(n) >= 1e11 && Number.isInteger(n) ? 'ms' : 'sec');
+  if (/^[0-9a-f]+$/i.test(compact) && /[a-f]/i.test(compact)) return parseHex();
+  return parseDate(str, slashMDY);
+}
+
+function milestoneList() {
+  const map = new Map();
+  const add = (v, tag) => { if (!map.has(v) || tag) map.set(v, tag || map.get(v) || null); };
+  for (let v = 100000000; v <= 4300000000; v += 100000000) add(v);
+  [1111111111, 2222222222, 3333333333].forEach(v => add(v, 'rep'));
+  add(1234567890, 'seq');
+  add(2000000000, '2bn');
+  add(Y2038, 'y2038');
+  add(4294967295, 'u32');
+  return [...map.entries()].map(([v, tag]) => ({ v, tag })).sort((a, b) => a.v - b.v);
+}
+
+/* =====================================================================
+   Zustand & Speicher
+   ===================================================================== */
+const LS_LANG = 'epochalypse.lang', LS_MODE = 'epochalypse.dstMode';
+function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* ignorieren */ } }
+
+function detectLang() {
+  const langs = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || 'en'];
+  for (const l of langs) {
+    if (/^de\b/i.test(l)) return 'de';
+    if (/^en\b/i.test(l)) return 'en';
+  }
+  return 'en';
+}
+function localeFor(lang) {
+  if (lang === 'de') return 'de-DE';
+  const langs = navigator.languages || [navigator.language];
+  const en = langs.find(l => /^en-[a-z]{2}$/i.test(l || ''));
+  return en && Intl.DateTimeFormat.supportedLocalesOf([en]).length ? en : 'en-US';
+}
+
+const state = {
+  lang: (s => (s === 'de' || s === 'en') ? s : detectLang())(lsGet(LS_LANG)),
+  mode: (s => ['auto', 'summer', 'winter'].includes(s) ? s : 'auto')(lsGet(LS_MODE)),
+  locale: 'de-DE',
+  tz: 'UTC',
+  info: null,
+  adj: 0,
+  popup: null
+};
+
+function t(key, ...args) {
+  const v = I18N[state.lang][key] !== undefined ? I18N[state.lang][key] : I18N.de[key];
+  return typeof v === 'function' ? v(...args) : v;
+}
+
+/* =====================================================================
+   Formatierung
+   ===================================================================== */
+let F = {};
+function buildFormatters() {
+  const loc = state.locale;
+  const tOpt = { hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23' };
+  const dOpt = { weekday: 'short', year: 'numeric', month: '2-digit', day: '2-digit' };
+  F = {
+    num: new Intl.NumberFormat(loc),
+    pct: new Intl.NumberFormat(loc, { style: 'percent', minimumFractionDigits: 6, maximumFractionDigits: 6 }),
+    rtf: new Intl.RelativeTimeFormat(loc, { numeric: 'auto' }),
+    wallTime: new Intl.DateTimeFormat(loc, Object.assign({ timeZone: 'UTC' }, tOpt)),
+    wallDate: new Intl.DateTimeFormat(loc, Object.assign({ timeZone: 'UTC' }, dOpt, { weekday: 'long' })),
+    wallFull: new Intl.DateTimeFormat(loc, Object.assign({ timeZone: 'UTC' }, dOpt, tOpt)),
+    wallHM: new Intl.DateTimeFormat(loc, { timeZone: 'UTC', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }),
+    utcFull: new Intl.DateTimeFormat(loc, Object.assign({ timeZone: 'UTC' }, dOpt, tOpt)),
+    localFull: new Intl.DateTimeFormat(loc, Object.assign({}, dOpt, tOpt, { timeZoneName: 'short' }))
+  };
+}
+const wall = (fmt, ms, off) => fmt.format(new Date(ms + off * MIN));
+const fmtNum = n => F.num.format(n);
+
+function fmtDur(min) {
+  const a = Math.abs(min), h = Math.floor(a / 60), m = a % 60;
+  const parts = [];
+  if (h) parts.push(`${h} ${t('dur.h')}`);
+  if (m) parts.push(`${m} ${t('dur.min')}`);
+  return parts.join(' ') || `0 ${t('dur.min')}`;
+}
+function relTime(diffMs) {
+  const s = diffMs / SEC, a = Math.abs(s);
+  let unit, v;
+  if (a >= 2 * 365.25 * 86400) { unit = 'year'; v = s / (365.25 * 86400); }
+  else if (a >= 60 * 86400) { unit = 'month'; v = s / (30.4375 * 86400); }
+  else if (a >= 86400) { unit = 'day'; v = s / 86400; }
+  else if (a >= 3600) { unit = 'hour'; v = s / 3600; }
+  else if (a >= 60) { unit = 'minute'; v = s / 60; }
+  else { unit = 'second'; v = s; }
+  return F.rtf.format(Math.trunc(v), unit);
+}
+function relDays(diffMs) {
+  const days = Math.trunc(diffMs / DAY);
+  return days === 0 ? relTime(diffMs) : F.rtf.format(days, 'day');
+}
+function esc(s) {
+  return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+
+/* =====================================================================
+   DOM
+   ===================================================================== */
+const $ = id => document.getElementById(id);
+function setText(el, s) { if (el._t !== s) { el._t = s; el.textContent = s; } }
+function setHTML(el, s) { if (el._h !== s) { el._h = s; el.innerHTML = s; } }
+
+function applyLang() {
+  state.locale = localeFor(state.lang);
+  document.documentElement.lang = state.lang;
+  buildFormatters();
+  document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = t(el.dataset.i18n); });
+  document.querySelectorAll('[data-i18n-html]').forEach(el => { el.innerHTML = t(el.dataset.i18nHtml); });
+  document.querySelectorAll('[data-i18n-ph]').forEach(el => { el.placeholder = t(el.dataset.i18nPh); });
+  document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === state.lang)));
+  // Zwischenspeicher leeren, damit alles neu gezeichnet wird
+  document.querySelectorAll('*').forEach(el => { el._t = undefined; el._h = undefined; });
+  renderAll(Date.now());
+  renderConverter();
+  syncPopup();
+}
+
+function ensureInfo(now) {
+  let tz = 'UTC';
+  try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC'; } catch (e) { /* UTC */ }
+  if (!state.info || state.tz !== tz || now >= state.info.recalcAt) {
+    state.tz = tz;
+    state.info = dstInfo(tz, now);
+  }
+  return state.info;
+}
+
+function renderLive(now) {
+  const info = ensureInfo(now);
+  const cur = tzOffsetMin(state.tz, now);
+  const eff = effectiveOffset(info, cur, state.mode);
+  const adj = eff - cur;
+  const adjChanged = adj !== state.adj;
+  state.adj = adj;
+  const manual = state.mode !== 'auto';
+
+  setText($('clock'), wall(F.wallTime, now, eff));
+  $('clock').classList.toggle('manual', manual && adj !== 0);
+  setText($('localDate'), wall(F.wallDate, now, eff));
+  setText($('tzName'), state.tz);
+  setText($('tzOffset'), manual && adj !== 0
+    ? `${formatOffset(eff)} (${t('st.manual')}; ${t('live.system')}: ${formatOffset(cur)})`
+    : formatOffset(eff));
+
+  let st;
+  if (manual) st = `${t(state.mode === 'summer' ? 'mode.summer' : 'mode.winter')} (${t('st.manual')})`;
+  else if (!info.hasDst) st = t('st.none');
+  else st = t(info.isDst ? 'st.summer' : 'st.winter');
+  setText($('tzDst'), st);
+
+  const banner = $('manualBanner');
+  banner.hidden = !manual;
+  if (manual) {
+    const mName = t(state.mode === 'summer' ? 'mode.summer' : 'mode.winter');
+    setText(banner, adj !== 0 ? t('manual.diff', mName, (adj > 0 ? '+' : '−') + fmtDur(adj)) : t('manual.same', mName));
+  }
+
+  const sec = Math.floor(now / SEC);
+  setText($('unixVal'), String(sec));
+  setText($('unixGrp'), fmtNum(sec));
+  setText($('unixHex'), toHex(sec));
+  setText($('unixBin'), toBin(sec, true));
+  setText($('utcVal'), F.utcFull.format(new Date(now)) + ' UTC');
+  if (adjChanged) syncPopup();
+}
+
+function transHTML(label, tr) {
+  const before = wall(F.wallHM, tr.at, tr.from), after = wall(F.wallHM, tr.at, tr.to);
+  const day = wall(F.wallDate, tr.at, tr.from);
+  const diff = tr.to - tr.from;
+  const dir = diff > 0 ? t('dst.fwd', fmtDur(diff)) : t('dst.back', fmtDur(diff));
+  const utc = F.wallHM.format(new Date(tr.at));
+  return `<div class="trans"><span class="k">${esc(label)}</span>${esc(day)}, ${esc(before)} → ${esc(after)} <span class="dim">(${esc(dir)}; ${esc(utc)} UTC; ${esc(relTime(tr.at - Date.now()))})</span></div>`;
+}
+
+function renderDstPanel(now) {
+  const info = ensureInfo(now);
+  let h = '';
+  if (!info.hasDst) {
+    h += `<p><b>${esc(t('dst.none'))}</b></p><p class="dim">${esc(t('dst.noneDetail', info.tz, formatOffset(info.cur)))}</p>`;
+  } else {
+    h += `<p>${esc(t('dst.has', info.tz, formatOffset(info.std), formatOffset(info.dst)))}<br>${esc(t(info.isDst ? 'dst.nowSummer' : 'dst.nowWinter'))}</p>`;
+    const items = [];
+    if (info.nextStart) items.push([info.nextStart.at, transHTML(t('dst.start'), info.nextStart)]);
+    if (info.nextEnd) items.push([info.nextEnd.at, transHTML(t('dst.end'), info.nextEnd)]);
+    if (!items.length && info.transitions.length) items.push([0, transHTML(t('dst.other'), info.transitions[0])]);
+    items.sort((a, b) => a[0] - b[0]);
+    h += items.length ? items.map(x => x[1]).join('') : `<p class="dim">${esc(t('dst.noFuture'))}</p>`;
+  }
+  if (state.mode !== 'auto') h += `<p class="warn">${esc(t('dst.manualNote'))}</p>`;
+  setHTML($('dstInfo'), h);
+}
+
+function renderGag(now) {
+  const target = Y2038 * SEC;
+  setText($('cdTarget'), t('gag.target', F.utcFull.format(new Date(target)), F.localFull.format(new Date(target))));
+  const left = Y2038 - Math.floor(now / SEC);
+  if (left > 0) {
+    const d = Math.floor(left / 86400), r = left % 86400;
+    const hms = [Math.floor(r / 3600), Math.floor(r / 60) % 60, r % 60].map(x => String(x).padStart(2, '0')).join(':');
+    setHTML($('countdown'), `${esc(fmtNum(d))}<span class="u">${esc(t('gag.days', d))}</span>${hms}`);
+    setText($('cdSec'), t('gag.secLeft', fmtNum(left)));
+  } else {
+    setHTML($('countdown'), '0<span class="u">' + esc(t('gag.days', 0)) + '</span>00:00:00');
+    setText($('cdSec'), t('gag.done'));
+  }
+  const frac = Math.min(1, Math.max(0, now / SEC / Y2038));
+  $('progBar').style.width = (frac * 100).toFixed(4) + '%';
+  $('progBox').setAttribute('aria-valuenow', (frac * 100).toFixed(2));
+  setText($('progText'), t('gag.progress', F.pct.format(frac)));
+
+  // Meilensteine (nur bei Minutenwechsel neu)
+  const minuteKey = Math.floor(now / MIN) + state.lang;
+  if ($('msBody')._k !== minuteKey) {
+    $('msBody')._k = minuteKey;
+    const list = milestoneList();
+    const nowSec = now / SEC;
+    const future = list.filter(m => m.v > nowSec).slice(0, 7);
+    const past = list.filter(m => m.v <= nowSec);
+    const fmtDate = v => F.localFull.format(new Date(v * SEC));
+    $('msBody').innerHTML = future.map(m =>
+      `<tr><td class="n">${esc(fmtNum(m.v))}${m.tag ? `<span class="tag">${esc(t('tag.' + m.tag))}</span>` : ''}</td><td>${esc(fmtDate(m.v))}</td><td>${esc(relDays(m.v * SEC - now))}</td></tr>`
+    ).join('');
+    const last = past[past.length - 1];
+    setText($('msLast'), last ? t('ms.last', fmtNum(last.v), fmtDate(last.v)) : '');
+    const two = 2000000000;
+    setHTML($('msHighlight'), t(two > nowSec ? 'ms.highlightFuture' : 'ms.highlightPast',
+      esc(fmtNum(two)), esc(fmtDate(two)), esc(relDays(two * SEC - now))));
+  }
+}
+
+function renderAll(now) {
+  renderLive(now);
+  renderDstPanel(now);
+  renderGag(now);
+}
+
+/* ---------- Umrechner ---------- */
+function renderConverter() {
+  const input = $('convInput').value;
+  const mode = $('convType').value;
+  const status = $('convStatus'), table = $('convOut');
+  const res = parseInput(input, mode, { slashMDY: /^en-US$/i.test(state.locale) });
+  if (!res) { status.innerHTML = ''; table.hidden = true; return; }
+  if (res.error) {
+    status.innerHTML = `<div class="err">${esc(t('err.' + res.error))}</div>`;
+    table.hidden = true;
+    return;
+  }
+  const ms = res.ms;
+  const sec = Math.floor(ms / SEC);
+  const now = Date.now();
+  const off = tzOffsetMin(state.tz, ms);
+  let isoLocal = '';
+  try {
+    isoLocal = new Date(ms + off * MIN).toISOString().replace('Z', '') +
+      (off === 0 ? 'Z' : formatOffset(off).slice(3));
+  } catch (e) { isoLocal = '—'; }
+  const secStr = ms % SEC === 0 ? String(sec) : (ms / SEC).toFixed(3);
+  const msgs = [`<div class="dim">${esc(t('conv.detected', t('kind.' + res.kind)))}</div>`];
+  if (res.warn) msgs.push(`<div class="warn">⚠ ${esc(t('warn.' + res.warn, F.localFull.format(new Date(ms))))}</div>`);
+  if (sec > Y2038 || sec < -2147483648) msgs.push(`<div class="warn">⚠ ${esc(t('warn.y2038'))}</div>`);
+  if (ms % SEC !== 0) msgs.push(`<div class="dim">${esc(t('warn.frac'))}</div>`);
+  status.innerHTML = msgs.join('');
+
+  const rows = [
+    ['out.sec', secStr, fmtNum(ms / SEC)],
+    ['out.ms', String(ms), fmtNum(ms)],
+    ['out.hex', toHex(sec)],
+    ['out.bin', toBin(sec, Math.abs(sec) < 2 ** 32)],
+    [t('out.local', state.tz), F.localFull.format(new Date(ms))],
+    ['out.utc', F.utcFull.format(new Date(ms)) + ' UTC'],
+    ['out.iso', new Date(ms).toISOString()],
+    ['out.isoLocal', isoLocal],
+    ['out.rel', relTime(ms - now), null, true]
+  ];
+  table.tBodies[0].innerHTML = rows.map(([k, v, sub, noCopy], i) => {
+    const label = k.startsWith('out.') ? t(k) : k;
+    return `<tr><td class="l">${esc(label)}</td><td class="v"><code>${esc(v)}</code>${sub && sub !== v ? `<span class="s">${esc(sub)}</span>` : ''}</td>` +
+      `<td class="c">${noCopy ? '' : `<button type="button" class="copy" data-i="${i}">${esc(t('copy'))}</button>`}</td></tr>`;
+  }).join('');
+  table._vals = rows.map(r => r[1]);
+  table.hidden = false;
+}
+
+function copyText(text, btn) {
+  const done = () => { btn.textContent = t('copied'); setTimeout(() => { btn.textContent = t('copy'); }, 1200); };
+  const fallback = () => {
+    const ta = document.createElement('textarea');
+    ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); done(); } catch (e) { /* nichts */ }
+    ta.remove();
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, fallback);
+  else fallback();
+}
+
+function pickerValue(ms) {
+  const d = new Date(ms), p = n => String(n).padStart(2, '0');
+  return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}T${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`;
+}
+
+/* ---------- Mini-Fenster ---------- */
+function popupMain() {
+  var T = {
+    de: { unix: 'Unix-Zeit', manual: 'manuelle Sommer-/Winterzeit', title: 'Epochalypse – Uhr' },
+    en: { unix: 'Unix time', manual: 'manual summer/winter time', title: 'Epochalypse – clock' }
+  };
+  var st = { lang: 'de', locale: 'de-DE', adj: 0 }, fT, fD, nf;
+  function $(id) { return document.getElementById(id); }
+  window.EP_set = function (lang, locale, adj) {
+    st.lang = T[lang] ? lang : 'en'; st.locale = locale; st.adj = adj;
+    fT = new Intl.DateTimeFormat(locale, { timeZone: 'UTC', hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23' });
+    fD = new Intl.DateTimeFormat(locale, { timeZone: 'UTC', weekday: 'short', year: 'numeric', month: '2-digit', day: '2-digit' });
+    nf = new Intl.NumberFormat(locale);
+    document.documentElement.lang = st.lang;
+    document.title = T[st.lang].title;
+    $('l').textContent = T[st.lang].unix;
+    $('m').textContent = adj ? '⚠ ' + T[st.lang].manual : '';
+    $('c').className = adj ? 'manual' : '';
+    tick(true);
+  };
+  var timer = null;
+  function tick(once) {
+    var now = Date.now();
+    if (fT) {
+      var off = -new Date(now).getTimezoneOffset() + st.adj;
+      var w = new Date(now + off * 60000);
+      $('c').textContent = fT.format(w);
+      $('d').textContent = fD.format(w);
+      var s = Math.floor(now / 1000);
+      $('u').textContent = String(s);
+      $('g').textContent = nf.format(s);
+    }
+    if (once === true) return;
+    timer = setTimeout(tick, 1000 - (now % 1000) + 5);
+  }
+  tick();
+}
+
+function popupHTML() {
+  return '<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Epochalypse</title><style>' +
+    'html,body{margin:0;height:100%;background:#050805;color:#33ff66;font-family:ui-monospace,"Cascadia Mono",Consolas,Menlo,"Courier New",monospace}' +
+    'body{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:8px;box-sizing:border-box}' +
+    '#c{font-size:min(18vw,30vh);font-weight:bold;line-height:1.05;text-shadow:0 0 12px rgba(51,255,102,.55);font-variant-numeric:tabular-nums}' +
+    '#c.manual{color:#ffd23f}#d,#g{color:#9dffb5;font-size:min(5vw,7vh)}#l{color:#5f8f6a;margin-top:2vh;font-size:min(4.5vw,6vh)}' +
+    '#u{font-size:min(10vw,14vh);font-weight:bold;text-shadow:0 0 6px rgba(51,255,102,.45);font-variant-numeric:tabular-nums}#m{color:#ffd23f;font-size:min(4vw,5vh)}' +
+    '</style></head><body><div id="c">--:--:--</div><div id="d"></div><div id="l"></div><div id="u"></div><div id="g"></div><div id="m"></div>' +
+    '<script>(' + popupMain.toString() + ')();<\/script></body></html>';
+}
+
+function syncPopup() {
+  const w = state.popup;
+  if (w && !w.closed && typeof w.EP_set === 'function') {
+    try { w.EP_set(state.lang, state.locale, state.adj); } catch (e) { /* Fenster nicht erreichbar */ }
+  }
+}
+
+function openPopup() {
+  const msg = $('popupMsg');
+  let w = null;
+  try { w = window.open('', 'epochalypse-mini', 'popup=yes,width=440,height=280'); } catch (e) { w = null; }
+  if (!w) { msg.textContent = t('popup.blocked'); return; }
+  let ready = false;
+  try { ready = typeof w.EP_set === 'function'; } catch (e) { ready = false; }
+  if (!ready) {
+    w.document.open();
+    w.document.write(popupHTML());
+    w.document.close();
+  }
+  state.popup = w;
+  syncPopup();
+  try { w.focus(); } catch (e) { /* egal */ }
+  msg.textContent = t('popup.opened');
+}
+
+/* ---------- Taktgeber ---------- */
+function tick() {
+  const now = Date.now();
+  try { renderAll(now); } catch (e) { console.error(e); }
+  setTimeout(tick, SEC - (now % SEC) + 5);
+}
+
+/* ---------- Ereignisse ---------- */
+document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', () => {
+  state.lang = b.dataset.lang;
+  lsSet(LS_LANG, state.lang);
+  applyLang();
+}));
+document.querySelectorAll('input[name=dstmode]').forEach(r => {
+  r.checked = r.value === state.mode;
+  r.addEventListener('change', () => {
+    if (!r.checked) return;
+    state.mode = r.value;
+    lsSet(LS_MODE, state.mode);
+    renderAll(Date.now());
+    syncPopup();
+  });
+});
+$('convInput').addEventListener('input', renderConverter);
+$('convType').addEventListener('change', renderConverter);
+$('convPicker').addEventListener('change', () => {
+  if (!$('convPicker').value) return;
+  $('convInput').value = $('convPicker').value.replace('T', ' ');
+  $('convType').value = 'auto';
+  renderConverter();
+});
+$('convNow').addEventListener('click', () => {
+  const now = Date.now();
+  $('convInput').value = String(Math.floor(now / SEC));
+  $('convType').value = 'auto';
+  $('convPicker').value = pickerValue(now);
+  renderConverter();
+});
+document.querySelectorAll('[data-ex]').forEach(b => b.addEventListener('click', () => {
+  $('convInput').value = b.dataset.ex;
+  $('convType').value = 'auto';
+  renderConverter();
+}));
+$('convOut').addEventListener('click', e => {
+  const b = e.target.closest('button.copy');
+  if (b) copyText($('convOut')._vals[+b.dataset.i], b);
+});
+$('popupBtn').addEventListener('click', openPopup);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) { state.info = null; renderAll(Date.now()); } });
+
+// Für Tests und Neugierige
+window.Epochalypse = {
+  tzOffsetMin, findTransitions, dstInfo, effectiveOffset, formatOffset, toHex, toBin,
+  parseInput, milestoneList, popupHTML, state, I18N,
+  setLang: l => { state.lang = l; lsSet(LS_LANG, l); applyLang(); },
+  setMode: m => { const r = document.querySelector(`input[name=dstmode][value="${m}"]`); r.checked = true; r.dispatchEvent(new Event('change')); }
+};
+
+applyLang();
+tick();
+})();
+</script>
+</body>
+</html>
