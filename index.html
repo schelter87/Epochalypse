@@ -319,7 +319,12 @@ table.out tr.src td { background: rgba(51,255,102,.06); }
     <div><dt data-i18n="live.hex"></dt><dd id="unixHex"></dd></div>
     <div><dt data-i18n="live.bin"></dt><dd id="unixBin" class="bin"></dd></div>
     <div><dt data-i18n="live.utc"></dt><dd id="utcVal"></dd></div>
+    <div><dt data-i18n="live.beat"></dt><dd id="beatVal"></dd></div>
   </dl>
+  <details class="info">
+    <summary data-i18n="beat.infoSummary"></summary>
+    <div data-i18n-html="beat.infoBody"></div>
+  </details>
 </section>
 
 <!-- SOMMER-/WINTERZEIT -->
@@ -486,6 +491,9 @@ const I18N = {
     'live.hex': 'Hexadezimal',
     'live.bin': 'Binär (32 Bit)',
     'live.utc': 'UTC',
+    'live.beat': 'Swatch Internet Time (.beat)',
+    'beat.infoSummary': 'Was ist .beat?',
+    'beat.infoBody': `<p><b>Swatch Internet Time</b> teilt den Tag in <b>1000 Beats</b> statt in 24 Stunden. Ein Beat dauert 86,4 Sekunden, also <b>1 Min. 26,4 Sek.</b> Geschrieben wird die Zeit mit „@“ und drei Stellen, z. B. <b>@500</b> – genauer auch mit zwei Nachkommastellen wie @500.25 (immer abgerundet).</p><p>Bezug ist die <b>Biel Mean Time (BMT) = UTC+1</b>, ganzjährig <b>ohne Sommerzeit</b> (in Biel in der Schweiz sitzt Swatch). @000 ist also Mitternacht in Biel bzw. 23:00 UTC. Die Beat-Zeit ist <b>weltweit gleich</b> – unabhängig von Zeitzone und Sommer-/Winterzeit, auch von deiner manuellen Auswahl hier.</p>`,
     'live.system': 'System',
     'st.summer': 'Sommerzeit aktiv',
     'st.winter': 'Winterzeit / Normalzeit aktiv',
@@ -541,6 +549,7 @@ const I18N = {
     'out.iso': 'ISO 8601 (UTC)',
     'out.isoLocal': 'ISO 8601 (lokal)',
     'out.rel': 'Relativ zu jetzt',
+    'out.beat': 'Swatch Internet Time (.beat)',
     'copy': 'Kopieren',
     'copied': 'Kopiert!',
     'err.invalid': 'Eingabe nicht erkannt. Bitte Format prüfen oder oben auswählen.',
@@ -651,6 +660,9 @@ const I18N = {
     'live.hex': 'Hexadecimal',
     'live.bin': 'Binary (32 bit)',
     'live.utc': 'UTC',
+    'live.beat': 'Swatch Internet Time (.beat)',
+    'beat.infoSummary': 'What is .beat?',
+    'beat.infoBody': `<p><b>Swatch Internet Time</b> divides the day into <b>1000 beats</b> instead of 24 hours. One beat lasts 86.4 seconds, i.e. <b>1 min 26.4 s</b>. The time is written with “@” and three digits, e.g. <b>@500</b> – more precisely with two decimals such as @500.25 (always rounded down).</p><p>It is based on <b>Biel Mean Time (BMT) = UTC+1</b>, all year round <b>without daylight saving time</b> (Swatch is based in Biel, Switzerland). So @000 is midnight in Biel, i.e. 23:00 UTC. Beat time is <b>the same worldwide</b> – independent of time zones and summer/winter time, including your manual selection here.</p>`,
     'live.system': 'system',
     'st.summer': 'Daylight saving time (summer time) active',
     'st.winter': 'Standard time (winter time) active',
@@ -706,6 +718,7 @@ const I18N = {
     'out.iso': 'ISO 8601 (UTC)',
     'out.isoLocal': 'ISO 8601 (local)',
     'out.rel': 'Relative to now',
+    'out.beat': 'Swatch Internet Time (.beat)',
     'copy': 'Copy',
     'copied': 'Copied!',
     'err.invalid': 'Input not recognised. Please check the format or choose one above.',
@@ -899,6 +912,18 @@ function formatOffset(min) {
   const s = min < 0 ? '-' : '+';
   const a = Math.abs(min);
   return `UTC${s}${String(Math.floor(a / 60)).padStart(2, '0')}:${String(a % 60).padStart(2, '0')}`;
+}
+
+/**
+ * Swatch Internet Time: 1 Tag = 1000 Beats, Bezug BMT = UTC+1 ohne Sommerzeit.
+ * Rechnet in ganzen Millisekunden (1/100 Beat = 864 ms) und rundet immer ab.
+ * Liefert { beat: '@041', precise: '@041.66' } – unabhängig von Systemzeitzone und Sommerzeit-Modus.
+ */
+function swatchBeat(ms) {
+  const msOfDay = (((Math.floor(ms) + HOUR) % DAY) + DAY) % DAY;
+  const cb = Math.floor(msOfDay / 864);   // Hundertstel-Beats, 0 … 99999
+  const b = String(Math.floor(cb / 100)).padStart(3, '0');
+  return { beat: '@' + b, precise: '@' + b + '.' + String(cb % 100).padStart(2, '0') };
 }
 
 function toHex(sec) {
@@ -1364,7 +1389,14 @@ function renderLive(now) {
   setText($('unixHex'), toHex(sec));
   setText($('unixBin'), toBin(sec, true));
   setText($('utcVal'), F.utcFull.format(new Date(now)) + ' UTC');
+  renderBeat(now);
   if (adjChanged) syncPopup();
+}
+
+/** Beat-Zeit (unabhängig von Zeitzone und Sommerzeit-Modus). */
+function renderBeat(now) {
+  const b = swatchBeat(now);
+  setText($('beatVal'), `${b.beat} (${b.precise})`);
 }
 
 function transHTML(label, tr) {
@@ -1629,6 +1661,7 @@ function renderConverter() {
     isoLocal = new Date(ms + off * MIN).toISOString().replace('Z', '') +
       (off === 0 ? 'Z' : formatOffset(off).slice(3));
   } catch (e) { isoLocal = '—'; }
+  const beat = swatchBeat(ms);
   const secStr = ms % SEC === 0 ? String(sec) : (ms / SEC).toFixed(3);
   const msgs = [`<div class="dim">${esc(t('conv.detected', t('kind.' + res.kind)))}</div>`];
   if (res.warn) msgs.push(`<div class="warn">⚠ ${esc(t('warn.' + res.warn, F.localFull.format(new Date(ms))))}</div>`);
@@ -1645,6 +1678,7 @@ function renderConverter() {
     ['out.utc', F.utcFull.format(new Date(ms)) + ' UTC'],
     ['out.iso', new Date(ms).toISOString()],
     ['out.isoLocal', isoLocal],
+    ['out.beat', beat.beat, beat.precise, false, beat.precise],   // kopiert wird der genaue Wert
     ['out.rel', relTime(ms - now), null, true]
   ];
   table.tBodies[0].innerHTML = rows.map(([k, v, sub, noCopy], i) => {
@@ -1652,7 +1686,7 @@ function renderConverter() {
     return `<tr><td class="l">${esc(label)}</td><td class="v"><code>${esc(v)}</code>${sub && sub !== v ? `<span class="s">${esc(sub)}</span>` : ''}</td>` +
       `<td class="c">${noCopy ? '' : `<button type="button" class="copy" data-i="${i}">${esc(t('copy'))}</button>`}</td></tr>`;
   }).join('');
-  table._vals = rows.map(r => r[1]);
+  table._vals = rows.map(r => r[4] !== undefined ? r[4] : r[1]);   // r[4]: abweichender Kopierwert
   table.hidden = false;
 }
 
@@ -1754,6 +1788,12 @@ function tick() {
   try { renderAll(now); } catch (e) { console.error(e); }
   setTimeout(tick, SEC - (now % SEC) + 5);
 }
+// Ein Hundertstel-Beat dauert nur 0,864 s – damit die genaue Anzeige keine Stellen überspringt,
+// läuft die Beat-Zeile zusätzlich in einem schnelleren Takt (nur wenn sichtbar).
+setInterval(() => {
+  if (document.hidden || (state.view !== 'all' && state.sec !== 'live')) return;
+  try { renderBeat(Date.now()); } catch (e) { console.error(e); }
+}, 216);
 
 /* ---------- Ereignisse ---------- */
 document.querySelectorAll('.lang button[data-lang]').forEach(b => b.addEventListener('click', () => {
@@ -1927,7 +1967,7 @@ $('zcOut').addEventListener('click', e => {
 
 // Für Tests und Neugierige
 window.Epochalypse = {
-  tzOffsetMin, findTransitions, dstInfo, effectiveOffset, formatOffset, toHex, toBin,
+  tzOffsetMin, findTransitions, dstInfo, effectiveOffset, formatOffset, toHex, toBin, swatchBeat,
   parseInput, milestoneList, popupHTML, state, I18N,
   zonedToUtc, phaseOf, cityName, allZones, canonZone, CITY, POOL,
   setView: v => { const b = document.querySelector(`.view button[data-view="${v}"]`); if (b) b.click(); },
