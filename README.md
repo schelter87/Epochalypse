@@ -1,5 +1,7 @@
 # Epochalypse
 
+🌐 **Online ausprobieren / Try it online:** https://schelter87.github.io/Epochalypse/
+
 **Deutsch** · [English](#english)
 
 Epochalypse ist eine kleine Web-App rund um Unix-Zeit, Zeitzonen, Sommerzeit und das Jahr-2038-Problem. Sie besteht aus einer einzigen Datei (`index.html`) und läuft komplett offline im Browser. Zum Starten die Datei einfach doppelklicken.
