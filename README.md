@@ -6,9 +6,22 @@ Epochalypse ist eine kleine Web-App rund um Unix-Zeit, Zeitzonen, Sommerzeit und
 
 ## Funktionen
 
+Die App ist über ein Seitenmenü in fünf Bereiche gegliedert: **Live, Umrechner, Weltuhr, Zeitzonen, 2038**. Auf dem Handy öffnet sich das Menü über den ☰-Button. Jeder Bereich hat eine eigene Adresse (z. B. `index.html#world`) und lässt sich als Lesezeichen speichern.
+
+Oben neben DE/EN gibt es den Ansicht-Umschalter **„Einzeln / Alles“**:
+
+- **Einzeln:** Es ist immer nur ein Bereich sichtbar; das Menü schaltet zwischen den Bereichen um.
+- **Alles:** Alle Bereiche stehen untereinander; das Menü scrollt zum jeweiligen Abschnitt und markiert beim Scrollen den Bereich, in dem du dich gerade befindest.
+- Beim ersten Aufruf gilt „Alles“ auf breiten Bildschirmen und „Einzeln“ auf dem Handy; danach wird deine Auswahl im Browser gespeichert.
+
 - **Live-Anzeige:** aktuelle Uhrzeit des Geräts, Zeitzone (z. B. `Europe/Berlin`), UTC-Abstand, Sommer-/Winterzeit-Status, Unix-Zeit im Sekundentakt (dezimal, hexadezimal, binär) sowie Datum und Uhrzeit in UTC.
 - **Sommer-/Winterzeit:** Modus „Automatisch“, „Sommerzeit“ oder „Winterzeit / Normalzeit“. Automatisch wird aus der System-Zeitzone ermittelt, ob es dort eine Zeitumstellung gibt, ob gerade Sommerzeit gilt und wann die nächsten Umstellungen sind (in beide Richtungen). Eine manuelle Auswahl wird deutlich als Abweichung von der Systemzeit gekennzeichnet. Dazu gibt es eine aufklappbare Übersicht, wo Sommerzeit gilt.
 - **Umrechner:** Datum mit Uhrzeit, Unix-Sekunden, Unix-Millisekunden, Hex- oder Binärwert eingeben und in alle anderen Formate umrechnen (Unix-Sekunden, Millisekunden, Hex, Binär, Datum lokal, UTC, ISO 8601). Mit Hinweisen auf nicht existierende oder doppelte Ortszeiten bei Zeitumstellungen.
+- **Weltuhr:** Städte mit aktueller Uhrzeit, Datum und Unterschied zur eigenen Zeit (z. B. „+8 Std.“), ☀️/🌙 je nachdem, ob dort gerade grob Tag (6–18 Uhr) oder Nacht ist. Standard: Berlin, London, New York, Los Angeles, Tokio, Sydney. Städte lassen sich über eine Auswahlliste aller Zeitzonen hinzufügen und entfernen; die Auswahl wird im Browser gespeichert. Städtenamen erscheinen passend zur Sprache (Tokio / Tokyo).
+- **Zeitzonen:**
+  - 24-Stunden-Zeitstrahl von UTC−12 bis UTC+14, der zeigt, wo gerade Morgen, Tag, Abend oder Nacht ist – samt Liste bekannter Städte je Tageszeit.
+  - Zeitzonen-Rechner: Datum, Uhrzeit und Ausgangszone eingeben, Ergebnis in beliebig vielen Ziel-Zeitzonen (mit Hinweis bei Zeiten, die es wegen der Zeitumstellung nicht oder doppelt gibt).
+  - Liste aller UTC-Abstände von −12 bis +14 mit Beispielorten und Besonderheiten wie +5:30 (Indien), +5:45 (Nepal), +8:45 (Eucla), +12:45 (Chatham-Inseln) und +14 (Kiribati).
 - **Epochalypse 2038:** Countdown bis zum 19.01.2038, 03:14:07 UTC, kurze Erklärung des Problems und runde Meilensteine (z. B. Unix-Zeit 2.000.000.000).
 - **Mini-Fenster:** Button „In neuem Fenster öffnen“ zeigt Uhrzeit und Live-Unix-Zähler in einem kleinen separaten Fenster.
 - **Zweisprachig:** Deutsch und Englisch, Umschalter oben rechts. Beim ersten Aufruf wird die Browsersprache verwendet, danach die gespeicherte Auswahl. Datums- und Zahlenformate passen sich der Sprache an.
@@ -19,7 +32,12 @@ Epochalypse ist eine kleine Web-App rund um Unix-Zeit, Zeitzonen, Sommerzeit und
 - Verwendet werden **nur die Systemuhr und die Zeitzonen-Einstellung** des Geräts (über die Browser-Funktion `Intl`).
 - **Keine Standortdaten:** keine Geolocation, keine IP-Ermittlung.
 - **Keine Netzwerkdaten:** keine Anfragen ins Internet, keine externen Schriften oder Bibliotheken. Eine Content-Security-Policy in der Datei blockiert zusätzlich jede Netzwerkanfrage.
-- Im Browser (`localStorage`) gespeichert werden nur die gewählte Sprache und der Sommerzeit-Modus.
+- Im Browser (`localStorage`) gespeichert werden nur die gewählte Sprache, die Ansicht (Einzeln/Alles), der Sommerzeit-Modus sowie die Städte der Weltuhr und die Ziel-Zeitzonen des Rechners.
+- Städtenamen und Beispielorte stammen aus einer festen Liste in der Datei bzw. aus den Zeitzonendaten des Browsers – es wird nichts nachgeladen.
+
+## Lizenz
+
+Veröffentlicht unter der MIT-Lizenz – siehe [LICENSE](LICENSE). © 2026 schelter87
 
 ---
 
@@ -31,9 +49,22 @@ Epochalypse is a small web app about Unix time, time zones, daylight saving time
 
 ## Features
 
+A side menu splits the app into five sections: **Live, Converter, World clock, Time zones, 2038**. On phones the menu opens via the ☰ button. Each section has its own address (e.g. `index.html#world`) and can be bookmarked.
+
+Next to DE/EN at the top there is the view switch **“Single / All”**:
+
+- **Single:** only one section is visible at a time; the menu switches between sections.
+- **All:** all sections are shown one below the other; the menu scrolls to the selected section and highlights the section you are in while scrolling.
+- On the first visit “All” is used on wide screens and “Single” on phones; afterwards your choice is stored in the browser.
+
 - **Live display:** the device’s current time, time zone (e.g. `Europe/Berlin`), UTC offset, summer/winter time status, Unix time ticking every second (decimal, hexadecimal, binary) and the date and time in UTC.
 - **Daylight saving time:** “Automatic”, “Summer time” or “Winter time / standard time” mode. In automatic mode the app determines from the system time zone whether DST exists there, whether it is currently active and when the next clock changes happen (in both directions). A manual selection is clearly marked as differing from the system time. An expandable overview shows where DST is observed.
 - **Converter:** enter a date and time, Unix seconds, Unix milliseconds, a hex or a binary value and convert it into all other formats (Unix seconds, milliseconds, hex, binary, local date, UTC, ISO 8601). Includes hints for local times that do not exist or occur twice because of a clock change.
+- **World clock:** cities with current time, date and difference to your own time (e.g. “+8 h”), ☀️/🌙 depending on whether it is roughly daytime (6 am–6 pm) or night there. Default: Berlin, London, New York, Los Angeles, Tokyo, Sydney. Cities can be added and removed via a list of all time zones; the selection is stored in the browser. City names follow the language (Tokio / Tokyo).
+- **Time zones:**
+  - 24-hour timeline from UTC−12 to UTC+14 showing where it is currently morning, day, evening or night – plus a list of well-known cities per time of day.
+  - Time zone calculator: enter a date, time and source zone and get the result in any number of target time zones (with a hint for times that do not exist or occur twice because of a clock change).
+  - List of all UTC offsets from −12 to +14 with example places and specials such as +5:30 (India), +5:45 (Nepal), +8:45 (Eucla), +12:45 (Chatham Islands) and +14 (Kiribati).
 - **Epochalypse 2038:** countdown to 19 January 2038, 03:14:07 UTC, a short explanation of the problem and round milestones (e.g. Unix time 2,000,000,000).
 - **Mini window:** the “Open in new window” button shows the time and the live Unix counter in a small separate window.
 - **Bilingual:** German and English, switch in the top right corner. On the first visit the browser language is used, afterwards the saved choice. Date and number formats follow the language.
@@ -44,4 +75,9 @@ Epochalypse is a small web app about Unix time, time zones, daylight saving time
 - Only the device’s **system clock and time zone setting** are used (via the browser’s `Intl` API).
 - **No location data:** no geolocation, no IP lookup.
 - **No network data:** no requests to the internet, no external fonts or libraries. A Content Security Policy in the file additionally blocks every network request.
-- Only the selected language and DST mode are stored in the browser (`localStorage`).
+- Only the selected language, the view (Single/All), the DST mode, the world clock cities and the calculator’s target time zones are stored in the browser (`localStorage`).
+- City names and example places come from a fixed list inside the file or from the browser’s time zone data – nothing is downloaded.
+
+## License
+
+Released under the MIT License – see [LICENSE](LICENSE). © 2026 schelter87

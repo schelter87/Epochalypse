@@ -5,7 +5,12 @@
 - **Alle Texte in der App immer in beiden Sprachen pflegen** (Deutsch und Englisch, im Objekt `I18N` in `index.html`). Kein neuer Text ohne beide Übersetzungen.
 - **Keine externen Anfragen, keine Standortabfragen und keine externen Bibliotheken einbauen.** Keine Geolocation, keine IP-Abfragen, keine CDNs, keine externen Schriften. Die Content-Security-Policy in `index.html` nicht lockern.
 
+## Design-Entscheidungen
+
+- **Weltuhr-Unterschiede bei manueller Sommer-/Winterzeit:** Der Unterschied („+8 Std.“) und die Hinweise „morgen“/„gestern“ beziehen sich auf die angezeigte eigene Zeit, also inklusive der manuellen Auswahl – nicht auf die reine Systemzeit. So bleibt die Weltuhr stimmig zur großen Uhr oben. (Entschieden bei Version 2.)
+
 ## Projektüberblick
 
 - `index.html` – die komplette App (HTML, CSS, JavaScript in einer Datei, läuft offline).
 - `README.md` – Beschreibung, oben Deutsch, darunter Englisch.
+- `LICENSE` – MIT-Lizenz.

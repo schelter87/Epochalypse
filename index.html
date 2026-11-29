@@ -39,7 +39,7 @@ body::after { /* dezente Scanlines */
   pointer-events: none;
   background: repeating-linear-gradient(to bottom, rgba(0,0,0,0) 0 2px, rgba(0,0,0,.18) 2px 3px);
 }
-.wrap { max-width: 980px; margin: 0 auto; padding: 16px 16px 40px; }
+.wrap { max-width: 1200px; margin: 0 auto; padding: 16px 16px 40px; }
 a { color: var(--fg-soft); }
 button, select, input { font: inherit; color: inherit; }
 button {
@@ -58,6 +58,9 @@ h1 { margin: 0; font-size: clamp(1.4rem, 5vw, 2rem); letter-spacing: .18em; text
 @media (prefers-reduced-motion: reduce) { .cursor { animation: none; } }
 .lang { display: flex; align-items: center; gap: 4px; }
 .lang span { color: var(--muted); }
+.top-right { display: flex; align-items: center; gap: 8px 18px; flex-wrap: wrap; }
+.view button { font-size: .85rem; }
+.sec { scroll-margin-top: 12px; }
 .lang button[aria-pressed="true"] { background: var(--fg); color: var(--bg); border-color: var(--fg); font-weight: bold; }
 .sub { color: var(--muted); margin: 6px 0 18px; }
 
@@ -153,7 +156,98 @@ table.ms .tag { display: block; color: var(--warn); font-size: .8rem; }
 .popup-row { margin-top: 18px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
 footer { color: var(--muted); font-size: .85rem; border-top: 1px dashed var(--border); padding-top: 12px; }
 
+/* ---------- Seitenmenü ---------- */
+.layout { display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 18px; align-items: start; }
+main { min-width: 0; }
+nav.side {
+  position: sticky; top: 12px; border: 1px solid var(--border); background: var(--panel);
+  border-radius: 4px; padding: 8px;
+}
+nav.side a {
+  display: block; padding: 9px 10px; color: var(--fg); text-decoration: none;
+  border-left: 2px solid transparent; border-radius: 2px;
+}
+nav.side a::before { content: "> "; color: var(--dim); }
+nav.side a:hover { background: rgba(51,255,102,.07); }
+nav.side a[aria-current="page"] { background: rgba(51,255,102,.12); border-left-color: var(--fg); font-weight: bold; }
+.menu-btn { display: none; font-size: 1.25rem; line-height: 1; padding: 6px 10px; }
+.backdrop { position: fixed; inset: 0; background: rgba(0,0,0,.65); z-index: 15; }
+.top-left { display: flex; align-items: center; gap: 12px; }
+
+/* ---------- Weltuhr ---------- */
+.own { color: var(--fg-soft); margin: 0 0 10px; }
+.wc { list-style: none; margin: 0; padding: 0; }
+.wc li {
+  display: grid; grid-template-columns: 2.2em minmax(0, 1fr) auto auto auto auto; gap: 2px 16px;
+  align-items: center; padding: 10px 4px; border-bottom: 1px dashed var(--border);
+}
+.wc .ic { font-size: 1.4rem; text-align: center; }
+.wc .city b { display: block; }
+.wc .city small { color: var(--muted); overflow-wrap: anywhere; }
+.wc .tm { font-size: 1.6rem; font-weight: bold; font-variant-numeric: tabular-nums; text-shadow: var(--glow); }
+.wc .dt { color: var(--fg-soft); text-align: right; }
+.wc .dt small { display: block; color: var(--warn); }
+.wc .df { min-width: 6.5em; text-align: right; font-variant-numeric: tabular-nums; }
+.wc .rm { padding: 2px 8px; color: var(--muted); }
+.wc .rm:hover { color: var(--err); border-color: var(--err); }
+.add-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 14px; }
+.add-row select { flex: 1 1 260px; max-width: 100%; }
+
+/* ---------- Zeitstrahl ---------- */
+.tl-scroll { overflow-x: auto; padding-bottom: 6px; }
+.tl { display: grid; grid-template-columns: repeat(27, minmax(30px, 1fr)); min-width: 810px; border: 1px solid var(--border); }
+.tl-cell { display: flex; flex-direction: column; align-items: center; padding: 6px 0; font-size: .8rem; position: relative; }
+.tl-cell .o { font-weight: bold; }
+.tl-cell .i { font-size: 1.05rem; margin: 3px 0; }
+.tl-cell.me { outline: 2px solid var(--warn); outline-offset: -2px; z-index: 1; }
+.tl-cell.me::before { content: "▼"; position: absolute; top: -1.05em; color: var(--warn); font-size: .8rem; }
+.tl-wrap { padding-top: 14px; }
+.ph-morning { background: #3d3208; color: #ffe27a; }
+.ph-day { background: #1c5a2b; color: #d6ffe0; }
+.ph-evening { background: #4a2410; color: #ffb98a; }
+.ph-night { background: #0b1a33; color: #9fc2ff; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 10px 0; font-size: .85rem; }
+.legend span { padding: 1px 8px; border-radius: 2px; }
+.phases div { margin: 5px 0; }
+.phases b { display: inline-block; min-width: 11em; }
+table.offs td, table.offs th { padding: 6px; border-bottom: 1px dashed var(--border); text-align: left; vertical-align: top; }
+table.offs th { color: var(--muted); font-weight: normal; border-bottom: 1px solid var(--border); }
+table.offs td.n { white-space: nowrap; font-weight: bold; }
+table.offs td.t { white-space: nowrap; font-variant-numeric: tabular-nums; }
+table.offs tr.me td { background: rgba(255,210,63,.08); }
+table.offs tr.me td.n { color: var(--warn); }
+table.offs .note { display: block; color: var(--warn); font-size: .82rem; }
+table.offs tr.empty td { color: var(--muted); }
+.calc-grid { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 10px 14px; align-items: center; }
+.calc-grid label { color: var(--muted); }
+.calc-grid .ctl { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; min-width: 0; }
+.calc-grid select { max-width: 100%; flex: 1 1 260px; }
+table.out tr.src td { background: rgba(51,255,102,.06); }
+
+@media (max-width: 800px) {
+  .layout { grid-template-columns: minmax(0, 1fr); }
+  .menu-btn { display: inline-block; position: relative; z-index: 30; background: var(--panel); }
+  nav.side {
+    position: fixed; top: 0; left: 0; bottom: 0; z-index: 20; width: min(80vw, 280px);
+    border-radius: 0; padding: 64px 10px 10px; transform: translateX(-105%); transition: transform .2s ease;
+    visibility: hidden;
+  }
+  nav.side.open { transform: none; visibility: visible; }
+  nav.side a { padding: 12px; font-size: 1.05rem; }
+}
+@media (min-width: 801px) { .backdrop { display: none; } }
+@media (prefers-reduced-motion: reduce) { nav.side { transition: none; } }
+
 @media (max-width: 600px) {
+  .wc li { grid-template-columns: 2em minmax(0, 1fr) auto; }
+  .wc .tm { grid-column: 2; font-size: 1.35rem; }
+  .wc .dt { grid-column: 2; text-align: left; }
+  .wc .df { grid-column: 3; grid-row: 2 / span 2; }
+  .wc .rm { grid-column: 3; grid-row: 1; justify-self: end; }
+  .calc-grid { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  .calc-grid .ctl { margin-bottom: 8px; }
+  .phases b { display: block; }
+  table.offs td, table.offs th { padding: 5px 3px; }
   body { font-size: 14px; }
   .panel { padding: 12px; }
   dl.kv { grid-template-columns: 1fr; gap: 0; }
@@ -170,15 +264,37 @@ footer { color: var(--muted); font-size: .85rem; border-top: 1px dashed var(--bo
 <div class="wrap">
 
 <header class="top">
-  <div class="brand"><span class="prompt" aria-hidden="true">$</span><h1>EPOCHALYPSE</h1><span class="cursor" aria-hidden="true">█</span></div>
-  <div class="lang" role="group" aria-label="Sprache / Language">
-    <button type="button" data-lang="de" aria-pressed="false" lang="de" title="Deutsch">DE</button>
-    <span aria-hidden="true">/</span>
-    <button type="button" data-lang="en" aria-pressed="false" lang="en" title="English">EN</button>
+  <div class="top-left">
+    <button type="button" class="menu-btn" id="menuBtn" aria-controls="nav" aria-expanded="false" data-i18n-aria="nav.menu">☰</button>
+    <div class="brand"><span class="prompt" aria-hidden="true">$</span><h1>EPOCHALYPSE</h1><span class="cursor" aria-hidden="true">█</span></div>
+  </div>
+  <div class="top-right">
+    <div class="lang view" role="group" data-i18n-aria="view.label">
+      <button type="button" data-view="single" aria-pressed="false" data-i18n="view.single" data-i18n-title="view.singleTitle"></button>
+      <span aria-hidden="true">/</span>
+      <button type="button" data-view="all" aria-pressed="false" data-i18n="view.all" data-i18n-title="view.allTitle"></button>
+    </div>
+    <div class="lang" role="group" aria-label="Sprache / Language">
+      <button type="button" data-lang="de" aria-pressed="false" lang="de" title="Deutsch">DE</button>
+      <span aria-hidden="true">/</span>
+      <button type="button" data-lang="en" aria-pressed="false" lang="en" title="English">EN</button>
+    </div>
   </div>
 </header>
 <p class="sub" data-i18n="subtitle"></p>
 
+<div class="layout">
+<nav class="side" id="nav" data-i18n-aria="nav.label">
+  <a href="#live" data-sec="live" data-i18n="nav.live"></a>
+  <a href="#conv" data-sec="conv" data-i18n="nav.conv"></a>
+  <a href="#world" data-sec="world" data-i18n="nav.world"></a>
+  <a href="#zones" data-sec="zones" data-i18n="nav.zones"></a>
+  <a href="#y2038" data-sec="y2038" data-i18n="nav.y2038"></a>
+</nav>
+<div class="backdrop" id="backdrop" hidden></div>
+<main id="main">
+
+<div class="sec" data-sec="live">
 <!-- LIVE -->
 <section class="panel" aria-labelledby="h-live">
   <h2 id="h-live"><span class="gt">&gt;</span> <span data-i18n="live.heading"></span></h2>
@@ -218,6 +334,9 @@ footer { color: var(--muted); font-size: .85rem; border-top: 1px dashed var(--bo
   </details>
 </section>
 
+</div>
+
+<div class="sec" data-sec="conv" hidden>
 <!-- UMRECHNER -->
 <section class="panel" aria-labelledby="h-conv">
   <h2 id="h-conv"><span class="gt">&gt;</span> <span data-i18n="conv.heading"></span></h2>
@@ -253,6 +372,61 @@ footer { color: var(--muted); font-size: .85rem; border-top: 1px dashed var(--bo
   <table id="convOut" class="out" hidden><tbody></tbody></table>
 </section>
 
+</div>
+
+<div class="sec" data-sec="world" hidden>
+<!-- WELTUHR -->
+<section class="panel" aria-labelledby="h-world">
+  <h2 id="h-world"><span class="gt">&gt;</span> <span data-i18n="world.heading"></span></h2>
+  <p class="own" id="wcOwn"></p>
+  <ul class="wc" id="wcList"></ul>
+  <p class="dim" id="wcEmpty" hidden data-i18n="world.empty"></p>
+  <div class="add-row">
+    <label for="wcAdd" class="dim" data-i18n="world.add"></label>
+    <select id="wcAdd"></select>
+    <button type="button" id="wcAddBtn" data-i18n="world.addBtn"></button>
+    <button type="button" id="wcReset" data-i18n="world.reset"></button>
+  </div>
+  <p class="hint" data-i18n="world.hint"></p>
+</section>
+</div>
+
+<div class="sec" data-sec="zones" hidden>
+<!-- ZEITZONEN -->
+<section class="panel" aria-labelledby="h-tl">
+  <h2 id="h-tl"><span class="gt">&gt;</span> <span data-i18n="tl.heading"></span></h2>
+  <p class="dim" data-i18n="tl.intro"></p>
+  <div class="tl-scroll"><div class="tl-wrap"><div class="tl" id="tl" role="img"></div></div></div>
+  <div class="legend" id="tlLegend"></div>
+  <div class="phases" id="tlPhases"></div>
+</section>
+
+<section class="panel" aria-labelledby="h-calc">
+  <h2 id="h-calc"><span class="gt">&gt;</span> <span data-i18n="calc.heading"></span></h2>
+  <div class="calc-grid">
+    <label for="zcWhen" data-i18n="calc.when"></label>
+    <div class="ctl"><input type="datetime-local" id="zcWhen" step="60"><button type="button" id="zcNow" data-i18n="conv.now"></button></div>
+    <label for="zcFrom" data-i18n="calc.from"></label>
+    <div class="ctl"><select id="zcFrom"></select></div>
+    <label for="zcAdd" data-i18n="calc.add"></label>
+    <div class="ctl"><select id="zcAdd"></select><button type="button" id="zcAddBtn" data-i18n="world.addBtn"></button></div>
+  </div>
+  <div id="zcStatus" class="status" aria-live="polite"></div>
+  <table class="out" id="zcOut"><tbody></tbody></table>
+</section>
+
+<section class="panel" aria-labelledby="h-offs">
+  <h2 id="h-offs"><span class="gt">&gt;</span> <span data-i18n="offs.heading"></span></h2>
+  <p class="dim" data-i18n="offs.intro"></p>
+  <table class="offs">
+    <thead><tr><th data-i18n="offs.offset"></th><th data-i18n="offs.now"></th><th data-i18n="offs.cities"></th></tr></thead>
+    <tbody id="offsBody"></tbody>
+  </table>
+  <p class="dim" data-i18n="offs.foot"></p>
+</section>
+</div>
+
+<div class="sec" data-sec="y2038" hidden>
 <!-- GAG -->
 <section class="panel" aria-labelledby="h-gag">
   <h2 id="h-gag"><span class="gt">&gt;</span> <span data-i18n="gag.heading"></span></h2>
@@ -277,7 +451,11 @@ footer { color: var(--muted); font-size: .85rem; border-top: 1px dashed var(--bo
   </div>
 </section>
 
+</div>
+
 <footer data-i18n-html="footer"></footer>
+</main>
+</div>
 </div>
 
 <script>
@@ -385,7 +563,72 @@ const I18N = {
     'popup.button': 'In neuem Fenster öffnen',
     'popup.blocked': 'Das Fenster wurde blockiert. Bitte Pop-ups für diese Seite erlauben.',
     'popup.opened': 'Mini-Fenster geöffnet.',
-    'footer': '<p><b>Datenschutz:</b> Diese Seite verwendet ausschließlich die Systemuhr und die Zeitzonen-Einstellung deines Geräts (über die Browser-Funktion Intl). Es gibt keine Standortabfrage, keine IP-Ermittlung und keine Anfragen ins Internet – das wird zusätzlich per Content-Security-Policy blockiert. Gespeichert werden nur Sprache und Sommerzeit-Modus, lokal in deinem Browser.</p>'
+    'view.label': 'Ansicht',
+    'view.single': 'Einzeln',
+    'view.all': 'Alles',
+    'view.singleTitle': 'Immer nur einen Bereich anzeigen',
+    'view.allTitle': 'Alle Bereiche untereinander anzeigen',
+    'nav.menu': 'Menü öffnen oder schließen',
+    'nav.label': 'Bereiche',
+    'nav.live': 'Live',
+    'nav.conv': 'Umrechner',
+    'nav.world': 'Weltuhr',
+    'nav.zones': 'Zeitzonen',
+    'nav.y2038': '2038',
+    'world.heading': 'Weltuhr',
+    'world.own': (time, tz, off) => `Deine Zeit: ${time} (${tz}, ${off})`,
+    'world.empty': 'Keine Städte ausgewählt. Füge unten welche hinzu.',
+    'world.add': 'Stadt / Zeitzone:',
+    'world.addBtn': 'Hinzufügen',
+    'world.reset': 'Standardliste',
+    'world.hint': '☀️ = dort ist gerade grob Tag (6–18 Uhr), 🌙 = Nacht. Der Unterschied bezieht sich auf die oben angezeigte eigene Zeit. Deine Auswahl wird nur lokal im Browser gespeichert.',
+    'world.remove': (c) => `${c} entfernen`,
+    'world.day': 'Tag',
+    'world.night': 'Nacht',
+    'tl.heading': '24-Stunden-Zeitstrahl',
+    'tl.intro': 'Jede Spalte ist ein UTC-Abstand von −12 bis +14 mit der dortigen Stunde. So siehst du auf einen Blick, wo auf der Welt gerade Morgen, Tag, Abend oder Nacht ist. ▼ markiert deine Zeitzone.',
+    'ph.morning': 'Morgen', 'ph.day': 'Tag', 'ph.evening': 'Abend', 'ph.night': 'Nacht',
+    'ph.range.morning': '6–10 Uhr', 'ph.range.day': '10–18 Uhr', 'ph.range.evening': '18–22 Uhr', 'ph.range.night': '22–6 Uhr',
+    'tl.cell': (o, time, ph) => `${o}: ${time} Uhr – ${ph}`,
+    'tl.phaseLine': (ph) => `Gerade ${ph} in:`,
+    'tl.nobody': '—',
+    'calc.heading': 'Zeitzonen-Rechner',
+    'calc.when': 'Datum & Uhrzeit',
+    'calc.from': 'in Zeitzone',
+    'calc.add': 'Ziel-Zeitzone',
+    'calc.source': 'Ausgangszeit',
+    'calc.empty': 'Bitte Datum und Uhrzeit eingeben.',
+    'calc.noTargets': 'Noch keine Ziel-Zeitzonen – füge oben welche hinzu.',
+    'calc.diff': (d) => `${d} gegenüber Ausgangszeit`,
+    'offs.heading': 'Alle UTC-Abstände',
+    'offs.intro': 'Aktuelle Ortszeit für jeden UTC-Abstand mit Beispielorten. Wegen der Sommerzeit wandern manche Orte im Laufe des Jahres in eine andere Zeile.',
+    'offs.offset': 'UTC-Abstand',
+    'offs.now': 'Ortszeit jetzt',
+    'offs.cities': 'Beispiele',
+    'offs.foot': '* = dort gilt gerade Sommerzeit. Gelb markiert: deine Zeitzone.',
+    'offs.none': 'derzeit kein Beispielort (Ort hat gerade Sommer- bzw. Normalzeit)',
+    'note.-720': 'Letzte Zeitzone der Welt – hier endet jeder Tag zuletzt (unbewohnt).',
+    'note.-570': 'Halbstunden-Zone der Marquesas-Inseln.',
+    'note.-210': 'Neufundland: halbe Stunde Versatz.',
+    'note.-150': 'Neufundland während der Sommerzeit.',
+    'note.0': 'Nullmeridian (Greenwich) – Basis für UTC.',
+    'note.210': 'Iran: halbe Stunde Versatz.',
+    'note.270': 'Afghanistan: halbe Stunde Versatz.',
+    'note.330': 'Indien und Sri Lanka: halbe Stunde Versatz – gilt für über 1,4 Milliarden Menschen.',
+    'note.345': 'Nepal: eine der seltenen Viertelstunden-Zonen.',
+    'note.390': 'Myanmar und Kokosinseln: halbe Stunde Versatz.',
+    'note.525': 'Eucla (Westaustralien): inoffizielle Viertelstunden-Zone.',
+    'note.570': 'Zentralaustralien: halbe Stunde Versatz.',
+    'note.630': 'Halbstunden-Zone (Lord-Howe-Insel bzw. Südaustralien im Sommer).',
+    'note.765': 'Chatham-Inseln (Neuseeland): Viertelstunden-Zone.',
+    'note.825': 'Chatham-Inseln während der Sommerzeit.',
+    'note.840': 'Erste Zeitzone der Welt – auf den Line Islands (Kiribati) beginnt jedes neue Jahr zuerst.',
+    'note.half': 'Halbstunden-Zone.',
+    'note.quarter': 'Viertelstunden-Zone.',
+    'region.Africa': 'Afrika', 'region.America': 'Amerika', 'region.Antarctica': 'Antarktis', 'region.Arctic': 'Arktis',
+    'region.Asia': 'Asien', 'region.Atlantic': 'Atlantik', 'region.Australia': 'Australien', 'region.Europe': 'Europa',
+    'region.Indian': 'Indischer Ozean', 'region.Pacific': 'Pazifik', 'region.Other': 'Sonstige',
+    'footer': '<p><b>Datenschutz:</b> Diese Seite verwendet ausschließlich die Systemuhr und die Zeitzonen-Einstellung deines Geräts (über die Browser-Funktion Intl). Es gibt keine Standortabfrage, keine IP-Ermittlung und keine Anfragen ins Internet – das wird zusätzlich per Content-Security-Policy blockiert. Gespeichert werden nur Sprache, Ansicht, Sommerzeit-Modus und deine Städte-/Zeitzonenauswahl, lokal in deinem Browser.</p>'
   },
   en: {
     subtitle: 'Unix time, time zones and the year 2038 problem – runs fully offline.',
@@ -483,7 +726,72 @@ const I18N = {
     'popup.button': 'Open in new window',
     'popup.blocked': 'The window was blocked. Please allow pop-ups for this page.',
     'popup.opened': 'Mini window opened.',
-    'footer': '<p><b>Privacy:</b> this page only uses your device’s system clock and time zone setting (via the browser’s Intl API). There is no location lookup, no IP detection and no request to the internet – this is additionally blocked by a Content Security Policy. Only your language and DST mode are stored, locally in your browser.</p>'
+    'view.label': 'View',
+    'view.single': 'Single',
+    'view.all': 'All',
+    'view.singleTitle': 'Show one section at a time',
+    'view.allTitle': 'Show all sections one below the other',
+    'nav.menu': 'Open or close menu',
+    'nav.label': 'Sections',
+    'nav.live': 'Live',
+    'nav.conv': 'Converter',
+    'nav.world': 'World clock',
+    'nav.zones': 'Time zones',
+    'nav.y2038': '2038',
+    'world.heading': 'World clock',
+    'world.own': (time, tz, off) => `Your time: ${time} (${tz}, ${off})`,
+    'world.empty': 'No cities selected. Add some below.',
+    'world.add': 'City / time zone:',
+    'world.addBtn': 'Add',
+    'world.reset': 'Default list',
+    'world.hint': '☀️ = roughly daytime there (6 am–6 pm), 🌙 = night. The difference refers to your own time shown above. Your selection is only stored locally in your browser.',
+    'world.remove': (c) => `Remove ${c}`,
+    'world.day': 'day',
+    'world.night': 'night',
+    'tl.heading': '24-hour timeline',
+    'tl.intro': 'Each column is a UTC offset from −12 to +14 with the local hour there. See at a glance where in the world it is currently morning, day, evening or night. ▼ marks your time zone.',
+    'ph.morning': 'Morning', 'ph.day': 'Day', 'ph.evening': 'Evening', 'ph.night': 'Night',
+    'ph.range.morning': '6–10 am', 'ph.range.day': '10 am–6 pm', 'ph.range.evening': '6–10 pm', 'ph.range.night': '10 pm–6 am',
+    'tl.cell': (o, time, ph) => `${o}: ${time} – ${ph}`,
+    'tl.phaseLine': (ph) => `${ph} right now in:`,
+    'tl.nobody': '—',
+    'calc.heading': 'Time zone calculator',
+    'calc.when': 'Date & time',
+    'calc.from': 'in time zone',
+    'calc.add': 'Target time zone',
+    'calc.source': 'Source time',
+    'calc.empty': 'Please enter a date and time.',
+    'calc.noTargets': 'No target time zones yet – add some above.',
+    'calc.diff': (d) => `${d} vs. source time`,
+    'offs.heading': 'All UTC offsets',
+    'offs.intro': 'Current local time for every UTC offset with example places. Because of daylight saving time some places move to a different row during the year.',
+    'offs.offset': 'UTC offset',
+    'offs.now': 'Local time now',
+    'offs.cities': 'Examples',
+    'offs.foot': '* = currently on summer time (DST). Highlighted in yellow: your time zone.',
+    'offs.none': 'no example place right now (places are currently on summer or standard time)',
+    'note.-720': 'Last time zone on Earth – every day ends here last (uninhabited).',
+    'note.-570': 'Half-hour zone of the Marquesas Islands.',
+    'note.-210': 'Newfoundland: half-hour offset.',
+    'note.-150': 'Newfoundland during summer time.',
+    'note.0': 'Prime meridian (Greenwich) – the basis of UTC.',
+    'note.210': 'Iran: half-hour offset.',
+    'note.270': 'Afghanistan: half-hour offset.',
+    'note.330': 'India and Sri Lanka: half-hour offset – used by more than 1.4 billion people.',
+    'note.345': 'Nepal: one of the rare quarter-hour zones.',
+    'note.390': 'Myanmar and Cocos Islands: half-hour offset.',
+    'note.525': 'Eucla (Western Australia): unofficial quarter-hour zone.',
+    'note.570': 'Central Australia: half-hour offset.',
+    'note.630': 'Half-hour zone (Lord Howe Island, or South Australia in summer).',
+    'note.765': 'Chatham Islands (New Zealand): quarter-hour zone.',
+    'note.825': 'Chatham Islands during summer time.',
+    'note.840': 'First time zone on Earth – the Line Islands (Kiribati) are the first to welcome every new year.',
+    'note.half': 'Half-hour zone.',
+    'note.quarter': 'Quarter-hour zone.',
+    'region.Africa': 'Africa', 'region.America': 'Americas', 'region.Antarctica': 'Antarctica', 'region.Arctic': 'Arctic',
+    'region.Asia': 'Asia', 'region.Atlantic': 'Atlantic', 'region.Australia': 'Australia', 'region.Europe': 'Europe',
+    'region.Indian': 'Indian Ocean', 'region.Pacific': 'Pacific', 'region.Other': 'Other',
+    'footer': '<p><b>Privacy:</b> this page only uses your device’s system clock and time zone setting (via the browser’s Intl API). There is no location lookup, no IP detection and no request to the internet – this is additionally blocked by a Content Security Policy. Only your language, view, DST mode and your selection of cities/time zones are stored, locally in your browser.</p>'
   }
 };
 
@@ -732,6 +1040,131 @@ function milestoneList() {
   return [...map.entries()].map(([v, tag]) => ({ v, tag })).sort((a, b) => a.v - b.v);
 }
 
+/* ---------- Städte & Zeitzonen ---------- */
+// Alte Zeitzonen-Namen, die Browser teils noch liefern → aktueller Name
+const ZONE_ALIAS = {
+  'Asia/Calcutta': 'Asia/Kolkata', 'Asia/Saigon': 'Asia/Ho_Chi_Minh', 'Asia/Rangoon': 'Asia/Yangon',
+  'Asia/Katmandu': 'Asia/Kathmandu', 'Europe/Kiev': 'Europe/Kyiv', 'America/Godthab': 'America/Nuuk',
+  'America/Buenos_Aires': 'America/Argentina/Buenos_Aires', 'Asia/Ulan_Bator': 'Asia/Ulaanbaatar',
+  'Pacific/Enderbury': 'Pacific/Kanton', 'Etc/UTC': 'UTC', 'Etc/Universal': 'UTC', 'Etc/Zulu': 'UTC', 'Universal': 'UTC', 'Zulu': 'UTC'
+};
+// Städtenamen: "Deutsch|Englisch" (nur ein Name = in beiden Sprachen gleich). Fehlt ein Eintrag, wird der Name aus der Zeitzone abgeleitet.
+const CITY = {
+  'UTC': 'UTC (koordinierte Weltzeit)|UTC (Coordinated Universal Time)',
+  'Etc/GMT+12': 'Baker-Insel (unbewohnt)|Baker Island (uninhabited)',
+  'Asia/Tokyo': 'Tokio|Tokyo', 'Europe/Moscow': 'Moskau|Moscow', 'Europe/Vienna': 'Wien|Vienna', 'Europe/Rome': 'Rom|Rome',
+  'Europe/Copenhagen': 'Kopenhagen|Copenhagen', 'Europe/Prague': 'Prag|Prague', 'Europe/Warsaw': 'Warschau|Warsaw',
+  'Europe/Brussels': 'Brüssel|Brussels', 'Europe/Lisbon': 'Lissabon|Lisbon', 'Europe/Athens': 'Athen|Athens',
+  'Europe/Bucharest': 'Bukarest|Bucharest', 'Europe/Belgrade': 'Belgrad|Belgrade', 'Europe/Kyiv': 'Kiew|Kyiv',
+  'Europe/Zurich': 'Zürich|Zurich', 'Europe/Luxembourg': 'Luxemburg|Luxembourg', 'Europe/Tirane': 'Tirana',
+  'Europe/Vatican': 'Vatikanstadt|Vatican City', 'Europe/Chisinau': 'Chișinău', 'Europe/Nicosia': 'Nikosia|Nicosia',
+  'Europe/Kaliningrad': 'Kaliningrad', 'Europe/Samara': 'Samara', 'Europe/Volgograd': 'Wolgograd|Volgograd',
+  'America/Mexico_City': 'Mexiko-Stadt|Mexico City', 'America/Havana': 'Havanna|Havana', 'America/Sao_Paulo': 'São Paulo',
+  'America/Bogota': 'Bogotá', 'America/St_Johns': 'St. John’s (Neufundland)|St. John’s (Newfoundland)',
+  'America/Argentina/Buenos_Aires': 'Buenos Aires', 'America/Jamaica': 'Jamaika|Jamaica', 'America/Asuncion': 'Asunción',
+  'America/Cancun': 'Cancún', 'America/Noronha': 'Fernando de Noronha', 'America/Indiana/Indianapolis': 'Indianapolis',
+  'America/Nuuk': 'Nuuk (Grönland)|Nuuk (Greenland)', 'America/Mazatlan': 'Mazatlán',
+  'Asia/Shanghai': 'Schanghai|Shanghai', 'Asia/Singapore': 'Singapur|Singapore', 'Asia/Tehran': 'Teheran|Tehran',
+  'Asia/Kolkata': 'Kalkutta (Indien)|Kolkata (India)', 'Asia/Riyadh': 'Riad|Riyadh', 'Asia/Baghdad': 'Bagdad|Baghdad',
+  'Asia/Damascus': 'Damaskus|Damascus', 'Asia/Pyongyang': 'Pjöngjang|Pyongyang', 'Asia/Hong_Kong': 'Hongkong|Hong Kong',
+  'Asia/Taipei': 'Taipeh|Taipei', 'Asia/Ho_Chi_Minh': 'Ho-Chi-Minh-Stadt|Ho Chi Minh City', 'Asia/Yangon': 'Rangun|Yangon',
+  'Asia/Tashkent': 'Taschkent|Tashkent', 'Asia/Tbilisi': 'Tiflis|Tbilisi', 'Asia/Yerevan': 'Eriwan|Yerevan',
+  'Asia/Muscat': 'Maskat|Muscat', 'Asia/Qatar': 'Katar|Qatar', 'Asia/Kuala_Lumpur': 'Kuala Lumpur',
+  'Asia/Vladivostok': 'Wladiwostok|Vladivostok', 'Asia/Yekaterinburg': 'Jekaterinburg|Yekaterinburg',
+  'Asia/Novosibirsk': 'Nowosibirsk|Novosibirsk', 'Asia/Kamchatka': 'Kamtschatka|Kamchatka', 'Asia/Karachi': 'Karatschi|Karachi',
+  'Asia/Kathmandu': 'Kathmandu (Nepal)|Kathmandu (Nepal)', 'Asia/Colombo': 'Colombo (Sri Lanka)|Colombo (Sri Lanka)',
+  'Asia/Kabul': 'Kabul', 'Asia/Jerusalem': 'Jerusalem', 'Asia/Krasnoyarsk': 'Krasnojarsk|Krasnoyarsk', 'Asia/Irkutsk': 'Irkutsk',
+  'Asia/Yakutsk': 'Jakutsk|Yakutsk', 'Asia/Omsk': 'Omsk', 'Asia/Magadan': 'Magadan', 'Asia/Sakhalin': 'Sachalin|Sakhalin',
+  'Africa/Cairo': 'Kairo|Cairo', 'Africa/Algiers': 'Algier|Algiers', 'Africa/Addis_Ababa': 'Addis Abeba|Addis Ababa',
+  'Africa/Khartoum': 'Khartum|Khartoum', 'Africa/Tripoli': 'Tripolis|Tripoli', 'Africa/Dar_es_Salaam': 'Daressalam|Dar es Salaam',
+  'Atlantic/Azores': 'Azoren|Azores', 'Atlantic/Canary': 'Kanarische Inseln|Canary Islands', 'Atlantic/Cape_Verde': 'Kap Verde|Cape Verde',
+  'Atlantic/Reykjavik': 'Reykjavík', 'Atlantic/South_Georgia': 'Südgeorgien|South Georgia', 'Atlantic/Faroe': 'Färöer|Faroe Islands',
+  'Pacific/Marquesas': 'Marquesas-Inseln|Marquesas Islands', 'Pacific/Kiritimati': 'Kiritimati (Kiribati)',
+  'Pacific/Chatham': 'Chatham-Inseln|Chatham Islands', 'Pacific/Tongatapu': 'Nukuʻalofa (Tonga)', 'Pacific/Apia': 'Apia (Samoa)',
+  'Pacific/Fiji': 'Fidschi|Fiji', 'Pacific/Noumea': 'Nouméa', 'Pacific/Galapagos': 'Galápagos', 'Pacific/Easter': 'Osterinsel|Easter Island',
+  'Pacific/Norfolk': 'Norfolkinsel|Norfolk Island', 'Pacific/Pago_Pago': 'Pago Pago (Amerikanisch-Samoa)|Pago Pago (American Samoa)',
+  'Pacific/Kanton': 'Kanton (Kiribati)', 'Pacific/Tarawa': 'Tarawa (Kiribati)', 'Pacific/Guam': 'Guam',
+  'Australia/Lord_Howe': 'Lord-Howe-Insel|Lord Howe Island', 'Australia/Eucla': 'Eucla',
+  'Indian/Maldives': 'Malediven|Maldives', 'Indian/Reunion': 'Réunion', 'Indian/Christmas': 'Weihnachtsinsel|Christmas Island',
+  'Indian/Cocos': 'Kokosinseln|Cocos Islands', 'Indian/Mauritius': 'Mauritius'
+};
+// Beispielorte für Zeitstrahl und Offset-Liste
+const POOL = [
+  'Etc/GMT+12', 'Pacific/Pago_Pago', 'Pacific/Honolulu', 'Pacific/Marquesas', 'America/Anchorage', 'America/Los_Angeles',
+  'America/Vancouver', 'America/Denver', 'America/Phoenix', 'America/Chicago', 'America/Mexico_City', 'America/New_York',
+  'America/Toronto', 'America/Bogota', 'America/Lima', 'America/Halifax', 'America/Caracas', 'America/Santiago',
+  'America/St_Johns', 'America/Sao_Paulo', 'America/Argentina/Buenos_Aires', 'America/Noronha', 'Atlantic/South_Georgia',
+  'Atlantic/Azores', 'Atlantic/Cape_Verde', 'Atlantic/Reykjavik', 'Europe/London', 'Europe/Lisbon', 'Africa/Abidjan',
+  'Europe/Berlin', 'Europe/Paris', 'Africa/Lagos', 'Europe/Athens', 'Africa/Cairo', 'Africa/Johannesburg', 'Europe/Istanbul',
+  'Europe/Moscow', 'Asia/Riyadh', 'Africa/Nairobi', 'Asia/Tehran', 'Asia/Dubai', 'Asia/Baku', 'Asia/Kabul', 'Asia/Karachi',
+  'Asia/Tashkent', 'Asia/Kolkata', 'Asia/Colombo', 'Asia/Kathmandu', 'Asia/Dhaka', 'Asia/Yangon', 'Indian/Cocos', 'Asia/Bangkok',
+  'Asia/Jakarta', 'Asia/Shanghai', 'Asia/Singapore', 'Australia/Perth', 'Australia/Eucla', 'Asia/Tokyo', 'Asia/Seoul',
+  'Australia/Darwin', 'Australia/Adelaide', 'Australia/Brisbane', 'Australia/Sydney', 'Pacific/Guam', 'Australia/Lord_Howe',
+  'Pacific/Noumea', 'Asia/Magadan', 'Pacific/Auckland', 'Pacific/Fiji', 'Pacific/Chatham', 'Pacific/Tongatapu', 'Pacific/Apia',
+  'Pacific/Kiritimati'
+];
+const MAJOR = ['Pacific/Honolulu', 'America/Los_Angeles', 'America/Mexico_City', 'America/New_York', 'America/Sao_Paulo',
+  'Europe/London', 'Europe/Berlin', 'Africa/Cairo', 'Africa/Lagos', 'Europe/Moscow', 'Asia/Dubai', 'Asia/Kolkata', 'Asia/Bangkok',
+  'Asia/Shanghai', 'Asia/Tokyo', 'Australia/Sydney', 'Pacific/Auckland'];
+// Standard-Zeilen der Offset-Liste (in Minuten); weitere kommen dazu, wenn ein Beispielort gerade dort liegt
+const STD_OFFSETS = [-720, -660, -600, -570, -540, -480, -420, -360, -300, -240, -210, -180, -120, -60, 0, 60, 120, 180, 210,
+  240, 270, 300, 330, 345, 360, 390, 420, 480, 525, 540, 570, 600, 630, 660, 720, 765, 780, 840];
+
+const canonZone = z => ZONE_ALIAS[z] || z;
+function validZone(z) {
+  if (typeof z !== 'string' || !z) return false;
+  try { new Intl.DateTimeFormat('en-US', { timeZone: z }); return true; } catch (e) { return false; }
+}
+function cityName(zone, lang) {
+  const z = canonZone(zone);
+  if (CITY[z]) { const p = CITY[z].split('|'); return lang === 'en' && p[1] ? p[1] : p[0]; }
+  let m = /^Etc\/GMT([+-])(\d{1,2})$/.exec(z);
+  if (m) return `UTC${m[1] === '+' ? '−' : '+'}${m[2]}`;   // Etc/GMT+5 bedeutet UTC−5
+  const parts = z.split('/');
+  const last = parts[parts.length - 1].replace(/_/g, ' ');
+  return parts.length > 2 ? `${last} (${parts[1].replace(/_/g, ' ')})` : last;
+}
+function zoneRegion(zone) {
+  const r = canonZone(zone).split('/')[0];
+  return ['Africa', 'America', 'Antarctica', 'Arctic', 'Asia', 'Atlantic', 'Australia', 'Europe', 'Indian', 'Pacific'].includes(r) && zone.includes('/') ? r : 'Other';
+}
+let ZONES = null;
+function allZones() {
+  if (ZONES) return ZONES;
+  let list = [];
+  try { list = Intl.supportedValuesOf('timeZone'); } catch (e) { list = []; }
+  const set = new Set(list.length ? list : POOL);
+  set.add('UTC');
+  ZONES = [...set].filter(validZone);
+  return ZONES;
+}
+
+/** Ortszeit (Wanduhr) in Zeitzone tz → Unix-ms. Erkennt Lücken und doppelte Zeiten bei Zeitumstellungen. */
+function zonedToUtc(tz, y, mo, d, h, mi, s) {
+  if (!validYMD(y, mo, d) || h > 23 || mi > 59 || s > 59) return { error: 'date' };
+  const u = new Date(0);
+  u.setUTCFullYear(y, mo - 1, d);
+  u.setUTCHours(h, mi, s, 0);
+  const wallMs = u.getTime();
+  if (!Number.isFinite(wallMs) || Math.abs(wallMs) > MAX_MS - 2 * DAY) return { error: 'range' };
+  const before = tzOffsetMin(tz, wallMs - DAY);
+  const offs = [...new Set([before, tzOffsetMin(tz, wallMs), tzOffsetMin(tz, wallMs + DAY)])];
+  const valid = [...new Set(offs.map(o => wallMs - o * MIN))]
+    .filter(ms => tzOffsetMin(tz, ms) * MIN === wallMs - ms)
+    .sort((a, b) => a - b);
+  if (valid.length) return { ms: valid[0], warn: valid.length > 1 ? 'ambiguous' : null };
+  return { ms: wallMs - before * MIN, warn: 'gap' };
+}
+
+/** Tageszeit nach Stunde: Morgen 6–10, Tag 10–18, Abend 18–22, Nacht 22–6 */
+function phaseOf(h) {
+  if (h >= 6 && h < 10) return 'morning';
+  if (h >= 10 && h < 18) return 'day';
+  if (h >= 18 && h < 22) return 'evening';
+  return 'night';
+}
+const PHASE_ICON = { morning: '🌅', day: '☀️', evening: '🌆', night: '🌙' };
+
 /* =====================================================================
    Zustand & Speicher
    ===================================================================== */
@@ -754,6 +1187,23 @@ function localeFor(lang) {
   return en && Intl.DateTimeFormat.supportedLocalesOf([en]).length ? en : 'en-US';
 }
 
+const LS_WC = 'epochalypse.worldClocks', LS_ZC = 'epochalypse.calcTargets';
+const DEF_WC = ['Europe/Berlin', 'Europe/London', 'America/New_York', 'America/Los_Angeles', 'Asia/Tokyo', 'Australia/Sydney'];
+const DEF_ZC = ['UTC', 'America/New_York', 'Asia/Tokyo'];
+function loadZones(key, def) {
+  try {
+    const a = JSON.parse(lsGet(key));
+    if (Array.isArray(a)) return [...new Set(a.filter(validZone))];
+  } catch (e) { /* Standard */ }
+  return def.filter(validZone);
+}
+const SECTIONS = ['live', 'conv', 'world', 'zones', 'y2038'];
+const LS_VIEW = 'epochalypse.view';
+// Standard beim ersten Aufruf: „Alles“ auf breiten Bildschirmen, „Einzeln“ auf dem Handy
+function defaultView() {
+  try { return window.matchMedia('(min-width: 801px)').matches ? 'all' : 'single'; } catch (e) { return 'single'; }
+}
+
 const state = {
   lang: (s => (s === 'de' || s === 'en') ? s : detectLang())(lsGet(LS_LANG)),
   mode: (s => ['auto', 'summer', 'winter'].includes(s) ? s : 'auto')(lsGet(LS_MODE)),
@@ -761,7 +1211,12 @@ const state = {
   tz: 'UTC',
   info: null,
   adj: 0,
-  popup: null
+  eff: 0,
+  popup: null,
+  sec: 'live',
+  view: (s => (s === 'single' || s === 'all') ? s : defaultView())(lsGet(LS_VIEW)),
+  wc: loadZones(LS_WC, DEF_WC),
+  zc: loadZones(LS_ZC, DEF_ZC)
 };
 
 function t(key, ...args) {
@@ -785,6 +1240,9 @@ function buildFormatters() {
     wallDate: new Intl.DateTimeFormat(loc, Object.assign({ timeZone: 'UTC' }, dOpt, { weekday: 'long' })),
     wallFull: new Intl.DateTimeFormat(loc, Object.assign({ timeZone: 'UTC' }, dOpt, tOpt)),
     wallHM: new Intl.DateTimeFormat(loc, { timeZone: 'UTC', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }),
+    wallDateShort: new Intl.DateTimeFormat(loc, Object.assign({ timeZone: 'UTC' }, dOpt)),
+    wallDayHM: new Intl.DateTimeFormat(loc, { timeZone: 'UTC', weekday: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }),
+    wallFullHM: new Intl.DateTimeFormat(loc, Object.assign({ timeZone: 'UTC' }, dOpt, { hour: '2-digit', minute: '2-digit', hourCycle: 'h23' })),
     utcFull: new Intl.DateTimeFormat(loc, Object.assign({ timeZone: 'UTC' }, dOpt, tOpt)),
     localFull: new Intl.DateTimeFormat(loc, Object.assign({}, dOpt, tOpt, { timeZoneName: 'short' }))
   };
@@ -832,11 +1290,17 @@ function applyLang() {
   document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = t(el.dataset.i18n); });
   document.querySelectorAll('[data-i18n-html]').forEach(el => { el.innerHTML = t(el.dataset.i18nHtml); });
   document.querySelectorAll('[data-i18n-ph]').forEach(el => { el.placeholder = t(el.dataset.i18nPh); });
-  document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === state.lang)));
+  document.querySelectorAll('[data-i18n-aria]').forEach(el => { el.setAttribute('aria-label', t(el.dataset.i18nAria)); });
+  document.querySelectorAll('[data-i18n-title]').forEach(el => { el.title = t(el.dataset.i18nTitle); });
+  document.querySelectorAll('.lang button[data-lang]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === state.lang)));
   // Zwischenspeicher leeren, damit alles neu gezeichnet wird
-  document.querySelectorAll('*').forEach(el => { el._t = undefined; el._h = undefined; });
+  document.querySelectorAll('*').forEach(el => { el._t = undefined; el._h = undefined; el._k = undefined; });
+  ensureInfo(Date.now());
+  fillZoneSelects();
+  buildWorld();
   renderAll(Date.now());
   renderConverter();
+  renderCalc();
   syncPopup();
 }
 
@@ -857,6 +1321,7 @@ function renderLive(now) {
   const adj = eff - cur;
   const adjChanged = adj !== state.adj;
   state.adj = adj;
+  state.eff = eff;
   const manual = state.mode !== 'auto';
 
   setText($('clock'), wall(F.wallTime, now, eff));
@@ -955,9 +1420,179 @@ function renderGag(now) {
 }
 
 function renderAll(now) {
-  renderLive(now);
-  renderDstPanel(now);
-  renderGag(now);
+  renderLive(now);   // immer: berechnet auch den effektiven Offset für Weltuhr und Mini-Fenster
+  const all = state.view === 'all';
+  if (all || state.sec === 'live') renderDstPanel(now);
+  if (all || state.sec === 'world') renderWorld(now);
+  if (all || state.sec === 'zones') renderZones(now);
+  if (all || state.sec === 'y2038') renderGag(now);
+}
+
+/* ---------- Zeitzonen-Auswahllisten ---------- */
+function zoneOptionsHTML(now) {
+  const groups = {};
+  for (const z of allZones()) {
+    let off;
+    try { off = tzOffsetMin(z, now); } catch (e) { continue; }
+    const r = zoneRegion(z);
+    (groups[r] = groups[r] || []).push({ z, name: cityName(z, state.lang), off });
+  }
+  const order = ['Europe', 'America', 'Asia', 'Africa', 'Australia', 'Pacific', 'Atlantic', 'Indian', 'Antarctica', 'Arctic', 'Other'];
+  const coll = new Intl.Collator(state.locale);
+  return order.filter(r => groups[r]).map(r =>
+    `<optgroup label="${esc(t('region.' + r))}">` +
+    groups[r].sort((a, b) => coll.compare(a.name, b.name)).map(o =>
+      `<option value="${esc(o.z)}">${esc(o.name)} (${esc(formatOffset(o.off))})</option>`).join('') +
+    '</optgroup>').join('');
+}
+function fillZoneSelects() {
+  const now = Date.now();
+  const key = state.lang + Math.floor(now / HOUR);
+  const sels = [$('wcAdd'), $('zcFrom'), $('zcAdd')];
+  if (sels[0]._k === key) return;
+  const html = zoneOptionsHTML(now);
+  const prevFrom = $('zcFrom').value || state.tz;
+  const prevW = $('wcAdd').value, prevZ = $('zcAdd').value;
+  sels.forEach(s => { s.innerHTML = html; s._k = key; });
+  const has = (sel, v) => v && [...sel.options].some(o => o.value === v);
+  // Ausgangszone: falls die System-Zeitzone nicht in der Liste steht, vorne ergänzen
+  if (!has($('zcFrom'), prevFrom) && validZone(prevFrom)) {
+    $('zcFrom').insertAdjacentHTML('afterbegin', `<option value="${esc(prevFrom)}">${esc(cityName(prevFrom, state.lang))} (${esc(formatOffset(tzOffsetMin(prevFrom, now)))})</option>`);
+  }
+  $('zcFrom').value = prevFrom;
+  if (has($('wcAdd'), prevW)) $('wcAdd').value = prevW;
+  if (has($('zcAdd'), prevZ)) $('zcAdd').value = prevZ;
+}
+
+/* ---------- Weltuhr ---------- */
+function fmtDiffH(min) {
+  if (min === 0) return `±0 ${t('dur.h')}`;
+  const a = Math.abs(min), h = Math.floor(a / 60), m = a % 60;
+  return `${min > 0 ? '+' : '−'}${h}${m ? ':' + String(m).padStart(2, '0') : ''} ${t('dur.h')}`;
+}
+function dayShift(now, offA, offB) {
+  return Math.floor((now + offA * MIN) / DAY) - Math.floor((now + offB * MIN) / DAY);
+}
+function buildWorld() {
+  const ul = $('wcList');
+  ul.innerHTML = state.wc.map((z, i) => {
+    const c = cityName(z, state.lang);
+    return `<li data-z="${esc(z)}"><span class="ic" data-f="ic"></span>` +
+      `<span class="city"><b>${esc(c)}</b><small>${esc(z)}</small></span>` +
+      `<span class="tm" data-f="tm"></span><span class="dt" data-f="dt"></span><span class="df" data-f="df"></span>` +
+      `<button type="button" class="rm" data-i="${i}" aria-label="${esc(t('world.remove', c))}" title="${esc(t('world.remove', c))}">✕</button></li>`;
+  }).join('');
+  $('wcEmpty').hidden = state.wc.length > 0;
+  renderWorld(Date.now());
+}
+function renderWorld(now) {
+  setText($('wcOwn'), t('world.own', wall(F.wallTime, now, state.eff), state.tz, formatOffset(state.eff)));
+  for (const li of $('wcList').children) {
+    const z = li.dataset.z;
+    const off = tzOffsetMin(z, now);
+    const w = new Date(now + off * MIN);
+    const h = w.getUTCHours();
+    const isDay = h >= 6 && h < 18;
+    const f = n => li.querySelector(`[data-f="${n}"]`);
+    setText(f('ic'), isDay ? '☀️' : '🌙');
+    f('ic').title = t(isDay ? 'world.day' : 'world.night');
+    setText(f('tm'), F.wallTime.format(w));
+    // Design-Entscheidung (siehe CLAUDE.md): Unterschied und „morgen/gestern“ beziehen sich auf die
+    // angezeigte eigene Zeit (state.eff, inkl. manueller Sommer-/Winterzeit), nicht auf die reine Systemzeit.
+    const shift = dayShift(now, off, state.eff);
+    setHTML(f('dt'), esc(F.wallDateShort.format(w)) + (shift ? `<small>${esc(F.rtf.format(shift, 'day'))}</small>` : ''));
+    setText(f('df'), fmtDiffH(off - state.eff));
+  }
+}
+function saveWorld() { lsSet(LS_WC, JSON.stringify(state.wc)); buildWorld(); }
+
+/* ---------- Zeitzonen: Zeitstrahl & Offset-Liste ---------- */
+function renderZones(now) {
+  const key = Math.floor(now / MIN) + state.lang + state.eff;
+  if ($('tl')._k === key) return;
+  $('tl')._k = key;
+  // Zeitstrahl
+  const cells = [];
+  const tlLabel = [];
+  for (let o = -12; o <= 14; o++) {
+    const w = new Date(now + o * HOUR);
+    const h = w.getUTCHours(), ph = phaseOf(h);
+    const me = state.eff >= o * 60 && state.eff < o * 60 + 60;
+    const lbl = (o > 0 ? '+' : o < 0 ? '−' : '±') + Math.abs(o);
+    const title = t('tl.cell', 'UTC' + lbl, F.wallHM.format(w), t('ph.' + ph));
+    tlLabel.push(title);
+    cells.push(`<div class="tl-cell ph-${ph}${me ? ' me' : ''}" title="${esc(title)}"><span class="o">${lbl}</span><span class="i" aria-hidden="true">${PHASE_ICON[ph]}</span><span class="h">${String(h).padStart(2, '0')}</span></div>`);
+  }
+  $('tl').innerHTML = cells.join('');
+  $('tl').setAttribute('aria-label', tlLabel.join('; '));
+  $('tlLegend').innerHTML = ['morning', 'day', 'evening', 'night'].map(p =>
+    `<span class="ph-${p}">${PHASE_ICON[p]} ${esc(t('ph.' + p))} (${esc(t('ph.range.' + p))})</span>`).join('');
+  // Welche Städte sind gerade in welcher Phase?
+  const seen = new Set(), byPhase = { morning: [], day: [], evening: [], night: [] };
+  for (const z of [...MAJOR, ...state.wc]) {
+    const c = canonZone(z);
+    if (seen.has(c) || !validZone(z)) continue;
+    seen.add(c);
+    const off = tzOffsetMin(z, now), w = new Date(now + off * MIN);
+    byPhase[phaseOf(w.getUTCHours())].push({ off, s: `${cityName(z, state.lang)} ${F.wallHM.format(w)}` });
+  }
+  $('tlPhases').innerHTML = ['morning', 'day', 'evening', 'night'].map(p =>
+    `<div><b>${PHASE_ICON[p]} ${esc(t('tl.phaseLine', t('ph.' + p)))}</b> ${esc(byPhase[p].sort((a, b) => a.off - b.off).map(x => x.s).join(', ') || t('tl.nobody'))}</div>`).join('');
+
+  // Offset-Liste
+  const rows = new Map(STD_OFFSETS.map(o => [o, []]));
+  const y = new Date(now).getUTCFullYear();
+  for (const z of POOL) {
+    if (!validZone(z)) continue;
+    const off = tzOffsetMin(z, now);
+    const jan = tzOffsetMin(z, Date.UTC(y, 0, 1)), jul = tzOffsetMin(z, Date.UTC(y, 6, 1));
+    const dst = jan !== jul && off > Math.min(jan, jul);
+    if (!rows.has(off)) rows.set(off, []);
+    rows.get(off).push(cityName(z, state.lang) + (dst ? '*' : ''));
+  }
+  const html = [...rows.keys()].sort((a, b) => a - b).map(o => {
+    const list = rows.get(o);
+    const me = o === state.eff;
+    const noteKey = 'note.' + o;
+    let note = I18N.de[noteKey] ? t(noteKey) : (o % 60 ? t(o % 30 ? 'note.quarter' : 'note.half') : '');
+    const w = new Date(now + o * MIN);
+    return `<tr class="${me ? 'me' : ''}${list.length ? '' : ' empty'}"><td class="n">${esc(formatOffset(o))}</td>` +
+      `<td class="t">${esc(F.wallDayHM.format(w))}</td>` +
+      `<td>${esc(list.length ? list.join(', ') : t('offs.none'))}${note ? `<span class="note">${esc(note)}</span>` : ''}</td></tr>`;
+  }).join('');
+  $('offsBody').innerHTML = html;
+}
+
+/* ---------- Zeitzonen-Rechner ---------- */
+function wallInputValue(ms, off) {
+  const d = new Date(ms + off * MIN), p = n => String(n).padStart(2, '0');
+  return `${String(d.getUTCFullYear()).padStart(4, '0')}-${p(d.getUTCMonth() + 1)}-${p(d.getUTCDate())}T${p(d.getUTCHours())}:${p(d.getUTCMinutes())}`;
+}
+function calcNow() {
+  const from = $('zcFrom').value || state.tz;
+  $('zcWhen').value = wallInputValue(Date.now(), tzOffsetMin(from, Date.now()));
+}
+function renderCalc() {
+  const status = $('zcStatus'), body = $('zcOut').tBodies[0];
+  const from = $('zcFrom').value || state.tz;
+  const m = /^(\d{4,6})-(\d{2})-(\d{2})T(\d{2}):(\d{2})(?::(\d{2}))?/.exec($('zcWhen').value || '');
+  if (!m || !validZone(from)) { status.innerHTML = `<div class="dim">${esc(t('calc.empty'))}</div>`; body.innerHTML = ''; return; }
+  const r = zonedToUtc(from, +m[1], +m[2], +m[3], +m[4], +m[5], +(m[6] || 0));
+  if (r.error) { status.innerHTML = `<div class="err">${esc(t('err.' + r.error))}</div>`; body.innerHTML = ''; return; }
+  const srcOff = tzOffsetMin(from, r.ms);
+  const msgs = [];
+  if (r.warn) msgs.push(`<div class="warn">⚠ ${esc(t('warn.' + r.warn, wall(F.wallFullHM, r.ms, srcOff) + ' ' + formatOffset(srcOff)))}</div>`);
+  if (!state.zc.length) msgs.push(`<div class="dim">${esc(t('calc.noTargets'))}</div>`);
+  status.innerHTML = msgs.join('');
+  const row = (z, off, src, i) => {
+    const c = cityName(z, state.lang);
+    const shift = dayShift(r.ms, off, srcOff);
+    const sub = src ? t('calc.source') + ' · ' + formatOffset(off)
+      : `${formatOffset(off)} · ${t('calc.diff', fmtDiffH(off - srcOff))}${shift ? ' · ' + F.rtf.format(shift, 'day') : ''}`;
+    return `<tr class="${src ? 'src' : ''}"><td class="l">${esc(c)}</td><td class="v"><code>${esc(wall(F.wallFullHM, r.ms, off))}</code><span class="s">${esc(sub)}</span></td>` +
+      `<td class="c">${src ? '' : `<button type="button" class="copy rmz" data-i="${i}" aria-label="${esc(t('world.remove', c))}" title="${esc(t('world.remove', c))}">✕</button>`}</td></tr>`;
+  };
+  body.innerHTML = row(from, srcOff, true, -1) + state.zc.map((z, i) => row(z, tzOffsetMin(z, r.ms), false, i)).join('');
 }
 
 /* ---------- Umrechner ---------- */
@@ -1108,7 +1743,7 @@ function tick() {
 }
 
 /* ---------- Ereignisse ---------- */
-document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', () => {
+document.querySelectorAll('.lang button[data-lang]').forEach(b => b.addEventListener('click', () => {
   state.lang = b.dataset.lang;
   lsSet(LS_LANG, state.lang);
   applyLang();
@@ -1150,15 +1785,149 @@ $('convOut').addEventListener('click', e => {
 $('popupBtn').addEventListener('click', openPopup);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) { state.info = null; renderAll(Date.now()); } });
 
+// Navigation
+function setNavOpen(open) {
+  $('nav').classList.toggle('open', open);
+  $('backdrop').hidden = !open;
+  $('menuBtn').setAttribute('aria-expanded', String(open));
+  if (open) { const a = $('nav').querySelector('[aria-current="page"]') || $('nav').querySelector('a'); a.focus(); }
+}
+function setCurrent(sec) {
+  state.sec = sec;
+  document.querySelectorAll('#nav a').forEach(a => {
+    if (a.dataset.sec === sec) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+  });
+}
+/** Ansicht anwenden: „single“ = nur der aktuelle Bereich, „all“ = alle Bereiche untereinander */
+function applyView() {
+  const all = state.view === 'all';
+  document.querySelectorAll('.view button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.view === state.view)));
+  document.querySelectorAll('.sec').forEach(el => { el.hidden = !all && el.dataset.sec !== state.sec; });
+  setCurrent(state.sec);
+  fillZoneSelects();
+  renderAll(Date.now());
+  renderCalc();
+}
+const reducedMotion = () => { try { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } };
+let spyLock = 0;
+function scrollToSec(sec, smooth) {
+  spyLock = Date.now() + (smooth ? 900 : 150);   // Markierung während des Scrollens nicht springen lassen
+  const behavior = smooth && !reducedMotion() ? 'smooth' : 'auto';
+  if (sec === SECTIONS[0]) window.scrollTo({ top: 0, behavior });
+  else document.querySelector(`.sec[data-sec="${sec}"]`).scrollIntoView({ behavior, block: 'start' });
+  setTimeout(spy, smooth ? 950 : 200);
+}
+/** In der Ansicht „Alles“: beim Scrollen den sichtbaren Bereich im Menü markieren */
+function spy() {
+  if (state.view !== 'all' || Date.now() < spyLock) return;
+  const secs = [...document.querySelectorAll('.sec')];
+  let cur = secs[0].dataset.sec;
+  const doc = document.documentElement;
+  if (window.scrollY > 0 && window.innerHeight + window.scrollY >= doc.scrollHeight - 4) {
+    cur = secs[secs.length - 1].dataset.sec;
+  } else {
+    const line = window.innerHeight * 0.3;
+    for (const s of secs) if (s.getBoundingClientRect().top <= line) cur = s.dataset.sec;
+  }
+  if (cur !== state.sec) {
+    setCurrent(cur);
+    try { history.replaceState(null, '', '#' + cur); } catch (e) { /* egal */ }
+  }
+}
+let spyQueued = false;
+const queueSpy = () => { if (!spyQueued) { spyQueued = true; requestAnimationFrame(() => { spyQueued = false; spy(); }); } };
+window.addEventListener('scroll', queueSpy, { passive: true });
+window.addEventListener('resize', queueSpy);
+
+function showSection() {
+  const h = location.hash.slice(1);
+  state.sec = SECTIONS.includes(h) ? h : 'live';
+  const wasOpen = $('nav').classList.contains('open');
+  setNavOpen(false);
+  if (wasOpen) $('menuBtn').focus();
+  applyView();
+  if (state.view === 'all') scrollToSec(state.sec, false); else window.scrollTo(0, 0);
+}
+window.addEventListener('hashchange', showSection);
+// In der Ansicht „Alles“ scrollt das Menü zum Abschnitt, statt umzuschalten
+$('nav').addEventListener('click', e => {
+  const a = e.target.closest('a[data-sec]');
+  if (!a || state.view !== 'all') return;
+  e.preventDefault();
+  const wasOpen = $('nav').classList.contains('open');
+  setNavOpen(false);
+  setCurrent(a.dataset.sec);
+  try { history.replaceState(null, '', '#' + a.dataset.sec); } catch (err) { /* egal */ }
+  scrollToSec(a.dataset.sec, true);
+  if (wasOpen) $('menuBtn').focus({ preventScroll: true });
+});
+document.querySelectorAll('.view button').forEach(b => b.addEventListener('click', () => {
+  if (state.view === b.dataset.view) return;
+  state.view = b.dataset.view;
+  lsSet(LS_VIEW, state.view);
+  applyView();
+  if (state.view === 'all') scrollToSec(state.sec, false); else window.scrollTo(0, 0);
+}));
+$('menuBtn').addEventListener('click', () => setNavOpen(!$('nav').classList.contains('open')));
+$('backdrop').addEventListener('click', () => { setNavOpen(false); $('menuBtn').focus(); });
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && $('nav').classList.contains('open')) { setNavOpen(false); $('menuBtn').focus(); }
+});
+
+// Weltuhr
+$('wcAddBtn').addEventListener('click', () => {
+  const z = $('wcAdd').value;
+  if (!validZone(z) || state.wc.some(x => canonZone(x) === canonZone(z))) return;
+  state.wc.push(z);
+  saveWorld();
+});
+$('wcReset').addEventListener('click', () => { state.wc = DEF_WC.filter(validZone); saveWorld(); });
+$('wcList').addEventListener('click', e => {
+  const b = e.target.closest('button.rm');
+  if (!b) return;
+  state.wc.splice(+b.dataset.i, 1);
+  saveWorld();
+  const next = $('wcList').querySelectorAll('button.rm')[Math.min(+b.dataset.i, state.wc.length - 1)];
+  (next || $('wcAdd')).focus();
+});
+
+// Zeitzonen-Rechner
+$('zcWhen').addEventListener('input', renderCalc);
+$('zcFrom').addEventListener('change', renderCalc);
+$('zcNow').addEventListener('click', () => { calcNow(); renderCalc(); });
+$('zcAddBtn').addEventListener('click', () => {
+  const z = $('zcAdd').value;
+  if (!validZone(z) || state.zc.some(x => canonZone(x) === canonZone(z))) return;
+  state.zc.push(z);
+  lsSet(LS_ZC, JSON.stringify(state.zc));
+  renderCalc();
+});
+$('zcOut').addEventListener('click', e => {
+  const b = e.target.closest('button.rmz');
+  if (!b) return;
+  state.zc.splice(+b.dataset.i, 1);
+  lsSet(LS_ZC, JSON.stringify(state.zc));
+  renderCalc();
+  const next = $('zcOut').querySelectorAll('button.rmz')[Math.min(+b.dataset.i, state.zc.length - 1)];
+  (next || $('zcAdd')).focus();
+});
+
 // Für Tests und Neugierige
 window.Epochalypse = {
   tzOffsetMin, findTransitions, dstInfo, effectiveOffset, formatOffset, toHex, toBin,
   parseInput, milestoneList, popupHTML, state, I18N,
+  zonedToUtc, phaseOf, cityName, allZones, canonZone, CITY, POOL,
+  setView: v => { const b = document.querySelector(`.view button[data-view="${v}"]`); if (b) b.click(); },
   setLang: l => { state.lang = l; lsSet(LS_LANG, l); applyLang(); },
   setMode: m => { const r = document.querySelector(`input[name=dstmode][value="${m}"]`); r.checked = true; r.dispatchEvent(new Event('change')); }
 };
 
+// Beim Neuladen bestimmt die Adresse (#bereich) die Position, nicht die alte Scrollposition
+try { history.scrollRestoration = 'manual'; } catch (e) { /* ältere Browser */ }
+state.sec = SECTIONS.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'live';
 applyLang();
+calcNow();
+showSection();
 tick();
 })();
 </script>
