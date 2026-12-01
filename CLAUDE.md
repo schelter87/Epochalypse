@@ -4,6 +4,7 @@
 - **Antworten immer auf Deutsch.**
 - **Alle Texte in der App immer in beiden Sprachen pflegen** (Deutsch und Englisch, im Objekt `I18N` in `index.html`). Kein neuer Text ohne beide Übersetzungen.
 - **Keine externen Anfragen, keine Standortabfragen und keine externen Bibliotheken einbauen.** Keine Geolocation, keine IP-Abfragen, keine CDNs, keine externen Schriften. Die Content-Security-Policy in `index.html` nicht lockern.
+- **Google-Bestätigungsdatei `googlee1adf2e0be1d8ac4.html` nie löschen, umbenennen oder ändern.** Sie muss für immer im Hauptverzeichnis des Repos bleiben, sonst geht die Bestätigung in der Google Search Console verloren.
 
 ## Design-Entscheidungen
 
