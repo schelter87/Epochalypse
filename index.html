@@ -153,6 +153,7 @@ table.out .copy { font-size: .8rem; padding: 2px 8px; white-space: nowrap; }
 }
 .countdown .u { font-size: .5em; color: var(--fg-soft); font-weight: normal; margin: 0 .3em; }
 .cdsec { text-align: center; color: var(--fg-soft); }
+.cdcal { text-align: center; color: var(--muted); font-size: 1rem; margin: 4px 0 0; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
 .progress { height: 14px; border: 1px solid var(--border); margin: 14px 0 4px; border-radius: 2px; overflow: hidden; }
 .progress > div { height: 100%; background: repeating-linear-gradient(90deg, var(--fg) 0 8px, var(--dim) 8px 10px); box-shadow: var(--glow); }
 .progtext { text-align: right; color: var(--muted); font-size: .85rem; margin: 0; }
@@ -450,6 +451,7 @@ table.out tr.src td { background: rgba(51,255,102,.06); }
   <p class="target" id="cdTarget"></p>
   <div class="countdown" id="countdown"></div>
   <div class="cdsec" id="cdSec"></div>
+  <p class="cdcal" id="cdCal"></p>
   <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" data-i18n-aria="gag.progLabel" id="progBox"><div id="progBar"></div></div>
   <p class="progtext" id="progText"></p>
   <div data-i18n-html="gag.explain"></div>
@@ -576,6 +578,9 @@ const I18N = {
     'gag.target': (utc, local) => `Countdown bis ${utc} UTC (bei dir: ${local})`,
     'gag.days': (n) => plural(n, 'Tag', 'Tage'),
     'gag.secLeft': (n) => `= ${n} Sekunden`,
+    'gag.calendar': (y, mo, d, h, mi, s, f) => [
+      `${f(y)} ${plural(y, 'Jahr', 'Jahre')}`, `${f(mo)} ${plural(mo, 'Monat', 'Monate')}`, `${f(d)} ${plural(d, 'Tag', 'Tage')}`,
+      `${f(h)} ${plural(h, 'Stunde', 'Stunden')}`, `${f(mi)} ${plural(mi, 'Minute', 'Minuten')}`, `${f(s)} ${plural(s, 'Sekunde', 'Sekunden')}`].join(', '),
     'gag.done': 'Die Epochalypse ist da. Hoffentlich rechnet dein System mit 64 Bit.',
     'gag.progress': (p) => `${p} des 32-Bit-Zählers verbraucht`,
     'gag.progLabel': 'Verbrauchter Anteil des 32-Bit-Zählers bis zum Jahr-2038-Problem',
@@ -751,6 +756,9 @@ const I18N = {
     'gag.target': (utc, local) => `Countdown to ${utc} UTC (your time: ${local})`,
     'gag.days': (n) => plural(n, 'day', 'days'),
     'gag.secLeft': (n) => `= ${n} seconds`,
+    'gag.calendar': (y, mo, d, h, mi, s, f) => [
+      `${f(y)} ${plural(y, 'year', 'years')}`, `${f(mo)} ${plural(mo, 'month', 'months')}`, `${f(d)} ${plural(d, 'day', 'days')}`,
+      `${f(h)} ${plural(h, 'hour', 'hours')}`, `${f(mi)} ${plural(mi, 'minute', 'minutes')}`, `${f(s)} ${plural(s, 'second', 'seconds')}`].join(', '),
     'gag.done': 'The Epochalypse has arrived. Hopefully your system counts in 64 bits.',
     'gag.progress': (p) => `${p} of the 32-bit counter used up`,
     'gag.progLabel': 'Share of the 32-bit counter used up before the Year 2038 problem',
@@ -1492,8 +1500,28 @@ function renderDstPanel(now) {
   setHTML($('dstInfo'), h);
 }
 
+/* Kalendergenaue Differenz in UTC (ganze Sekunden): [Jahre, Monate, Tage, Std., Min., Sek.].
+ * Volle Monate ab „von“ zählen (Tag ggf. auf Monatsende begrenzt), Rest in festen
+ * 86.400-s-Tagen – in UTC gibt es keine Zeitumstellung, daher passt der Rest exakt
+ * zum großen Countdown (gleiche Std./Min./Sek.). */
+function calDiffUTC(fromSec, toSec) {
+  if (toSec <= fromSec) return [0, 0, 0, 0, 0, 0];
+  const a = new Date(fromSec * SEC), b = new Date(toSec * SEC);
+  const addMonths = (m) => {
+    const y = a.getUTCFullYear(), mo = a.getUTCMonth() + m;
+    const dim = new Date(Date.UTC(y, mo + 1, 0)).getUTCDate();
+    return Date.UTC(y, mo, Math.min(a.getUTCDate(), dim), a.getUTCHours(), a.getUTCMinutes(), a.getUTCSeconds()) / SEC;
+  };
+  let months = (b.getUTCFullYear() - a.getUTCFullYear()) * 12 + (b.getUTCMonth() - a.getUTCMonth());
+  while (months > 0 && addMonths(months) > toSec) months--;
+  const r = toSec - addMonths(months);
+  return [Math.floor(months / 12), months % 12, Math.floor(r / 86400), Math.floor(r / 3600) % 24, Math.floor(r / 60) % 60, r % 60];
+}
+
 function renderGag(now) {
   const target = Y2038 * SEC;
+  // Kalenderzeile: gleiches Ziel und gleiche ganze Sekunde wie der große Countdown; nach dem Ziel alles 0
+  setText($('cdCal'), t('gag.calendar', ...calDiffUTC(Math.floor(now / SEC), Y2038), fmtNum));
   setText($('cdTarget'), t('gag.target', F.utcFull.format(new Date(target)), F.localFull.format(new Date(target))));
   const left = Y2038 - Math.floor(now / SEC);
   if (left > 0) {
