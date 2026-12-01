@@ -121,7 +121,13 @@ input[type=text], select, input[type=datetime-local] {
 }
 input[type=text] { width: 100%; font-size: 1.05rem; }
 input[type=text]:focus, select:focus, input[type=datetime-local]:focus { border-color: var(--fg); outline: none; box-shadow: var(--glow); }
-input[type=datetime-local]::-webkit-calendar-picker-indicator { filter: invert(.7) sepia(1) saturate(5) hue-rotate(70deg); }
+/* Tastaturfokus: deutlicher Rahmen wie bei allen anderen Bedienelementen.
+   Textfelder gelten im Browser auch bei Mausklick als :focus-visible – .ptr (siehe Skript) hält das Aussehen für Maus/Touch unverändert. */
+html:not(.ptr) input[type=text]:focus-visible, html:not(.ptr) select:focus-visible, html:not(.ptr) input[type=datetime-local]:focus-visible { outline: 2px solid var(--fg); outline-offset: 2px; }
+input[type=datetime-local]::-webkit-calendar-picker-indicator { filter: invert(.7) sepia(1) saturate(5) hue-rotate(70deg); border-radius: 2px; }
+/* Kalender-Symbol per Tab angesteuert: Fokus liegt dann im Feld, aber nicht auf dem Feld selbst.
+   Ohne Filter, weil der Filter sonst auch den Rahmen umfärbt. */
+input[type=datetime-local]:focus-within:not(:focus)::-webkit-calendar-picker-indicator { filter: none; outline: 2px solid var(--fg); outline-offset: 1px; }
 .row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-top: 10px; }
 .row label { color: var(--muted); }
 .examples { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
@@ -407,7 +413,7 @@ table.out tr.src td { background: rgba(51,255,102,.06); }
 <section class="panel" aria-labelledby="h-tl">
   <h2 id="h-tl"><span class="gt">&gt;</span> <span data-i18n="tl.heading"></span></h2>
   <p class="dim" data-i18n="tl.intro"></p>
-  <div class="tl-scroll"><div class="tl-wrap"><div class="tl" id="tl" role="img"></div></div></div>
+  <div class="tl-scroll" tabindex="0" role="region" data-i18n-aria="tl.scrollLabel"><div class="tl-wrap"><div class="tl" id="tl" role="img"></div></div></div>
   <div class="legend" id="tlLegend"></div>
   <div class="phases" id="tlPhases"></div>
 </section>
@@ -444,7 +450,7 @@ table.out tr.src td { background: rgba(51,255,102,.06); }
   <p class="target" id="cdTarget"></p>
   <div class="countdown" id="countdown"></div>
   <div class="cdsec" id="cdSec"></div>
-  <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" id="progBox"><div id="progBar"></div></div>
+  <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" data-i18n-aria="gag.progLabel" id="progBox"><div id="progBar"></div></div>
   <p class="progtext" id="progText"></p>
   <div data-i18n-html="gag.explain"></div>
 
@@ -572,6 +578,7 @@ const I18N = {
     'gag.secLeft': (n) => `= ${n} Sekunden`,
     'gag.done': 'Die Epochalypse ist da. Hoffentlich rechnet dein System mit 64 Bit.',
     'gag.progress': (p) => `${p} des 32-Bit-Zählers verbraucht`,
+    'gag.progLabel': 'Verbrauchter Anteil des 32-Bit-Zählers bis zum Jahr-2038-Problem',
     'gag.explain': `<p>Viele ältere Systeme speichern die Unix-Zeit als <b>vorzeichenbehaftete 32-Bit-Ganzzahl</b>. Deren größter Wert ist 2.147.483.647 (2³¹ − 1) – erreicht am <b>19.01.2038 um 03:14:07 UTC</b>. Eine Sekunde später läuft der Zähler über und springt auf −2.147.483.648, also auf den 13.12.1901. Betroffen sind vor allem alte Embedded-Geräte, Dateiformate und Datenbanken. Systeme mit 64-Bit-Zeitstempeln reichen dagegen rund 292 Milliarden Jahre.</p>`,
     'ms.heading': 'Runde Meilensteine',
     'ms.value': 'Unix-Zeit',
@@ -617,6 +624,7 @@ const I18N = {
     'tl.cell': (o, time, ph) => `${o}: ${time} Uhr – ${ph}`,
     'tl.phaseLine': (ph) => `Gerade ${ph} in:`,
     'tl.nobody': '—',
+    'tl.scrollLabel': 'Zeitstrahl, mit Pfeiltasten seitlich verschieben',
     'calc.heading': 'Zeitzonen-Rechner',
     'calc.when': 'Datum & Uhrzeit',
     'calc.from': 'in Zeitzone',
@@ -745,6 +753,7 @@ const I18N = {
     'gag.secLeft': (n) => `= ${n} seconds`,
     'gag.done': 'The Epochalypse has arrived. Hopefully your system counts in 64 bits.',
     'gag.progress': (p) => `${p} of the 32-bit counter used up`,
+    'gag.progLabel': 'Share of the 32-bit counter used up before the Year 2038 problem',
     'gag.explain': `<p>Many older systems store Unix time as a <b>signed 32-bit integer</b>. Its largest value is 2,147,483,647 (2³¹ − 1) – reached on <b>19 January 2038 at 03:14:07 UTC</b>. One second later the counter overflows to −2,147,483,648, i.e. 13 December 1901. Old embedded devices, file formats and databases are most at risk. Systems with 64-bit timestamps, on the other hand, are good for about 292 billion years.</p>`,
     'ms.heading': 'Round milestones',
     'ms.value': 'Unix time',
@@ -790,6 +799,7 @@ const I18N = {
     'tl.cell': (o, time, ph) => `${o}: ${time} – ${ph}`,
     'tl.phaseLine': (ph) => `${ph} right now in:`,
     'tl.nobody': '—',
+    'tl.scrollLabel': 'Timeline, use arrow keys to scroll sideways',
     'calc.heading': 'Time zone calculator',
     'calc.when': 'Date & time',
     'calc.from': 'in time zone',
@@ -1328,6 +1338,7 @@ function buildFormatters() {
   F = {
     num: new Intl.NumberFormat(loc),
     pct: new Intl.NumberFormat(loc, { style: 'percent', minimumFractionDigits: 6, maximumFractionDigits: 6 }),
+    pct1: new Intl.NumberFormat(loc, { style: 'percent', minimumFractionDigits: 1, maximumFractionDigits: 1 }),
     rtf: new Intl.RelativeTimeFormat(loc, { numeric: 'auto' }),
     wallTime: new Intl.DateTimeFormat(loc, Object.assign({ timeZone: 'UTC' }, tOpt)),
     wallDate: new Intl.DateTimeFormat(loc, Object.assign({ timeZone: 'UTC' }, dOpt, { weekday: 'long' })),
@@ -1496,7 +1507,14 @@ function renderGag(now) {
   }
   const frac = Math.min(1, Math.max(0, now / SEC / Y2038));
   $('progBar').style.width = (frac * 100).toFixed(4) + '%';
-  $('progBox').setAttribute('aria-valuenow', (frac * 100).toFixed(2));
+  // Für Bildschirmleser nur auf eine Nachkommastelle gerundet – ändert sich so nur alle paar Wochen
+  const pct1 = Math.round(frac * 1000) / 10;
+  const progKey = pct1 + state.lang;
+  if ($('progBox')._k !== progKey) {
+    $('progBox')._k = progKey;
+    $('progBox').setAttribute('aria-valuenow', pct1.toFixed(1));
+    $('progBox').setAttribute('aria-valuetext', F.pct1.format(pct1 / 100));
+  }
   setText($('progText'), t('gag.progress', F.pct.format(frac)));
 
   // Meilensteine (nur bei Minutenwechsel neu)
@@ -1869,6 +1887,9 @@ document.querySelectorAll('input[name=dstmode]').forEach(r => {
     syncPopup();
   });
 });
+// Bedienart merken: Fokusrahmen an Eingabefeldern nur bei Tastatur (Tab), nicht nach Maus/Touch (siehe CSS .ptr)
+document.addEventListener('pointerdown', () => document.documentElement.classList.add('ptr'), true);
+document.addEventListener('keydown', e => { if (e.key === 'Tab') document.documentElement.classList.remove('ptr'); }, true);
 $('convInput').addEventListener('input', renderConverter);
 $('convType').addEventListener('change', renderConverter);
 $('convPicker').addEventListener('change', () => {
