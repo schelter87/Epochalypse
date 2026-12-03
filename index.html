@@ -156,7 +156,7 @@ table.out .copy { font-size: .8rem; padding: 2px 8px; white-space: nowrap; }
 }
 .countdown .u { font-size: .5em; color: var(--fg-soft); font-weight: normal; margin: 0 .3em; }
 .cdsec { text-align: center; color: var(--fg-soft); }
-.cdcal { text-align: center; color: var(--muted); font-size: 1rem; margin: 4px 0 0; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.cdcal { text-align: center; color: var(--fg); text-shadow: var(--glow); font-size: clamp(1rem, 2.2vw, 1.5rem); margin: 4px 0 0; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
 .progress { height: 14px; border: 1px solid var(--border); margin: 14px 0 4px; border-radius: 2px; overflow: hidden; }
 .progress > div { height: 100%; background: repeating-linear-gradient(90deg, var(--fg) 0 8px, var(--dim) 8px 10px); box-shadow: var(--glow); }
 .progtext { text-align: right; color: var(--muted); font-size: .85rem; margin: 0; }
@@ -673,8 +673,8 @@ const I18N = {
     'gag.days': (n) => plural(n, 'Tag', 'Tage'),
     'gag.secLeft': (n) => `= ${n} Sekunden`,
     'gag.calendar': (y, mo, d, h, mi, s, f) => [
-      `${f(y)} ${plural(y, 'Jahr', 'Jahre')}`, `${f(mo)} ${plural(mo, 'Monat', 'Monate')}`, `${f(d)} ${plural(d, 'Tag', 'Tage')}`,
-      `${f(h)} ${plural(h, 'Stunde', 'Stunden')}`, `${f(mi)} ${plural(mi, 'Minute', 'Minuten')}`, `${f(s)} ${plural(s, 'Sekunde', 'Sekunden')}`].join(', '),
+      `${f(y)}\u00A0${plural(y, 'Jahr', 'Jahre')}`, `${f(mo)}\u00A0${plural(mo, 'Monat', 'Monate')}`, `${f(d)}\u00A0${plural(d, 'Tag', 'Tage')}`,
+      `${f(h)}\u00A0${plural(h, 'Stunde', 'Stunden')}`, `${f(mi)}\u00A0${plural(mi, 'Minute', 'Minuten')}`, `${f(s)}\u00A0${plural(s, 'Sekunde', 'Sekunden')}`].join(', '),
     'gag.done': 'Die Epochalypse ist da. Hoffentlich rechnet dein System mit 64 Bit.',
     'gag.progress': (p) => `${p} des 32-Bit-Zählers verbraucht`,
     'gag.progLabel': 'Verbrauchter Anteil des 32-Bit-Zählers bis zum Jahr-2038-Problem',
@@ -889,8 +889,8 @@ const I18N = {
     'gag.days': (n) => plural(n, 'day', 'days'),
     'gag.secLeft': (n) => `= ${n} seconds`,
     'gag.calendar': (y, mo, d, h, mi, s, f) => [
-      `${f(y)} ${plural(y, 'year', 'years')}`, `${f(mo)} ${plural(mo, 'month', 'months')}`, `${f(d)} ${plural(d, 'day', 'days')}`,
-      `${f(h)} ${plural(h, 'hour', 'hours')}`, `${f(mi)} ${plural(mi, 'minute', 'minutes')}`, `${f(s)} ${plural(s, 'second', 'seconds')}`].join(', '),
+      `${f(y)}\u00A0${plural(y, 'year', 'years')}`, `${f(mo)}\u00A0${plural(mo, 'month', 'months')}`, `${f(d)}\u00A0${plural(d, 'day', 'days')}`,
+      `${f(h)}\u00A0${plural(h, 'hour', 'hours')}`, `${f(mi)}\u00A0${plural(mi, 'minute', 'minutes')}`, `${f(s)}\u00A0${plural(s, 'second', 'seconds')}`].join(', '),
     'gag.done': 'The Epochalypse has arrived. Hopefully your system counts in 64 bits.',
     'gag.progress': (p) => `${p} of the 32-bit counter used up`,
     'gag.progLabel': 'Share of the 32-bit counter used up before the Year 2038 problem',
