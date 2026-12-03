@@ -13,5 +13,6 @@
 ## Projektüberblick
 
 - `index.html` – die komplette App (HTML, CSS, JavaScript in einer Datei, läuft offline).
+- `about.html` – Seite „Über“ (FAQ, Dokumentation, Datenschutz, Lizenzen, Versionen) in drei Fassungen: Deutsch („du“), Einfache Sprache („Sie“), Englisch. Die drei Textblöcke `md-de`, `md-de-einfach`, `md-en` müssen dieselben ids in derselben Reihenfolge haben. Gleiche Content-Security-Policy wie `index.html`. Bei inhaltlichen Änderungen an der App die passenden Stellen hier mitpflegen.
 - `README.md` – Beschreibung, oben Deutsch, darunter Englisch.
 - `LICENSE` – MIT-Lizenz.

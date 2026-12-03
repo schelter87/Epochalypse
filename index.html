@@ -505,6 +505,7 @@ table.out tr.src td { background: rgba(51,255,102,.06); }
   <div data-i18n-html="footer"></div>
   <p class="footer-data" data-i18n-html="footer.data"></p>
   <p class="footer-links">
+    <a href="about.html" id="aboutLink" data-i18n="footer.about"></a>
     <a href="https://github.com/schelter87/Epochalypse" target="_blank" rel="noopener" data-i18n="footer.source"></a>
     <a href="https://github.com/schelter87/Epochalypse/blob/main/LICENSE" target="_blank" rel="noopener" data-i18n="footer.license"></a>
   </p>
@@ -708,7 +709,8 @@ const I18N = {
     'region.Africa': 'Afrika', 'region.America': 'Amerika', 'region.Antarctica': 'Antarktis', 'region.Arctic': 'Arktis',
     'region.Asia': 'Asien', 'region.Atlantic': 'Atlantik', 'region.Australia': 'Australien', 'region.Europe': 'Europa',
     'region.Indian': 'Indischer Ozean', 'region.Pacific': 'Pazifik', 'region.Other': 'Sonstige',
-    'footer': '<p><b>Datenschutz:</b> Diese Seite verwendet ausschließlich die Systemuhr und die Zeitzonen-Einstellung deines Geräts (über die Browser-Funktion Intl). Es gibt keine Standortabfrage, keine IP-Ermittlung und keine Anfragen ins Internet – das wird zusätzlich per Content-Security-Policy blockiert. Gespeichert werden nur Sprache, Ansicht, Sommerzeit-Modus und deine Städte-/Zeitzonenauswahl, lokal in deinem Browser.</p>',
+    'footer': '<p><b>Datenschutz:</b> Diese Seite verwendet ausschließlich die Systemuhr und die Zeitzonen-Einstellung deines Geräts (über die Browser-Funktion Intl). Es gibt keine Standortabfrage, keine IP-Ermittlung und keine Anfragen ins Internet – das wird zusätzlich per Content-Security-Policy blockiert. Gespeichert werden nur Sprache, Ansicht, Sommerzeit-Modus, deine Städte-/Zeitzonenauswahl und die Sprachwahl der Über-Seite, lokal in deinem Browser.</p>',
+    'footer.about': 'ℹ️ Über',
     'footer.source': 'Quellcode auf GitHub',
     'footer.license': 'MIT-Lizenz · © 2026 schelter87',
     'footer.data': 'Ortsdaten der Weltuhr-Suche: <a href="https://www.geonames.org/" target="_blank" rel="noopener">GeoNames</a>, Lizenz <a href="https://creativecommons.org/licenses/by/4.0/deed.de" target="_blank" rel="noopener">CC BY 4.0</a> – gekürzt und aufbereitet (nicht unter der MIT-Lizenz).'
@@ -899,7 +901,8 @@ const I18N = {
     'region.Africa': 'Africa', 'region.America': 'Americas', 'region.Antarctica': 'Antarctica', 'region.Arctic': 'Arctic',
     'region.Asia': 'Asia', 'region.Atlantic': 'Atlantic', 'region.Australia': 'Australia', 'region.Europe': 'Europe',
     'region.Indian': 'Indian Ocean', 'region.Pacific': 'Pacific', 'region.Other': 'Other',
-    'footer': '<p><b>Privacy:</b> this page only uses your device’s system clock and time zone setting (via the browser’s Intl API). There is no location lookup, no IP detection and no request to the internet – this is additionally blocked by a Content Security Policy. Only your language, view, DST mode and your selection of cities/time zones are stored, locally in your browser.</p>',
+    'footer': '<p><b>Privacy:</b> this page only uses your device’s system clock and time zone setting (via the browser’s Intl API). There is no location lookup, no IP detection and no request to the internet – this is additionally blocked by a Content Security Policy. Only your language, view, DST mode, your selection of cities/time zones and the language chosen on the About page are stored, locally in your browser.</p>',
+    'footer.about': 'ℹ️ About',
     'footer.source': 'Source code on GitHub',
     'footer.license': 'MIT License · © 2026 schelter87',
     'footer.data': 'Place data for the world clock search: <a href="https://www.geonames.org/" target="_blank" rel="noopener">GeoNames</a>, licensed under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> – shortened and processed (not covered by the MIT License).'
@@ -1516,6 +1519,7 @@ function applyLang() {
   document.querySelectorAll('[data-i18n-aria]').forEach(el => { el.setAttribute('aria-label', t(el.dataset.i18nAria)); });
   document.querySelectorAll('[data-i18n-title]').forEach(el => { el.title = t(el.dataset.i18nTitle); });
   document.querySelectorAll('.lang button[data-lang]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === state.lang)));
+  $('aboutLink').href = 'about.html?lang=' + state.lang;   // Über-Seite in der Sprache der App öffnen
   // Zwischenspeicher leeren, damit alles neu gezeichnet wird
   document.querySelectorAll('*').forEach(el => { el._t = undefined; el._h = undefined; el._k = undefined; });
   ensureInfo(Date.now());
@@ -2263,6 +2267,11 @@ $('convOut').addEventListener('click', e => {
   if (b) copyText($('convOut')._vals[+b.dataset.i], b);
 });
 $('popupBtn').addEventListener('click', openPopup);
+// Zurück von der Über-Seite per Browser-Taste (Seite aus dem Zwischenspeicher): dort gewählte Sprache übernehmen
+window.addEventListener('pageshow', e => {
+  const s = lsGet(LS_LANG);
+  if (e.persisted && (s === 'de' || s === 'en') && s !== state.lang) { state.lang = s; applyLang(); }
+});
 document.addEventListener('visibilitychange', () => { if (!document.hidden) { state.info = null; renderAll(Date.now()); } });
 
 // Navigation

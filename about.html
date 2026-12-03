@@ -1,0 +1,1370 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Datenschutz: dieselbe Richtlinie wie in index.html – sie verbietet jede Netzwerkanfrage (fetch, Bilder, Schriften, Skripte von außen). -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="dark">
+<title>Über Epochalypse</title>
+<meta name="description" content="Häufige Fragen, Dokumentation, Datenschutz und Lizenzen zu Epochalypse. FAQ, documentation, privacy and licences for Epochalypse.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='2' fill='%23050805'/%3E%3Cpath d='M3 4l4 4-4 4' stroke='%2333ff66' stroke-width='2' fill='none'/%3E%3Cpath d='M8 12h5' stroke='%2333ff66' stroke-width='2'/%3E%3C/svg%3E">
+<style>
+:root {
+  --bg: #050805;
+  --panel: #0a110b;
+  --fg: #33ff66;
+  --fg-soft: #9dffb5;
+  --dim: #1fa347;
+  --muted: #7fae8a;
+  --border: #174d27;
+  --warn: #ffd23f;
+  --glow: 0 0 6px rgba(51, 255, 102, .45);
+  --mono: ui-monospace, "Cascadia Mono", "Cascadia Code", Consolas, "SF Mono", Menlo, "DejaVu Sans Mono", "Liberation Mono", "Courier New", monospace;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 12px; }
+body {
+  margin: 0;
+  color: var(--fg-soft);
+  font-family: var(--mono);
+  font-size: 15px;
+  line-height: 1.6;
+  overflow-wrap: break-word;
+  /* Scanlines wie in Epochalypse – hier nur als Hintergrund: Die Textflächen (.panel) sind deckend,
+     lange Texte bleiben dadurch ungestört lesbar. */
+  background: repeating-linear-gradient(to bottom, rgba(0,0,0,0) 0 2px, rgba(0,0,0,.35) 2px 3px), var(--bg);
+}
+body.lang-simple { font-size: 16px; line-height: 1.7; }
+.wrap { max-width: 900px; margin: 0 auto; padding: 16px 16px 40px; }
+a { color: var(--fg); text-underline-offset: 2px; overflow-wrap: anywhere; }
+a:hover { color: #b9ffcb; }
+:focus-visible { outline: 2px solid var(--fg); outline-offset: 2px; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.skip { position: absolute; left: 8px; top: -100px; z-index: 10; padding: 6px 12px; background: var(--fg); color: var(--bg); font-weight: bold; text-decoration: none; border-radius: 3px; }
+.skip:focus { top: 8px; color: var(--bg); }
+
+/* Kopfzeile: Sprachumschalter, darunter Navigation */
+.top-bar { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; margin-bottom: 14px; }
+.switches { display: flex; width: 100%; min-width: 0; }
+.top-nav { display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: .9rem; }
+.top-nav a { color: var(--fg); text-decoration: none; border-bottom: 1px dotted var(--border); }
+.top-nav a:hover { border-bottom-color: var(--fg); }
+/* Sprachumschalter: Beschriftung „🌐 Sprache“ als erstes Feld im Rahmen, Optionen wie DE/EN in der App */
+.switch { display: inline-flex; flex-wrap: nowrap; align-items: stretch; gap: 2px; padding: 2px; border: 1px solid var(--border); border-radius: 4px; background: var(--panel); margin: 0; max-width: 100%; }
+.switch label { position: relative; display: block; margin: 0; cursor: pointer; }
+.switch input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; padding: 0; border: 0; opacity: 0; cursor: pointer; }
+.switch label > span, .switch .sw-label { display: block; padding: 3px 10px; border-radius: 3px; font-size: 13px; line-height: 20px; color: var(--fg-soft); white-space: nowrap; }
+.switch label:hover > span { background: rgba(51,255,102,.1); }
+.switch input:checked + span { background: var(--fg); color: var(--bg); font-weight: bold; }
+.switch input:focus-visible + span { outline: 2px solid var(--fg); outline-offset: 2px; }
+/* Beschriftung im Rahmen: nicht anklickbar, mit Trennlinie zu den Optionen */
+.switch .sw-label { color: var(--muted); cursor: default; border-radius: 3px 0 0 3px; border-right: 1px solid var(--border); padding-right: 9px; margin-right: 1px; }
+/* Schmale Bildschirme (per Skript erkannt): volle Breite, Optionen teilen sich den Platz.
+   data-fit = Stufe, falls es eng wird: erst weniger Innenabstand (1–3), zuletzt 12 px Schrift (4–5). */
+.switches.stacked .switch { display: flex; width: 100%; }
+.switches.stacked .sw-label { flex: 0 0 auto; }
+.switches.stacked .switch label { flex: 1 1 auto; }
+.switches.stacked .switch label > span { text-align: center; }
+.switches[data-fit="1"] .switch label > span, .switches[data-fit="1"] .sw-label { padding-left: 7px; padding-right: 7px; }
+.switches[data-fit="2"] .switch label > span, .switches[data-fit="2"] .sw-label { padding-left: 5px; padding-right: 5px; }
+.switches[data-fit="3"] .switch label > span, .switches[data-fit="3"] .sw-label { padding-left: 3px; padding-right: 3px; }
+.switches[data-fit="4"] .switch label > span, .switches[data-fit="4"] .sw-label { padding-left: 5px; padding-right: 5px; font-size: 12px; }
+.switches[data-fit="5"] .switch label > span, .switches[data-fit="5"] .sw-label { padding-left: 3px; padding-right: 3px; font-size: 12px; }
+
+.panel { border: 1px solid var(--border); background: var(--panel); border-radius: 4px; padding: 18px 20px; margin-bottom: 18px; min-width: 0; }
+.brand { display: flex; align-items: baseline; gap: 10px; margin-bottom: 2px; }
+.brand .prompt { color: var(--dim); font-size: 1.3rem; }
+h1 { margin: 0; font-size: clamp(1.3rem, 4.5vw, 1.8rem); line-height: 1.3; color: var(--fg); letter-spacing: .06em; text-shadow: var(--glow); }
+.cursor { color: var(--fg); animation: blink 1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .cursor { animation: none; }
+  html { scroll-behavior: auto; }
+}
+.sub { margin: 4px 0 14px; color: var(--muted); }
+h2 { font-size: 1.15rem; margin: 0 0 12px; line-height: 1.35; color: var(--fg); }
+h2::before, .toc h2::before { content: "> "; color: var(--dim); }
+h3 { font-size: 1rem; margin: 20px 0 8px; line-height: 1.4; color: var(--fg); }
+p, ul, ol, table, .note { margin: 0 0 12px; }
+ul, ol { padding-left: 22px; }
+li { margin: 3px 0; }
+strong { color: #d9ffe3; }
+code { font-family: inherit; font-size: .95em; color: var(--fg); background: #020402; border: 1px solid var(--border); padding: 0 4px; border-radius: 3px; overflow-wrap: anywhere; }
+kbd { font-family: inherit; font-size: .9em; color: var(--fg); border: 1px solid var(--muted); border-bottom-width: 2px; border-radius: 3px; padding: 0 5px; background: #020402; white-space: nowrap; }
+.note { border-left: 3px solid var(--warn); background: rgba(255,210,63,.06); padding: 8px 12px; }
+.note p:last-child { margin-bottom: 0; }
+table { width: 100%; border-collapse: collapse; font-size: .92em; }
+th, td { text-align: left; vertical-align: top; padding: 6px 8px; border-bottom: 1px dashed var(--border); }
+th { color: var(--muted); font-weight: normal; border-bottom: 1px solid var(--border); }
+td code { word-break: break-all; }
+mark { background: var(--warn); color: var(--bg); border-radius: 2px; padding: 0 1px; }
+
+/* Suche */
+.search-row { display: flex; flex-wrap: wrap; gap: 10px 12px; align-items: flex-end; }
+.search-row .field { flex: 1 1 260px; min-width: 0; }
+.search-row .field.scope { flex: 0 1 200px; }
+label.lb { display: block; color: var(--muted); margin-bottom: 4px; }
+input[type="search"], select {
+  width: 100%; max-width: 100%; font: inherit; font-size: 16px; /* mind. 16 px: kein Hineinzoomen auf dem iPhone */
+  padding: 7px 9px; border: 1px solid var(--border); border-radius: 3px; background: #020402; color: var(--fg);
+}
+input[type="search"] { -webkit-appearance: none; appearance: none; }
+input[type="search"]::placeholder { color: var(--muted); opacity: 1; }
+input[type="search"]:focus, select:focus { border-color: var(--fg); outline: 2px solid var(--fg); outline-offset: 2px; box-shadow: var(--glow); }
+.count { margin: 10px 0 0; color: var(--fg); min-height: 1.6em; }
+.hits { margin: 6px 0 0; padding-left: 22px; }
+.hits:empty { display: none; }
+.hits .in { color: var(--muted); font-size: .9em; }
+
+/* Inhaltsverzeichnis */
+.toc ol { margin: 0; padding-left: 22px; }
+.toc ul { margin: 2px 0 6px; padding-left: 18px; font-size: .93em; }
+.toc a { text-decoration: none; }
+.toc a:hover { text-decoration: underline; }
+
+/* Abschnitte */
+.asec h2[tabindex], .ablock h3[tabindex] { outline-offset: 4px; }
+.ablock { border-top: 1px dashed var(--border); padding-top: 2px; }
+.asec > h2 + .ablock, .asec > .intro + .ablock { border-top: 0; }
+details.faq { border: 1px solid var(--border); border-radius: 3px; padding: 0 12px; margin: 8px 0; background: #070c08; }
+details.faq > summary { cursor: pointer; padding: 8px 0; list-style-position: outside; margin-left: 18px; color: var(--fg); }
+details.faq > summary::marker { color: var(--dim); }
+details.faq > summary h3 { display: inline; font-size: 1rem; margin: 0; }
+details.faq[open] > summary { border-bottom: 1px dashed var(--border); margin-bottom: 10px; }
+.ext { font-size: .85em; }
+
+footer { color: var(--muted); font-size: .85rem; border-top: 1px dashed var(--border); padding-top: 12px; }
+footer p { margin: 0 0 4px; }
+footer a { color: var(--muted); text-decoration: none; border-bottom: 1px dotted var(--border); }
+footer a:hover, footer a:focus-visible { color: var(--fg-soft); border-bottom-color: var(--fg-soft); }
+.footer-links { display: flex; flex-wrap: wrap; gap: 4px 18px; }
+
+@media (max-width: 600px) {
+  body { font-size: 14px; }
+  body.lang-simple { font-size: 15px; }
+  .wrap { padding: 12px 10px 32px; }
+  .panel { padding: 14px 12px; }
+  details.faq { padding: 0 8px; }
+  th, td { padding: 5px 4px; }
+}
+
+/* Druck: nur Inhalt, alles aufgeklappt, schwarz auf weiß */
+@media print {
+  body { background: #fff; color: #000; font-size: 10.5pt; }
+  .no-print, .skip { display: none !important; }
+  .wrap { max-width: none; padding: 0; }
+  .panel { border: 0; background: none; padding: 0; margin: 0 0 12pt; }
+  h1, h2, h3, strong, code, kbd, details.faq > summary, a, .sub, th, footer, footer a { color: #000; text-shadow: none; }
+  h2::before { content: ""; }
+  code, kbd { background: none; border-color: #999; }
+  a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 8.5pt; color: #444; }
+  .ext { display: none; }
+  details.faq { border: 0; padding: 0; background: none; break-inside: avoid; }
+  details.faq > summary { list-style: none; margin-left: 0; }
+  details.faq > summary::-webkit-details-marker { display: none; }
+  details.faq[open] > summary { border-bottom: 0; margin-bottom: 4px; }
+  th, td { border-color: #999; }
+  .note { background: none; border-left-color: #999; }
+  h2, h3 { break-after: avoid; }
+  mark { background: none; color: inherit; }
+  footer { border-top-color: #999; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#content" id="skipLink">Zum Inhalt springen</a>
+<div class="wrap">
+  <div class="top-bar no-print">
+    <div class="switches">
+      <!-- Beschriftung „🌐 Sprache“ als erstes Feld im Rahmen; für Screenreader nur der Gruppenname (ohne Emoji) -->
+      <div class="switch" id="langSwitch" role="radiogroup" aria-labelledby="langLegend">
+        <span class="sw-label" aria-hidden="true"><span>🌐</span> <span id="langLegend">Sprache</span></span>
+        <label><input type="radio" name="alang" value="de"><span lang="de">Deutsch</span></label>
+        <label><input type="radio" name="alang" value="de-einfach"><span lang="de">Einfache Sprache</span></label>
+        <label><input type="radio" name="alang" value="en"><span lang="en">English</span></label>
+      </div>
+    </div>
+    <nav class="top-nav" id="topNav" aria-label="Navigation">
+      <a href="index.html" id="lnkBack">← Zurück zu Epochalypse</a>
+    </nav>
+  </div>
+
+  <header class="panel">
+    <div class="brand"><span class="prompt" aria-hidden="true">$</span><h1 id="aTitle">Über Epochalypse</h1><span class="cursor" aria-hidden="true">█</span></div>
+    <p class="sub" id="aSub">Häufige Fragen, Dokumentation, Datenschutz und Lizenzen</p>
+    <div class="no-print" role="search" id="searchBox">
+      <div class="search-row">
+        <div class="field">
+          <label class="lb" for="aSearch" id="aSearchLbl">Hilfe durchsuchen</label>
+          <input type="search" id="aSearch" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" aria-describedby="aCount aKeys">
+        </div>
+        <div class="field scope">
+          <label class="lb" for="aScope" id="aScopeLbl">Bereich</label>
+          <select id="aScope">
+            <option value="all">Alles</option>
+            <option value="faq">FAQ</option>
+            <option value="doc">Dokumentation</option>
+          </select>
+        </div>
+      </div>
+      <p class="sr-only" id="aKeys">Enter springt zum ersten Treffer, Escape leert die Suche.</p>
+      <p class="count" id="aCount" role="status" aria-live="polite" aria-atomic="true"></p>
+      <ol class="hits" id="aHits" aria-labelledby="aCount"></ol>
+    </div>
+  </header>
+
+  <nav class="panel toc no-print" aria-labelledby="tocTitle">
+    <h2 id="tocTitle">Inhalt</h2>
+    <ol id="toc"></ol>
+  </nav>
+
+  <main id="content" tabindex="-1">
+    <div id="aBody"></div>
+    <noscript><div class="panel"><p>Diese Seite braucht JavaScript für Sprachwahl und Suche. Die wichtigsten Infos stehen auch in der README auf GitHub: https://github.com/schelter87/Epochalypse</p><p lang="en">This page needs JavaScript for language selection and search. The most important information is also in the README on GitHub: https://github.com/schelter87/Epochalypse</p></div></noscript>
+  </main>
+
+  <footer>
+    <p class="footer-links">
+      <a href="https://github.com/schelter87/Epochalypse" target="_blank" rel="noopener noreferrer" id="lnkSource">Quellcode auf GitHub</a>
+      <a href="https://github.com/schelter87/Epochalypse/blob/main/LICENSE" target="_blank" rel="noopener noreferrer"><span id="licTxt">MIT-Lizenz</span> · © 2026 schelter87</a>
+      <span id="verTxt">Version 3</span>
+    </p>
+  </footer>
+</div>
+
+<!-- =====================================================================
+     Inhalte. Format: "# Abschnitt {#id}", "## Unterabschnitt {#id}",
+     "### FAQ-Frage {#id}" (nur im Abschnitt #faq). Darunter Absätze,
+     Listen ("- ", "1. "), Tabellen ("| … |"), Hinweise ("> ").
+     Inline: **fett**, `Code`, [[Taste]], [Text](Adresse).
+     Alle drei Sprachen müssen dieselben ids in derselben Reihenfolge haben.
+     Diese Blöcke werden nicht ausgeführt (type="text/plain") – die CSP bleibt unverändert.
+     ===================================================================== -->
+
+<script type="text/plain" id="md-de">
+# Kurz vorgestellt {#intro}
+**Epochalypse** ist eine kleine Web-App rund um Unix-Zeit, Zeitzonen, Sommerzeit und das Jahr-2038-Problem. Sie zeigt die Unix-Zeit im Sekundentakt, rechnet Zeitangaben in alle gängigen Formate um, hat eine Weltuhr mit rund 32.000 Orten und zählt die Sekunden bis zum 19.01.2038, 03:14:07 UTC herunter.
+
+Die ganze App steckt in einer einzigen Datei (`index.html`, ca. 1,2 MB inklusive Ortsdaten). Sie läuft komplett im Browser – ohne Anmeldung, ohne Server und ohne Internetverbindung. Online steht sie unter [schelter87.github.io/Epochalypse](https://schelter87.github.io/Epochalypse/), der Quellcode unter [github.com/schelter87/Epochalypse](https://github.com/schelter87/Epochalypse).
+
+# Häufige Fragen (FAQ) {#faq}
+### Was ist Epochalypse? {#q-what}
+Ein Werkzeug für alle, die mit Zeitstempeln und Zeitzonen zu tun haben – und ein augenzwinkernder Countdown. Es gibt fünf Bereiche: **Live** (Uhrzeit, Zeitzone, Unix-Zeit dezimal, hexadezimal und binär, UTC, Swatch Internet Time, Sommer-/Winterzeit), **Umrechner**, **Weltuhr**, **Zeitzonen** (Zeitstrahl, Rechner, alle UTC-Abstände) und **2038**. Der Name verbindet „Epoch“, den Startpunkt der Unix-Zeit, mit „Apokalypse“. Alle Einzelheiten stehen in der [Dokumentation](#doc).
+
+### Was ist das Jahr-2038-Problem, und betrifft es mich? {#q-2038}
+Viele ältere Systeme speichern die Unix-Zeit als vorzeichenbehaftete 32-Bit-Zahl. Deren größter Wert, 2.147.483.647, wird am **19.01.2038 um 03:14:07 UTC** erreicht. Eine Sekunde später läuft der Zähler über und springt auf den 13.12.1901. Aktuelle PCs, Smartphones und Betriebssysteme rechnen längst mit 64 Bit und sind nicht betroffen. Gefährdet sind vor allem alte Embedded-Geräte, Steuerungen, Dateiformate und Datenbanken mit 32-Bit-Zeitfeldern. Der Umrechner warnt bei Werten, die nicht mehr in 32 Bit passen.
+
+### Kostet Epochalypse etwas, und brauche ich ein Konto? {#q-cost}
+Nein. Epochalypse ist kostenlos und quelloffen (MIT-Lizenz). Es gibt keine Anmeldung, kein Konto, keine Werbung und keine kostenpflichtigen Zusatzfunktionen.
+
+### Funktioniert Epochalypse ohne Internet? {#q-offline}
+Ja. Alles läuft auf deinem Gerät, auch die Ortssuche – die Ortsdaten stecken in der Datei. Die Online-Version braucht das Internet nur, um die Seite zu laden. Ganz ohne Verbindung geht es mit der Datei `index.html`: herunterladen (auf GitHub zum Beispiel über „Code → Download ZIP“) und per Doppelklick öffnen. Mehr unter [Starten](#d-start).
+
+### Woher kennt Epochalypse meine Zeitzone, ohne meinen Standort abzufragen? {#q-tz}
+Aus der Zeitzonen-Einstellung deines Geräts. Der Browser liefert sie über seine Funktion `Intl` als Namen wie `Europe/Berlin`. Es gibt keine Standortabfrage (Geolocation) und keine Ermittlung über die IP-Adresse. Aus dem Namen der Zeitzone berechnet Epochalypse UTC-Abstand, Sommerzeit und die nächsten Zeitumstellungen.
+
+### Werden meine Eingaben irgendwohin gesendet? {#q-send}
+Nein. Epochalypse hat keinen Server und stellt keine Anfragen ins Internet: keine Cookies, kein Tracking, keine Statistik, keine externen Schriften oder Bibliotheken. Eine Content-Security-Policy in der Datei blockiert zusätzlich jede Netzwerkanfrage. Nur beim Laden der Online-Version verarbeitet GitHub technische Zugriffsdaten – siehe [Webseite bei GitHub Pages](#p-github).
+
+### Was wird gespeichert, und wie lösche ich es? {#q-storage}
+Nur wenige Einstellungen, im lokalen Speicher (localStorage) deines Browsers auf diesem Gerät: Sprache, Ansicht, Sommerzeit-Modus, die Städte der Weltuhr, die Ziel-Zeitzonen des Rechners und die Sprachwahl dieser Seite. Die vollständige Liste steht unter [Was gespeichert wird](#p-storage), die Schritte zum Löschen unter [Daten löschen](#p-delete).
+
+### Warum zeigt die Uhr eine falsche Uhrzeit oder Zeitzone an? {#q-wrongtime}
+Epochalypse zeigt die Zeit deines Geräts. Prüfe deshalb:
+- **Systemuhr und Zeitzone** des Geräts – am besten mit automatischer Zeit und Zeitzone.
+- **Manueller Sommer-/Winterzeit-Modus:** Dann ist die große Uhr gelb und darüber steht ein Hinweis. Mit „Automatisch“ folgt die Anzeige wieder dem System.
+- **Datenschutz-Einstellungen des Browsers:** Manche Browser melden absichtlich UTC als Zeitzone, zum Beispiel der Tor Browser oder Firefox mit „resistFingerprinting“.
+
+Unix-Zeit und UTC hängen nur von der Systemuhr ab, nicht von der Zeitzone.
+
+### Wozu dient die manuelle Sommer-/Winterzeit, und warum ändern sich Unix-Zeit und UTC dabei nicht? {#q-manual}
+Damit kannst du ausprobieren, wie die Uhrzeit mit oder ohne Sommerzeit aussähe – etwa kurz vor einer Zeitumstellung oder wenn ein Gerät die Umstellung verpasst hat. Die Auswahl ändert nur die Anzeige der eigenen Ortszeit (und damit die Unterschiede in der Weltuhr und das Mini-Fenster). Unix-Zeit, UTC und .beat sind unabhängig von Zeitzonen und bleiben gleich. Eine manuelle Auswahl ist deutlich gelb markiert.
+
+### Warum gibt es manche Uhrzeiten gar nicht oder doppelt? {#q-gap}
+Wegen der Zeitumstellung. Im Frühjahr werden die Uhren vorgestellt, in Deutschland von 02:00 auf 03:00 – 02:30 gibt es an diesem Tag also nicht. Im Herbst wird zurückgestellt, und 02:30 kommt zweimal vor. Umrechner und Zeitzonen-Rechner weisen darauf hin und nennen den Zeitpunkt, mit dem sie rechnen; bei doppelten Zeiten ist das der erste.
+
+### Was ist Swatch Internet Time (.beat)? {#q-beat}
+Eine Uhrzeit ohne Zeitzonen: Der Tag hat 1000 Beats, ein Beat dauert 86,4 Sekunden. Bezug ist Biel in der Schweiz (UTC+1, ganzjährig ohne Sommerzeit), @000 ist also 23:00 UTC. Die Beat-Zeit ist überall auf der Welt gleich. Mehr unter [Swatch Internet Time](#d-beat).
+
+### Welche Eingaben versteht der Umrechner, und woran erkennt er Sekunden und Millisekunden? {#q-formats}
+Datum mit Uhrzeit (z. B. `19.01.2038 04:14:07` oder `2038-01-19 03:14:07Z`), Unix-Sekunden, Unix-Millisekunden, Hexadezimal (`0x7FFFFFFF`), Binär (`0b…`) und .beat (`@500`). Ganze Zahlen ab 100 Milliarden gelten automatisch als Millisekunden, kleinere als Sekunden. Passt die automatische Erkennung nicht, wählst du das Format im Feld „Format“ selbst. Die vollständige Liste steht unter [Umrechner](#d-conv).
+
+### Mein Ort wird in der Weltuhr nicht gefunden – was tun? {#q-notfound}
+Die Suche kennt rund 32.000 Orte ab etwa 15.000 Einwohnern. Kleinere Orte haben dieselbe Uhrzeit wie die nächste größere Stadt – suche diese, oder wähle die Zeitzone in der Auswahlliste. Probiere auch die deutsche oder englische Schreibweise; Groß-/Kleinschreibung und Akzente sind egal („Munchen“ findet „München“). Bei „Nicht gefunden“ hilft der Link „Auf OpenStreetMap nachsehen“ herauszufinden, in welcher Gegend ein Ort liegt.
+
+### Worauf bezieht sich „+8 Std.“ oder „morgen“ in der Weltuhr? {#q-diff}
+Auf die oben angezeigte eigene Zeit – also einschließlich einer manuellen Sommer-/Winterzeit-Auswahl. So passen Weltuhr und große Uhr immer zusammen. „morgen“ bzw. „gestern“ erscheint, wenn dort schon bzw. noch ein anderer Kalendertag ist als bei dir.
+
+### Warum haben manche Zeitzonen 30 oder 45 Minuten Versatz? {#q-halfhour}
+Zeitzonen sind politische Entscheidungen, keine reinen Rechenstreifen. Indien und Sri Lanka liegen bei UTC+5:30, Nepal bei +5:45, die Chatham-Inseln bei +12:45. Die Liste [Alle UTC-Abstände](#d-offsets) zeigt alle Besonderheiten – von UTC−12 bis UTC+14 auf Kiribati, wo jedes neue Jahr zuerst beginnt.
+
+### Darf ich Epochalypse kopieren, verändern oder weitergeben? {#q-fork}
+Ja, ausdrücklich. Der Code steht unter der MIT-Lizenz: Du darfst ihn frei nutzen, ändern und weitergeben, auch gewerblich, solange Urheberrechtsvermerk und Lizenztext erhalten bleiben. Für die Ortsdaten gilt CC BY 4.0 mit Quellenangabe GeoNames. Mehr unter [Weiterentwickeln](#fork).
+
+### Wie melde ich einen Fehler oder mache einen Vorschlag? {#q-issues}
+Über die [Issues auf GitHub](https://github.com/schelter87/Epochalypse/issues). Dafür ist ein (kostenloses) GitHub-Konto nötig. Issues sind öffentlich sichtbar – schreibe deshalb keine persönlichen Daten hinein, also keine Namen, Adressen oder Telefonnummern. Hilfreich sind: Was hast du gemacht, was hast du erwartet, was ist passiert, welcher Browser bzw. welches Gerät, welche Zeitzone, und die Version (steht unten auf dieser Seite).
+
+# Dokumentation {#doc}
+## Starten {#d-start}
+- **Online:** [schelter87.github.io/Epochalypse](https://schelter87.github.io/Epochalypse/) im Browser öffnen.
+- **Als Datei:** `index.html` herunterladen und per Doppelklick öffnen. So läuft Epochalypse auch ganz ohne Internet. Die Datei enthält alles, auch die Ortsdaten.
+- Epochalypse läuft in aktuellen Browsern auf PC, Tablet und Handy. JavaScript muss eingeschaltet sein.
+
+## Menü und Ansicht {#d-nav}
+Das Seitenmenü führt zu den fünf Bereichen. Auf dem Handy öffnet es sich über den Knopf ☰ und schließt sich mit [[Esc]], einem Tipp daneben oder nach der Auswahl. Jeder Bereich hat eine eigene Adresse, die du als Lesezeichen speichern kannst:
+
+| Bereich | Adresse |
+|---|---|
+| Live (mit Sommer-/Winterzeit) | `index.html#live` |
+| Umrechner | `index.html#conv` |
+| Weltuhr | `index.html#world` |
+| Zeitzonen | `index.html#zones` |
+| 2038 | `index.html#y2038` |
+
+Oben neben DE/EN schaltest du die Ansicht um:
+- **Einzeln:** Es ist immer nur ein Bereich sichtbar; das Menü schaltet zwischen den Bereichen um.
+- **Alles:** Alle Bereiche stehen untereinander; das Menü scrollt zum Abschnitt und markiert beim Scrollen den Bereich, in dem du gerade bist.
+
+Beim ersten Aufruf gilt „Alles“ auf breiten Bildschirmen und „Einzeln“ auf dem Handy; danach wird deine Auswahl gespeichert.
+
+## Live-Anzeige {#d-live}
+Der Bereich „Jetzt“ zeigt die Uhrzeit deines Geräts groß mit Datum, dazu Zeitzone (z. B. `Europe/Berlin`), UTC-Abstand und ob gerade Sommer- oder Winterzeit gilt. Darunter läuft die **Unix-Zeit** im Sekundentakt – dezimal, mit Tausendertrennzeichen, hexadezimal und binär (32 Bit in 8er-Gruppen). Außerdem stehen dort Datum und Uhrzeit in **UTC** und die laufende **Swatch Internet Time**, z. B. `@041 (@041.66)`.
+
+## Sommer-/Winterzeit {#d-dst}
+Drei Modi stehen zur Wahl:
+- **Automatisch:** Epochalypse ermittelt aus der Zeitzone deines Systems, ob es dort eine Zeitumstellung gibt, ob gerade Sommerzeit gilt und wann die nächsten Umstellungen sind – in beide Richtungen, mit der Angabe, um wie viel die Uhren vor- oder zurückgestellt werden.
+- **Sommerzeit** oder **Winterzeit / Normalzeit:** Die Anzeige wird fest auf diese Zeit gestellt. Die große Uhr wird gelb, und ein Hinweis nennt die Abweichung von der Systemzeit.
+
+Die manuelle Auswahl wirkt auf die angezeigte eigene Zeit, die Unterschiede in der Weltuhr und das Mini-Fenster. Unix-Zeit, UTC und .beat bleiben unverändert. Die aufklappbare Übersicht „Wo gibt es Sommerzeit?“ zeigt grob, welche Regionen umstellen (Stand 2026).
+
+## Swatch Internet Time (.beat) {#d-beat}
+Swatch Internet Time teilt den Tag in **1000 Beats** statt in 24 Stunden. Ein Beat dauert 86,4 Sekunden, also 1 Min. 26,4 Sek. Bezug ist die **Biel Mean Time (BMT) = UTC+1**, ganzjährig ohne Sommerzeit. @000 ist Mitternacht in Biel bzw. 23:00 UTC.
+
+Angezeigt wird „@“ mit drei Stellen und zusätzlich genauer mit zwei Nachkommastellen, jeweils abgerundet. Die Beat-Zeit ist weltweit gleich und hängt weder von der System-Zeitzone noch von der manuellen Sommer-/Winterzeit-Auswahl ab. Im Umrechner lässt sie sich auch eingeben, siehe [Umrechner](#d-conv).
+
+## Umrechner {#d-conv}
+Gib einen Wert ins Eingabefeld ein. Epochalypse erkennt das Format automatisch und rechnet sofort in alle anderen um. Diese Eingaben versteht der Umrechner:
+
+| Eingabe | Beispiele | Hinweis |
+|---|---|---|
+| Datum mit Uhrzeit | `19.01.2038 04:14:07`, `2038-01-19 03:14:07Z`, `19/01/2038` | Formen: TT.MM.JJJJ, JJJJ-MM-TT, TT/MM/JJJJ. Ohne Zusatz gilt die Ortszeit deines Systems, mit `Z`, `UTC` oder `+02:00` die angegebene Zone. |
+| Unix-Sekunden | `2147483647`, `-1` | Auch negativ (vor 1970) und mit Nachkommastellen. |
+| Unix-Millisekunden | `1700000000000` | Ganze Zahlen ab 100 Milliarden werden automatisch als Millisekunden erkannt. |
+| Hexadezimal | `0x7FFFFFFF` | Wird als Unix-Sekunden gelesen, `0x` ist optional. |
+| Binär | `0b1111111…`, `01111111 11111111 11111111 11111111` | Als Unix-Sekunden. Ohne `0b` wird Binär in 8er-Gruppen mit Leerzeichen oder mit genau 32 bzw. 64 Ziffern erkannt. Bei kurzen Eingaben wie `1010` erscheint „Meintest du Binär?“. |
+| Swatch Internet Time | `@500`, `@500.25`, `30.11.2026 @500` | 0 bis 999.99. Das Datum gilt in Biel (UTC+1); ohne Datum wird das heutige Biel-Datum verwendet. |
+
+Das Ergebnis zeigt Unix-Sekunden, Unix-Millisekunden, Hexadezimal, Binär, das Datum lokal und in UTC, ISO 8601 (UTC und lokal), den Abstand zu jetzt und die Swatch Internet Time. Jeder Wert hat einen Knopf „Kopieren“.
+
+Weitere Hilfen:
+- **Format:** Passt die automatische Erkennung nicht, stellst du das Format selbst ein.
+- **Kalender** und **Jetzt:** Datum per Kalender wählen oder die aktuelle Zeit übernehmen.
+- **Beispiele:** Ein Klick setzt typische Werte ein, z. B. `2147483647`.
+- **Warnungen:** bei Ortszeiten, die es wegen der Zeitumstellung nicht oder doppelt gibt, und bei Werten, die nicht in eine vorzeichenbehaftete 32-Bit-Zahl passen.
+
+Darstellbar ist etwa das Jahr −271821 bis 275760.
+
+## Weltuhr {#d-world}
+Die Weltuhr zeigt für jede Stadt Uhrzeit, Datum und den Unterschied zu deiner Zeit (z. B. „+8 Std.“), dazu ☀️, wenn dort gerade grob Tag ist (6–18 Uhr), sonst 🌙. Standardliste: Berlin, London, New York, Los Angeles, Tokio, Sydney. Mit „×“ entfernst du eine Stadt, „Standardliste“ stellt die Auswahl zurück.
+
+Orte hinzufügen geht auf zwei Wegen:
+- **Ortssuche:** rund 32.000 Orte weltweit ab etwa 15.000 Einwohnern, mit deutschen und englischen Namen. Groß-/Kleinschreibung und Akzente sind egal („sao paulo“ findet „São Paulo“). Treffer zeigen Region, Land und Zeitzone, damit sich gleichnamige Orte wie Springfield (Illinois) und Springfield (Missouri) unterscheiden lassen. Auswahl per Klick/Tipp oder mit [[↑]]/[[↓]] und [[Enter]]; [[Esc]] schließt die Liste.
+- **Auswahlliste:** die Gruppe „Große Städte“ und alle Zeitzonen, nach Erdteilen sortiert.
+
+Kleinere Orte können fehlen – sie haben dieselbe Uhrzeit wie die nächste größere Stadt. Bei „Nicht gefunden“ gibt es zusätzlich den Link „Auf OpenStreetMap nachsehen“ (siehe [Links nach außen](#p-links)). Städtenamen erscheinen passend zur Sprache (Tokio / Tokyo, München / Munich). Deine Auswahl wird im Browser gespeichert.
+
+## 24-Stunden-Zeitstrahl {#d-timeline}
+Jede Spalte ist ein UTC-Abstand von −12 bis +14 mit der dortigen Stunde. Farben zeigen die Tageszeit: Morgen (6–10 Uhr), Tag (10–18 Uhr), Abend (18–22 Uhr) und Nacht (22–6 Uhr). ▼ markiert deine Zeitzone. Darunter stehen bekannte Städte je Tageszeit. Auf schmalen Bildschirmen lässt sich der Zeitstrahl seitlich verschieben, auch mit den Pfeiltasten, wenn er den Fokus hat.
+
+## Zeitzonen-Rechner {#d-calc}
+Gib Datum und Uhrzeit ein und wähle die Ausgangszone. Das Ergebnis erscheint in beliebig vielen Ziel-Zeitzonen, jeweils mit dem Unterschied zur Ausgangszeit. Standardziele sind UTC, New York und Tokio; mit „Hinzufügen“ kommen weitere dazu, mit „×“ entfernst du sie. Gibt es die eingegebene Zeit wegen einer Zeitumstellung nicht oder doppelt, erscheint ein Hinweis. Die Ziel-Zeitzonen werden gespeichert.
+
+## Alle UTC-Abstände {#d-offsets}
+Eine Tabelle aller UTC-Abstände von −12 bis +14 mit der aktuellen Ortszeit und Beispielorten. Besonderheiten sind erklärt, etwa +5:30 (Indien), +5:45 (Nepal), +8:45 (Eucla), +12:45 (Chatham-Inseln) und +14 (Kiribati). Ein Sternchen (*) bedeutet: Dort gilt gerade Sommerzeit. Gelb markiert ist deine Zeitzone. Wegen der Sommerzeit wandern manche Orte im Laufe des Jahres in eine andere Zeile.
+
+## Epochalypse 2038 {#d-2038}
+Der Countdown läuft bis zum **19.01.2038, 03:14:07 UTC** (mit Angabe, wann das bei dir ist). Angezeigt werden Tage und Uhrzeit, die verbleibenden Sekunden und kalendergenau Jahre, Monate, Tage, Stunden, Minuten und Sekunden. Ein Fortschrittsbalken zeigt, wie viel des 32-Bit-Zählers seit 1970 verbraucht ist.
+
+Die Tabelle **Runde Meilensteine** listet besondere Unix-Zeiten: jede volle 100 Millionen bis 4,3 Milliarden, dazu 1234567890, Schnapszahlen wie 2222222222, 2 Milliarden, 2³¹ − 1 (das Jahr-2038-Problem) und 2³² − 1 (das Ende von vorzeichenlosen 32 Bit). Der nächste Meilenstein ist hervorgehoben.
+
+## Mini-Fenster {#d-popup}
+Der Knopf „In neuem Fenster öffnen“ (im Bereich 2038) zeigt Uhrzeit, Datum und den laufenden Unix-Zähler in einem kleinen, separaten Fenster – praktisch zum Danebenlegen. Es folgt Sprache und Sommer-/Winterzeit-Modus der App. Blockiert der Browser das Fenster, erscheint ein Hinweis; dann Pop-ups für diese Seite erlauben.
+
+## Sprache {#d-lang}
+Die App gibt es auf Deutsch und Englisch, Umschalter DE/EN oben rechts. Beim ersten Aufruf wird die Sprache des Browsers verwendet, danach die gespeicherte Auswahl. Datums- und Zahlenformate passen sich der Sprache an.
+
+Diese Seite gibt es in drei Fassungen: Deutsch, Einfache Sprache und Englisch. Wählst du hier eine Sprache, übernimmt die App sie beim Zurückgehen (Englisch → EN, beide deutschen Fassungen → DE). Umgekehrt öffnet der Link „ℹ️ Über“ in der App diese Seite in der Sprache der App; eine gewählte Einfache Sprache bleibt dabei erhalten.
+
+## Tastaturbedienung {#d-keys}
+Alle Knöpfe, Felder und Links sind mit [[Tab]] erreichbar und haben einen deutlichen Fokusrahmen.
+
+| Wo | Taste | Wirkung |
+|---|---|---|
+| Menü (Handy) | [[Esc]] | Menü schließen |
+| Ortssuche | [[↑]] [[↓]] | Treffer auswählen |
+| Ortssuche | [[Enter]] | Treffer übernehmen |
+| Ortssuche | [[Esc]] | Trefferliste schließen |
+| Zeitstrahl | [[←]] [[→]] | seitlich verschieben (wenn er den Fokus hat) |
+| Diese Seite, Suche | [[Enter]] | zum ersten Treffer springen |
+| Diese Seite, Suche | [[Esc]] | Suche leeren |
+
+Auf dieser Seite springt der erste [[Tab]] zu „Zum Inhalt springen“. Die Fragen der FAQ öffnen und schließen sich mit [[Enter]] oder [[Leertaste]].
+
+# Datenschutz {#privacy}
+## Kurz gesagt {#p-summary}
+- Epochalypse verwendet **nur die Systemuhr und die Zeitzonen-Einstellung** deines Geräts (über die Browser-Funktion `Intl`).
+- **Keine Standortdaten:** keine Geolocation, keine IP-Ermittlung.
+- **Keine Netzwerkanfragen:** keine externen Schriften, Bibliotheken oder Bilder. Eine Content-Security-Policy blockiert zusätzlich jede Anfrage.
+- **Keine Cookies, kein Tracking, keine Statistik.**
+- Ein paar Einstellungen bleiben im lokalen Speicher deines Browsers, nur auf diesem Gerät.
+
+## Was gespeichert wird {#p-storage}
+Diese Schlüssel legt Epochalypse im lokalen Speicher (localStorage) des Browsers an:
+
+| Schlüssel | Inhalt |
+|---|---|
+| `epochalypse.lang` | Sprache der App (`de` oder `en`) |
+| `epochalypse.view` | Ansicht (`single` = Einzeln, `all` = Alles) |
+| `epochalypse.dstMode` | Sommer-/Winterzeit-Modus (`auto`, `summer` oder `winter`) |
+| `epochalypse.worldClocks` | Städte der Weltuhr (Liste) |
+| `epochalypse.calcTargets` | Ziel-Zeitzonen des Zeitzonen-Rechners (Liste) |
+| `epochalypse.aboutLang` | Sprachwahl dieser Seite (`de`, `de-einfach` oder `en`) |
+
+Ein Eintrag der Weltuhr ist entweder eine Zeitzone wie `Europe/Berlin` oder ein Ort aus der Suche mit Zeitzone, deutschem und englischem Namen, Land und Region. Mehr wird nicht gespeichert – kein sessionStorage, keine Cookies, keine Eingaben aus dem Umrechner. Der Knopf „Kopieren“ legt einen Wert nur nach deinem Klick in die Zwischenablage.
+
+## Daten löschen {#p-delete}
+- **In der App:** „Standardliste“ stellt die Weltuhr zurück, „×“ entfernt Ziel-Zeitzonen, „Automatisch“ beendet den manuellen Modus.
+- **Gezielt alles von Epochalypse:** Entwicklertools öffnen ([[F12]]) → „Anwendung“ (Edge/Chrome) bzw. „Web-Speicher“ (Firefox) → „Lokaler Speicher“ → alle Einträge löschen, die mit `epochalypse.` beginnen.
+- **Über die Browser-Einstellungen:** Websitedaten für `schelter87.github.io` löschen.
+
+> Unter der Adresse `schelter87.github.io` liegen auch andere Projekte desselben Autors. Das Löschen der Websitedaten entfernt auch deren gespeicherte Einstellungen. Nur Epochalypse löschst du gezielt über die Entwicklertools.
+
+In einem privaten Fenster bleibt nach dem Schließen nichts gespeichert.
+
+## Links nach außen {#p-links}
+Links zu GitHub, GeoNames, Creative Commons und OpenStreetMap sind normale Links. Erst wenn du einen anklickst, öffnet dein Browser die Seite in einem neuen Tab; dort gelten deren Datenschutzregeln. Epochalypse selbst stellt dafür keine Anfrage. Der Link „Auf OpenStreetMap nachsehen“ übergibt deinen Suchbegriff in der Adresse an openstreetmap.org. Die Adresse von Epochalypse wird dabei nicht mitgeschickt (kein Referrer).
+
+## Webseite bei GitHub Pages {#p-github}
+Die Online-Version liegt bei GitHub Pages (GitHub, Inc.). Beim Aufruf verarbeitet GitHub technisch notwendige Zugriffsdaten wie die IP-Adresse, um die Datei auszuliefern; darauf hat Epochalypse keinen Einfluss. Wer das vermeiden möchte, lädt `index.html` herunter und öffnet die Datei lokal.
+
+Im Repository liegt außerdem die Datei `googlee1adf2e0be1d8ac4.html`. Sie dient nur dazu, die Seite in der Google Search Console zu bestätigen. Auf den Seiten von Epochalypse wird kein Google-Code geladen, und es gibt kein Tracking.
+
+## Content-Security-Policy {#p-csp}
+Beide Seiten, `index.html` und diese Seite, enthalten dieselbe Richtlinie:
+
+`default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'`
+
+Das heißt: Erlaubt sind nur das Skript und die Gestaltung, die in der Datei selbst stehen, sowie eingebettete Bilder (`data:`). Alles andere – Anfragen ins Internet, fremde Skripte, Schriften und Bilder – blockiert der Browser.
+
+# Lizenzen und Quellen {#licenses}
+## MIT-Lizenz {#l-mit}
+Der Code von Epochalypse steht unter der [MIT-Lizenz](https://github.com/schelter87/Epochalypse/blob/main/LICENSE), © 2026 schelter87. Davon ausgenommen sind die Ortsdaten (siehe unten).
+
+## Ortsdaten: GeoNames {#l-geonames}
+Die Ortsdaten der Weltuhr-Suche stammen von [GeoNames](https://www.geonames.org/) (Datei `cities15000`, deutsche und englische Namen aus `alternateNamesV2`, Regionen aus `admin1CodesASCII`). Sie stehen unter der Lizenz [Creative Commons Namensnennung 4.0 (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/deed.de) und **nicht** unter der MIT-Lizenz.
+
+Sie wurden gekürzt und aufbereitet: ohne Stadtteile sowie historische, verlassene und zerstörte Orte; nur Name, deutscher und englischer Name, Land, Region, Zeitzone und Einwohnerzahl (in Tausend). **Datenstand: 01.12.2026** – 31.808 Orte, 356 Zeitzonen, 247 große Städte. Die Daten stehen im Block zwischen `CITYDATA:BEGIN` und `CITYDATA:END` am Ende von `index.html`.
+
+## Zeitzonen-Daten des Browsers {#l-tz}
+Uhrzeiten, UTC-Abstände und Zeitumstellungen berechnet der Browser über seine Funktion `Intl`. Grundlage ist die IANA-Zeitzonendatenbank (tz database), die der Browser bzw. das Betriebssystem mitbringt. Sie ist nicht in Epochalypse enthalten und wird auch nicht nachgeladen. Ihr Stand hängt deshalb von deinem Browser ab – ein Update des Browsers bringt neue Regeln.
+
+## OpenStreetMap {#l-osm}
+Epochalypse verwendet keine Daten von OpenStreetMap. Es gibt nur einen Suchlink zu [openstreetmap.org](https://www.openstreetmap.org/), der erst beim Anklicken geöffnet wird. Die Daten dort gehören den OpenStreetMap-Mitwirkenden und stehen unter der Open Database License (ODbL).
+
+## Swatch Internet Time {#l-swatch}
+„Swatch“ ist eine Marke der Swatch Group. Epochalypse ist ein unabhängiges Projekt und steht in keiner Verbindung zu Swatch. Die .beat-Zeit wird nur nach der öffentlich beschriebenen Regel berechnet (1000 Beats pro Tag, Bezug UTC+1).
+
+## Standards {#l-standards}
+- **Unix-Zeit:** Sekunden seit dem 01.01.1970, 00:00:00 UTC, ohne Schaltsekunden – wie in POSIX festgelegt.
+- **ISO 8601:** internationales Datums- und Zeitformat, z. B. `2038-01-19T03:14:07Z`.
+- **IANA-Zeitzonennamen** wie `Europe/Berlin` oder `America/New_York`.
+
+Schrift und Emojis kommen vom Betriebssystem; Epochalypse bindet keine Schriften ein.
+
+# Weiterentwickeln {#fork}
+## Ausdrücklich erwünscht {#f-welcome}
+Du darfst Epochalypse kopieren, verändern, in eigene Projekte einbauen und weitergeben – privat und gewerblich. Verbesserungen und Ideen sind über die [Issues auf GitHub](https://github.com/schelter87/Epochalypse/issues) willkommen.
+
+## Die Bedingungen {#f-conditions}
+- **Code (MIT):** Der Urheberrechtsvermerk „© 2026 schelter87“ und der Lizenztext müssen in Kopien erhalten bleiben. Die Software kommt ohne Gewähr.
+- **Ortsdaten (CC BY 4.0):** GeoNames als Quelle nennen, die Lizenz angeben und kenntlich machen, dass die Daten verändert wurden.
+
+## Aufbau und Werkzeuge {#f-howto}
+- `index.html` ist die komplette App: HTML, CSS und JavaScript in einer Datei, ohne Build-Schritt und ohne Bibliotheken.
+- Alle Texte stehen im Objekt `I18N` in `index.html` – immer auf Deutsch und Englisch.
+- `about.html` ist diese Seite. Ihre drei Sprachfassungen stehen als Textblöcke in der Datei und müssen dieselben Abschnitte in derselben Reihenfolge haben.
+- `tools/build-cities.mjs` baut die Ortsdaten aus den GeoNames-Dateien neu (Node.js ab Version 18, keine weiteren Pakete). Die Anleitung steht in der README.
+- Die Content-Security-Policy bleibt streng: keine externen Anfragen, keine Standortabfragen, keine externen Bibliotheken oder Schriften.
+
+# Versionen {#versions}
+- **Version 3 (03.12.2026):** diese Seite „Über“ mit FAQ, Dokumentation, Datenschutz und Lizenzen in drei Sprachfassungen.
+- **01.12.2026:** Weltuhr mit Ortssuche (31.808 Orte von GeoNames) und „Große Städte“ im Auswahlmenü; Countdown 2038 zusätzlich kalendergenau; Barrierefreiheit: Fokusrahmen, Fortschrittsbalken mit Name und Wert, Zeitstrahl per Tastatur.
+- **29.–30.11.2026:** Swatch Internet Time in der Live-Anzeige und im Umrechner, auch als Eingabe; Binärwerte mit Leerzeichen und Hinweis „Meintest du Binär?“; Links zu GitHub und zur Lizenz.
+- **Version 2 (29.11.2026):** Seitenmenü, Weltuhr und Zeitzonen (Zeitstrahl, Rechner, alle UTC-Abstände).
+- **Version 1 (29.11.2026):** Live-Anzeige, Sommer-/Winterzeit, Umrechner, Countdown 2038 mit Meilensteinen und Mini-Fenster.
+</script>
+
+<script type="text/plain" id="md-de-einfach">
+# Kurz erklärt {#intro}
+**Epochalypse** ist eine kleine Seite im Internet. Es geht um die Uhrzeit auf Computern.
+
+Computer zählen die Zeit oft in Sekunden. Sie zählen ab dem 1. Januar 1970. Das nennt man **Unix-Zeit**. Epochalypse zeigt diese Zahl. Epochalypse zeigt auch die Uhrzeit in anderen Ländern.
+
+Sie brauchen keine Anmeldung. Epochalypse kostet nichts. Die Seite ist hier: [schelter87.github.io/Epochalypse](https://schelter87.github.io/Epochalypse/).
+
+# Fragen und Antworten {#faq}
+### Was kann Epochalypse? {#q-what}
+Epochalypse hat 5 Teile:
+- **Live:** die Uhrzeit jetzt. Und die Unix-Zeit.
+- **Umrechner:** Sie geben eine Zeit ein. Epochalypse schreibt sie in anderen Formen.
+- **Weltuhr:** die Uhrzeit in anderen Städten.
+- **Zeitzonen:** Wo ist es gerade Tag? Wo ist es Nacht?
+- **2038:** ein Countdown. Er zählt die Zeit bis zum 19. Januar 2038.
+
+Mehr dazu steht in der [Anleitung](#doc).
+
+### Was passiert im Jahr 2038? {#q-2038}
+Manche alten Computer haben wenig Platz für die Unix-Zeit. Am 19. Januar 2038 ist dieser Platz voll. Dann springt die Uhr bei diesen Computern auf das Jahr 1901. Das ist ein Fehler.
+
+Ihr Computer und Ihr Handy sind wahrscheinlich nicht betroffen. Neue Geräte haben genug Platz. Betroffen sind vor allem sehr alte Geräte und alte Programme.
+
+### Kostet Epochalypse Geld? {#q-cost}
+Nein. Epochalypse ist kostenlos. Sie brauchen kein Konto. Es gibt keine Werbung.
+
+### Geht Epochalypse ohne Internet? {#q-offline}
+Ja. Sie können die Datei `index.html` auf Ihrem Gerät speichern. Dann öffnen Sie die Datei mit einem Doppelklick. Das geht ohne Internet. Die Seite im Internet braucht das Internet nur zum Laden.
+
+### Woher weiß Epochalypse meine Zeitzone? {#q-tz}
+Ihr Gerät kennt die Zeitzone. Sie haben sie in den Einstellungen gewählt. Epochalypse fragt den Browser nach dieser Einstellung.
+
+Epochalypse fragt **nicht** nach Ihrem Ort. Epochalypse benutzt kein GPS. Epochalypse benutzt auch nicht Ihre Internet-Adresse.
+
+### Schickt Epochalypse meine Daten ins Internet? {#q-send}
+Nein. Epochalypse schickt nichts weg. Es gibt keine Cookies. Niemand zählt Ihre Besuche. Ein Schutz in der Datei verbietet alle Verbindungen ins Internet.
+
+Nur GitHub sieht Ihren Besuch, wenn Sie die Seite im Internet öffnen. GitHub stellt die Seite bereit. Mehr dazu steht bei [Die Seite liegt bei GitHub](#p-github).
+
+### Was speichert Epochalypse? Wie lösche ich das? {#q-storage}
+Epochalypse speichert ein paar Einstellungen. Zum Beispiel Ihre Sprache und Ihre Städte. Die Einstellungen bleiben nur auf Ihrem Gerät. Die Liste steht bei [Was gespeichert wird](#p-storage). So löschen Sie die Einstellungen: [Daten löschen](#p-delete).
+
+### Die Uhrzeit ist falsch. Was kann ich tun? {#q-wrongtime}
+Epochalypse zeigt die Uhrzeit von Ihrem Gerät. Prüfen Sie bitte:
+- Ist die Uhrzeit an Ihrem Gerät richtig?
+- Ist die Zeitzone an Ihrem Gerät richtig?
+- Ist die Uhr in Epochalypse gelb? Dann haben Sie Sommerzeit oder Winterzeit selbst gewählt. Wählen Sie „Automatisch“.
+
+Manche Browser verstecken die Zeitzone. Das dient dem Datenschutz. Dann zeigt Epochalypse die Zeit in London im Winter. Diese Zeit heißt UTC.
+
+### Warum kann ich Sommerzeit selbst wählen? {#q-manual}
+So können Sie ausprobieren: Wie spät wäre es mit Sommerzeit? Wie spät wäre es ohne Sommerzeit?
+
+Das ändert nur die Anzeige. Die Uhr wird dann gelb. Die Unix-Zeit bleibt gleich. Denn die Unix-Zeit ist überall auf der Welt gleich.
+
+### Warum fehlt manchmal eine Stunde? {#q-gap}
+Das liegt an der Zeitumstellung. Im Frühling stellt man die Uhr vor. Zum Beispiel von 2 Uhr auf 3 Uhr. Dann gibt es an diesem Tag 2:30 Uhr nicht.
+
+Im Herbst stellt man die Uhr zurück. Dann gibt es 2:30 Uhr zweimal. Epochalypse zeigt dann einen Hinweis.
+
+### Was ist .beat? {#q-beat}
+.beat ist eine besondere Uhrzeit. Der Tag hat hier 1000 Teile. Ein Teil heißt Beat. Ein Beat dauert etwa 1 und eine halbe Minute.
+
+Diese Uhrzeit ist überall auf der Welt gleich. Es gibt keine Zeitzonen. Mehr dazu: [Die Uhrzeit .beat](#d-beat).
+
+### Was kann ich in den Umrechner eingeben? {#q-formats}
+Zum Beispiel:
+- ein Datum mit Uhrzeit: `19.01.2038 04:14:07`
+- eine Unix-Zeit: `2147483647`
+- eine .beat-Zeit: `@500`
+
+Epochalypse erkennt die Form meistens selbst. Sie können die Form auch selbst wählen. Mehr dazu: [Der Umrechner](#d-conv).
+
+### Ich finde meinen Ort nicht. Was kann ich tun? {#q-notfound}
+Epochalypse kennt etwa 32.000 Orte. Kleine Orte fehlen manchmal. Suchen Sie dann eine große Stadt in der Nähe. Die große Stadt hat die gleiche Uhrzeit.
+
+Sie können auch einen Link öffnen: „Auf OpenStreetMap nachsehen“. Das ist eine Karte im Internet. Dort sehen Sie, wo der Ort liegt.
+
+### Was bedeutet „+8 Std.“ in der Weltuhr? {#q-diff}
+In dieser Stadt ist es 8 Stunden später als bei Ihnen. „morgen“ bedeutet: Dort ist schon der nächste Tag. „gestern“ bedeutet: Dort ist noch der Tag vorher.
+
+Epochalypse rechnet mit der Uhrzeit oben auf der Seite. Auch wenn Sie die Sommerzeit selbst gewählt haben.
+
+### Warum gibt es halbe Stunden bei den Zeitzonen? {#q-halfhour}
+Jedes Land bestimmt seine Uhrzeit selbst. Manche Länder haben eine halbe Stunde Unterschied. Zum Beispiel Indien. Nepal hat sogar eine Dreiviertelstunde. Die Liste steht bei [Alle Zeitzonen](#d-offsets).
+
+### Darf ich Epochalypse kopieren? {#q-fork}
+Ja. Sie dürfen Epochalypse kopieren und ändern. Sie dürfen es auch weitergeben. Bitte lassen Sie dabei den Hinweis auf den Urheber und die Lizenz stehen. Mehr dazu: [Selbst weiterentwickeln](#fork).
+
+### Wie melde ich einen Fehler oder eine Idee? {#q-issues}
+Schreiben Sie einen Eintrag bei GitHub. Die Adresse ist [github.com/schelter87/Epochalypse/issues](https://github.com/schelter87/Epochalypse/issues). Sie brauchen dafür ein Konto bei GitHub. Das Konto ist kostenlos.
+
+Wichtig: Alle Menschen können Ihren Eintrag lesen. Schreiben Sie deshalb keine persönlichen Daten hinein. Also keinen Namen, keine Adresse und keine Telefonnummer.
+
+Schreiben Sie: Was haben Sie gemacht? Was ist passiert? Welches Gerät nutzen Sie?
+
+# Anleitung {#doc}
+## Epochalypse öffnen {#d-start}
+Sie haben 2 Möglichkeiten:
+- **Im Internet:** Öffnen Sie [schelter87.github.io/Epochalypse](https://schelter87.github.io/Epochalypse/).
+- **Als Datei:** Speichern Sie die Datei `index.html`. Öffnen Sie die Datei mit einem Doppelklick. Das geht auch ohne Internet.
+
+Epochalypse geht auf dem Computer, auf dem Tablet und auf dem Handy.
+
+## Das Menü {#d-nav}
+Links ist ein Menü mit 5 Teilen. Auf dem Handy ist das Menü versteckt. Tippen Sie dann auf ☰. Dann öffnet sich das Menü.
+
+Oben gibt es den Schalter „Einzeln / Alles“:
+- **Einzeln:** Sie sehen immer nur einen Teil.
+- **Alles:** Sie sehen alle Teile untereinander.
+
+## Die Uhrzeit jetzt {#d-live}
+Oben sehen Sie die Uhrzeit groß. Darunter sehen Sie:
+- das Datum
+- die Zeitzone, zum Beispiel `Europe/Berlin`
+- ob gerade Sommerzeit ist
+- die **Unix-Zeit**. Das ist eine große Zahl. Sie wird jede Sekunde größer.
+- die Unix-Zeit in anderen Schreibweisen für Computer
+- die Uhrzeit in UTC. Das ist die Welt-Zeit ohne Zeitzone.
+- die Uhrzeit in .beat
+
+## Sommerzeit und Winterzeit {#d-dst}
+Hier gibt es 3 Möglichkeiten:
+- **Automatisch:** Epochalypse richtet sich nach Ihrem Gerät. Epochalypse zeigt auch: Wann ist die nächste Zeitumstellung?
+- **Sommerzeit:** Epochalypse zeigt immer die Sommerzeit.
+- **Winterzeit:** Epochalypse zeigt immer die Winterzeit.
+
+Wenn Sie selbst wählen, wird die Uhr gelb. Ein Hinweis zeigt den Unterschied zu Ihrem Gerät.
+
+## Die Uhrzeit .beat {#d-beat}
+.beat hat die Firma Swatch erfunden. Der Tag hat 1000 Beats. Ein Beat dauert 86,4 Sekunden.
+
+Die Zählung beginnt um Mitternacht in Biel. Biel ist eine Stadt in der Schweiz. Ein Beispiel: @500 ist Mittag in Biel. Die .beat-Zeit ist überall auf der Welt gleich.
+
+## Der Umrechner {#d-conv}
+Schreiben Sie eine Zeit in das Feld. Epochalypse zeigt sofort andere Schreibweisen. Zum Beispiel die Unix-Zeit oder das Datum.
+
+Das können Sie eingeben:
+
+| Was | Beispiel |
+|---|---|
+| Datum und Uhrzeit | `19.01.2038 04:14:07` |
+| Unix-Zeit | `2147483647` |
+| Unix-Zeit in Millisekunden | `1700000000000` |
+| Computer-Schreibweise Hex | `0x7FFFFFFF` |
+| Computer-Schreibweise Binär | `01111111 11111111 11111111 11111111` |
+| .beat | `@500` |
+
+Weitere Hilfen:
+- **Jetzt:** Epochalypse nimmt die Zeit von jetzt.
+- **Kalender:** Sie wählen ein Datum im Kalender.
+- **Beispiele:** Sie klicken auf ein Beispiel.
+- **Kopieren:** Sie kopieren ein Ergebnis.
+
+## Die Weltuhr {#d-world}
+Die Weltuhr zeigt die Uhrzeit in anderen Städten. ☀️ bedeutet: Dort ist gerade Tag. 🌙 bedeutet: Dort ist gerade Nacht.
+
+So fügen Sie eine Stadt hinzu:
+1. Schreiben Sie den Namen in das Such-Feld. Zum Beispiel „München“.
+2. Wählen Sie die Stadt in der Liste.
+
+Oder Sie wählen eine Stadt aus der Auswahl-Liste. Dann klicken Sie auf „Hinzufügen“.
+
+Mit „×“ entfernen Sie eine Stadt. Mit „Standardliste“ bekommen Sie die ersten Städte zurück.
+
+## Der Zeitstrahl {#d-timeline}
+Der Zeitstrahl zeigt alle Zeitzonen der Welt nebeneinander. Die Farben zeigen: Wo ist Morgen? Wo ist Tag? Wo ist Abend? Wo ist Nacht? Das Zeichen ▼ zeigt Ihre Zeitzone.
+
+## Der Zeitzonen-Rechner {#d-calc}
+Sie wollen wissen: Wie spät ist es in New York, wenn es bei mir 15 Uhr ist? Dann hilft der Rechner.
+1. Geben Sie Datum und Uhrzeit ein.
+2. Wählen Sie Ihre Zeitzone.
+3. Fügen Sie andere Zeitzonen hinzu.
+
+Epochalypse zeigt die Uhrzeit in allen gewählten Zeitzonen.
+
+## Alle Zeitzonen {#d-offsets}
+Eine Tabelle zeigt alle Zeitzonen der Welt. Sie sehen die Uhrzeit dort und Beispiel-Orte. Ihre Zeitzone ist gelb. Ein Stern (*) bedeutet: Dort ist gerade Sommerzeit.
+
+## Der Countdown 2038 {#d-2038}
+Der Countdown zählt bis zum 19. Januar 2038. Sie sehen die Tage, Stunden, Minuten und Sekunden bis dahin. Ein Balken zeigt: So viel Platz ist bei alten Computern schon verbraucht.
+
+Eine Tabelle zeigt besondere Zahlen der Unix-Zeit. Zum Beispiel 2.000.000.000. Und das Datum, wann die Unix-Zeit diese Zahl erreicht.
+
+## Das kleine Fenster {#d-popup}
+Im Teil 2038 gibt es den Knopf „In neuem Fenster öffnen“. Dann öffnet sich ein kleines Fenster. Es zeigt die Uhrzeit und die Unix-Zeit.
+
+Manchmal blockiert der Browser das Fenster. Dann müssen Sie Pop-ups für diese Seite erlauben.
+
+## Die Sprache {#d-lang}
+Epochalypse gibt es auf Deutsch und auf Englisch. Oben rechts wählen Sie DE oder EN.
+
+Diese Seite gibt es in 3 Sprachen: Deutsch, Einfache Sprache und Englisch. Wählen Sie oben die Sprache. Epochalypse merkt sich Ihre Wahl.
+
+## Mit der Tastatur bedienen {#d-keys}
+Sie können Epochalypse ohne Maus bedienen:
+- Mit [[Tab]] gehen Sie zum nächsten Knopf.
+- Mit [[Enter]] drücken Sie einen Knopf.
+- Mit [[Esc]] schließen Sie das Menü oder eine Liste.
+- In der Liste der Orte gehen Sie mit [[↑]] und [[↓]].
+
+Auf dieser Seite gilt:
+- Mit [[Enter]] im Such-Feld springen Sie zum ersten Treffer.
+- Mit [[Esc]] löschen Sie die Suche.
+
+# Datenschutz {#privacy}
+## Das Wichtigste {#p-summary}
+- Epochalypse benutzt nur die Uhr und die Zeitzone von Ihrem Gerät.
+- Epochalypse fragt nicht nach Ihrem Ort.
+- Epochalypse schickt keine Daten ins Internet.
+- Es gibt keine Cookies.
+- Niemand zählt Ihre Besuche.
+- Ein paar Einstellungen bleiben auf Ihrem Gerät.
+
+## Was gespeichert wird {#p-storage}
+Ihr Browser hat einen kleinen Speicher. Dieser Speicher heißt localStorage. Epochalypse speichert dort diese Dinge:
+
+| Name im Speicher | Was ist das? |
+|---|---|
+| `epochalypse.lang` | Ihre Sprache: Deutsch oder Englisch |
+| `epochalypse.view` | Einzeln oder Alles |
+| `epochalypse.dstMode` | Automatisch, Sommerzeit oder Winterzeit |
+| `epochalypse.worldClocks` | Ihre Städte in der Weltuhr |
+| `epochalypse.calcTargets` | Ihre Zeitzonen im Rechner |
+| `epochalypse.aboutLang` | Ihre Sprache auf dieser Seite |
+
+Mehr speichert Epochalypse nicht. Ihre Eingaben im Umrechner speichert Epochalypse nicht.
+
+## Daten löschen {#p-delete}
+So löschen Sie die Einstellungen:
+- **In Epochalypse:** Klicken Sie auf „Standardliste“. Dann bekommen Sie die ersten Städte zurück.
+- **Im Browser:** Öffnen Sie die Einstellungen von Ihrem Browser. Suchen Sie „Websitedaten“ oder „Cookies und Websitedaten“. Löschen Sie die Daten für `schelter87.github.io`.
+
+> Achtung: Bei `schelter87.github.io` gibt es auch andere Programme. Deren Einstellungen werden dann auch gelöscht.
+
+Sie können auch ein privates Fenster benutzen. Dann speichert der Browser nichts.
+
+## Links zu anderen Seiten {#p-links}
+Auf dieser Seite gibt es Links zu anderen Seiten. Zum Beispiel zu GitHub oder zu OpenStreetMap. Erst wenn Sie einen Link anklicken, öffnet sich die andere Seite. Dann gelten die Regeln von dieser anderen Seite.
+
+## Die Seite liegt bei GitHub {#p-github}
+Die Seite im Internet liegt bei der Firma GitHub. GitHub bekommt beim Besuch technische Daten. Zum Beispiel Ihre Internet-Adresse. Das ist nötig, damit die Seite bei Ihnen ankommt.
+
+Sie möchten das nicht? Dann speichern Sie die Datei `index.html` auf Ihrem Gerät. Öffnen Sie die Datei dort.
+
+Es gibt auch eine Datei von Google. Sie heißt `googlee1adf2e0be1d8ac4.html`. Sie zeigt Google nur: Die Seite gehört zu diesem Konto. Google zählt damit keine Besuche.
+
+## Der Schutz in der Datei {#p-csp}
+In der Datei steht eine feste Regel für den Browser. Die Regel heißt Content-Security-Policy. Sie bedeutet: Die Seite darf nichts aus dem Internet laden. Und die Seite darf nichts ins Internet schicken. Diese Regel steht in Epochalypse und auf dieser Seite.
+
+# Lizenzen und Quellen {#licenses}
+## Die Lizenz {#l-mit}
+Epochalypse steht unter der [MIT-Lizenz](https://github.com/schelter87/Epochalypse/blob/main/LICENSE). Das bedeutet: Sie dürfen Epochalypse frei benutzen. Das Programm hat schelter87 im Jahr 2026 geschrieben.
+
+## Die Liste der Orte {#l-geonames}
+Die Liste der Orte kommt von [GeoNames](https://www.geonames.org/). Für diese Liste gilt eine andere Lizenz: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.de). Diese Lizenz bedeutet: Man muss sagen, woher die Daten kommen.
+
+Die Liste wurde gekürzt. Sie hat 31.808 Orte. Die Daten sind vom 1. Dezember 2026.
+
+## Die Daten für die Zeitzonen {#l-tz}
+Die Regeln für Zeitzonen und Sommerzeit kommen aus Ihrem Browser. Epochalypse lädt diese Daten nicht nach. Ein neuer Browser bringt auch neue Regeln mit.
+
+## OpenStreetMap {#l-osm}
+OpenStreetMap ist eine Karte im Internet. Epochalypse benutzt keine Daten von OpenStreetMap. Es gibt nur einen Link zur Karte.
+
+## Swatch {#l-swatch}
+„Swatch“ ist der Name von einer Firma. Epochalypse gehört nicht zu dieser Firma. Epochalypse rechnet die .beat-Zeit nur nach der bekannten Regel aus.
+
+## Regeln für die Zeit {#l-standards}
+- Die **Unix-Zeit** zählt die Sekunden seit dem 1. Januar 1970.
+- **ISO 8601** ist eine weltweite Schreibweise für Datum und Uhrzeit. Zum Beispiel `2038-01-19`.
+- Zeitzonen haben feste Namen. Zum Beispiel `Europe/Berlin`.
+
+# Selbst weiterentwickeln {#fork}
+## Das ist erwünscht {#f-welcome}
+Sie dürfen Epochalypse verändern. Sie dürfen Epochalypse in eigene Programme einbauen. Sie dürfen Epochalypse auch weitergeben.
+
+## Das ist wichtig {#f-conditions}
+- Lassen Sie den Hinweis „© 2026 schelter87“ stehen.
+- Lassen Sie den Text der Lizenz stehen.
+- Bei der Liste der Orte: Nennen Sie GeoNames als Quelle.
+
+## So ist Epochalypse gebaut {#f-howto}
+- Epochalypse ist eine einzige Datei. Sie heißt `index.html`.
+- Alle Texte stehen in Deutsch und Englisch in dieser Datei.
+- Ein kleines Programm macht die Liste der Orte neu. Es heißt `tools/build-cities.mjs`.
+- Mehr dazu steht auf [GitHub](https://github.com/schelter87/Epochalypse).
+
+# Versionen {#versions}
+- **Version 3 (3. Dezember 2026):** diese Seite mit Fragen, Anleitung und Datenschutz. In 3 Sprachen.
+- **1. Dezember 2026:** Suche nach Orten in der Weltuhr. Bessere Bedienung mit der Tastatur.
+- **29. und 30. November 2026:** die Uhrzeit .beat. Bessere Eingabe im Umrechner.
+- **Version 2 (29. November 2026):** Menü, Weltuhr und Zeitzonen.
+- **Version 1 (29. November 2026):** die erste Version mit Uhr, Umrechner und Countdown.
+</script>
+
+<script type="text/plain" id="md-en">
+# Overview {#intro}
+**Epochalypse** is a small web app about Unix time, time zones, daylight saving time and the year 2038 problem. It shows Unix time ticking every second, converts time values into all common formats, has a world clock with about 32,000 places and counts down the seconds to 19 January 2038, 03:14:07 UTC.
+
+The whole app is a single file (`index.html`, about 1.2 MB including place data). It runs entirely in the browser – no sign-up, no server and no internet connection needed. It is online at [schelter87.github.io/Epochalypse](https://schelter87.github.io/Epochalypse/), and the source code is at [github.com/schelter87/Epochalypse](https://github.com/schelter87/Epochalypse).
+
+# Frequently asked questions (FAQ) {#faq}
+### What is Epochalypse? {#q-what}
+A tool for anyone who deals with timestamps and time zones – and a tongue-in-cheek countdown. There are five sections: **Live** (time, time zone, Unix time in decimal, hexadecimal and binary, UTC, Swatch Internet Time, summer/winter time), **Converter**, **World clock**, **Time zones** (timeline, calculator, all UTC offsets) and **2038**. The name combines “epoch”, the starting point of Unix time, with “apocalypse”. All details are in the [documentation](#doc).
+
+### What is the year 2038 problem, and does it affect me? {#q-2038}
+Many older systems store Unix time as a signed 32-bit integer. Its largest value, 2,147,483,647, is reached on **19 January 2038 at 03:14:07 UTC**. One second later the counter overflows and jumps to 13 December 1901. Current PCs, smartphones and operating systems have long used 64 bits and are not affected. Most at risk are old embedded devices, controllers, file formats and databases with 32-bit time fields. The converter warns about values that no longer fit into 32 bits.
+
+### Does Epochalypse cost anything, and do I need an account? {#q-cost}
+No. Epochalypse is free and open source (MIT License). There is no sign-up, no account, no advertising and no paid extras.
+
+### Does Epochalypse work offline? {#q-offline}
+Yes. Everything runs on your device, including the place search – the place data is built into the file. The online version only needs the internet to load the page. To work without any connection, use the file `index.html`: download it (on GitHub, e.g. via “Code → Download ZIP”) and double-click it. More under [Getting started](#d-start).
+
+### How does Epochalypse know my time zone without asking for my location? {#q-tz}
+From your device’s time zone setting. The browser provides it via its `Intl` API as a name such as `Europe/Berlin`. There is no location lookup (geolocation) and no detection via your IP address. From the time zone name, Epochalypse calculates the UTC offset, daylight saving time and the next clock changes.
+
+### Is anything I enter sent anywhere? {#q-send}
+No. Epochalypse has no server and makes no requests to the internet: no cookies, no tracking, no analytics, no external fonts or libraries. A Content Security Policy in the file additionally blocks every network request. Only when the online version is loaded does GitHub process technical access data – see [Website on GitHub Pages](#p-github).
+
+### What is stored, and how do I delete it? {#q-storage}
+Only a few settings, in your browser’s local storage (localStorage) on this device: language, view, DST mode, the world clock cities, the calculator’s target time zones and the language chosen on this page. The full list is under [What is stored](#p-storage), and the steps to delete it are under [Deleting data](#p-delete).
+
+### Why does the clock show the wrong time or time zone? {#q-wrongtime}
+Epochalypse shows your device’s time. So please check:
+- The device’s **system clock and time zone** – ideally set to automatic time and time zone.
+- **Manual summer/winter time mode:** the big clock is then yellow with a notice above it. Choose “Automatic” to follow the system again.
+- **Browser privacy settings:** some browsers deliberately report UTC as the time zone, for example Tor Browser or Firefox with “resistFingerprinting”.
+
+Unix time and UTC only depend on the system clock, not on the time zone.
+
+### What is the manual summer/winter time for, and why do Unix time and UTC stay the same? {#q-manual}
+It lets you try out what the time would look like with or without daylight saving time – for example shortly before a clock change or when a device missed the change. The selection only changes how your own local time is displayed (and with it the differences in the world clock and the mini window). Unix time, UTC and .beat are independent of time zones and stay the same. A manual selection is clearly highlighted in yellow.
+
+### Why do some times not exist or occur twice? {#q-gap}
+Because of clock changes. In spring the clocks go forward – in Germany from 02:00 to 03:00, so 02:30 does not exist on that day. In autumn they go back, and 02:30 occurs twice. The converter and the time zone calculator point this out and name the moment they use; for times that occur twice, it is the first one.
+
+### What is Swatch Internet Time (.beat)? {#q-beat}
+A time without time zones: the day has 1000 beats, and one beat lasts 86.4 seconds. It is based on Biel, Switzerland (UTC+1, no daylight saving time all year), so @000 is 23:00 UTC. Beat time is the same everywhere in the world. More under [Swatch Internet Time](#d-beat).
+
+### Which inputs does the converter understand, and how does it tell seconds from milliseconds? {#q-formats}
+Dates with times (e.g. `2038-01-19 03:14:07Z` or `19.01.2038 04:14:07`), Unix seconds, Unix milliseconds, hexadecimal (`0x7FFFFFFF`), binary (`0b…`) and .beat (`@500`). Integers from 100 billion upwards are treated as milliseconds automatically, smaller ones as seconds. If automatic detection gets it wrong, choose the format yourself in the “Format” field. The full list is under [Converter](#d-conv).
+
+### My place is not found in the world clock – what can I do? {#q-notfound}
+The search knows about 32,000 places with roughly 15,000 inhabitants or more. Smaller places have the same time as the nearest larger city – search for that city, or choose the time zone in the drop-down list. Also try the German or English spelling; case and accents do not matter (“Munchen” finds “München”). For “Not found”, the “Look it up on OpenStreetMap” link helps you find out which area a place is in.
+
+### What do “+8 h” or “tomorrow” in the world clock refer to? {#q-diff}
+To your own time shown above – including a manual summer/winter time selection. This way the world clock and the big clock always match. “tomorrow” or “yesterday” appears when it is already or still a different calendar day there than where you are.
+
+### Why do some time zones have a 30 or 45 minute offset? {#q-halfhour}
+Time zones are political decisions, not just mathematical stripes. India and Sri Lanka use UTC+5:30, Nepal +5:45 and the Chatham Islands +12:45. The list [All UTC offsets](#d-offsets) shows all the specials – from UTC−12 to UTC+14 in Kiribati, where every new year begins first.
+
+### May I copy, modify or share Epochalypse? {#q-fork}
+Yes, explicitly. The code is licensed under the MIT License: you may use, modify and share it freely, including commercially, as long as the copyright notice and the licence text are kept. The place data is licensed under CC BY 4.0 with attribution to GeoNames. More under [Building on it](#fork).
+
+### How do I report a bug or make a suggestion? {#q-issues}
+Via the [issues on GitHub](https://github.com/schelter87/Epochalypse/issues). You need a (free) GitHub account. Issues are publicly visible, so do not include any personal data – no names, addresses or phone numbers. Helpful information: what you did, what you expected, what happened, which browser or device, which time zone, and the version (shown at the bottom of this page).
+
+# Documentation {#doc}
+## Getting started {#d-start}
+- **Online:** open [schelter87.github.io/Epochalypse](https://schelter87.github.io/Epochalypse/) in your browser.
+- **As a file:** download `index.html` and double-click it. This way Epochalypse runs entirely without internet. The file contains everything, including the place data.
+- Epochalypse runs in current browsers on PCs, tablets and phones. JavaScript must be enabled.
+
+## Menu and view {#d-nav}
+The side menu leads to the five sections. On phones it opens via the ☰ button and closes with [[Esc]], a tap next to it or after choosing a section. Each section has its own address that you can bookmark:
+
+| Section | Address |
+|---|---|
+| Live (with summer/winter time) | `index.html#live` |
+| Converter | `index.html#conv` |
+| World clock | `index.html#world` |
+| Time zones | `index.html#zones` |
+| 2038 | `index.html#y2038` |
+
+Next to DE/EN at the top you switch the view:
+- **Single:** only one section is visible at a time; the menu switches between sections.
+- **All:** all sections are shown one below the other; the menu scrolls to the section and highlights the one you are in while scrolling.
+
+On the first visit “All” is used on wide screens and “Single” on phones; afterwards your choice is stored.
+
+## Live display {#d-live}
+The “Now” section shows your device’s time in large digits with the date, plus the time zone (e.g. `Europe/Berlin`), the UTC offset and whether summer or winter time is in effect. Below it, **Unix time** ticks every second – in decimal, with thousands separators, hexadecimal and binary (32 bits in groups of 8). It also shows the date and time in **UTC** and the running **Swatch Internet Time**, e.g. `@041 (@041.66)`.
+
+## Daylight saving time {#d-dst}
+There are three modes:
+- **Automatic:** Epochalypse determines from your system time zone whether DST exists there, whether it is currently in effect and when the next clock changes happen – in both directions, including how far the clocks go forward or back.
+- **Summer time** or **Winter time / standard time:** the display is fixed to that time. The big clock turns yellow and a notice names the difference from the system time.
+
+The manual selection affects your own displayed time, the differences in the world clock and the mini window. Unix time, UTC and .beat stay unchanged. The expandable overview “Where is daylight saving time observed?” roughly shows which regions change their clocks (as of 2026).
+
+## Swatch Internet Time (.beat) {#d-beat}
+Swatch Internet Time divides the day into **1000 beats** instead of 24 hours. One beat lasts 86.4 seconds, i.e. 1 min 26.4 s. It is based on **Biel Mean Time (BMT) = UTC+1**, all year round without daylight saving time. @000 is midnight in Biel, i.e. 23:00 UTC.
+
+It is shown as “@” with three digits and, more precisely, with two decimals, always rounded down. Beat time is the same worldwide and depends neither on the system time zone nor on the manual summer/winter time selection. It can also be entered in the converter, see [Converter](#d-conv).
+
+## Converter {#d-conv}
+Type a value into the input field. Epochalypse detects the format automatically and immediately converts it into all others. The converter understands these inputs:
+
+| Input | Examples | Note |
+|---|---|---|
+| Date and time | `2038-01-19 03:14:07Z`, `19.01.2038 04:14:07`, `01/19/2038` | Forms: YYYY-MM-DD, DD.MM.YYYY, MM/DD/YYYY (US) or DD/MM/YYYY (other English locales), optionally with AM/PM. Without a suffix your system’s local time is used; with `Z`, `UTC` or `+02:00` the given zone. |
+| Unix seconds | `2147483647`, `-1` | Negative values (before 1970) and decimals are allowed too. |
+| Unix milliseconds | `1700000000000` | Integers from 100 billion upwards are detected as milliseconds. |
+| Hexadecimal | `0x7FFFFFFF` | Read as Unix seconds, `0x` is optional. |
+| Binary | `0b1111111…`, `01111111 11111111 11111111 11111111` | As Unix seconds. Without `0b`, binary is detected in groups of 8 digits separated by spaces or with exactly 32 or 64 digits. For short inputs such as `1010` “Did you mean binary?” appears. |
+| Swatch Internet Time | `@500`, `@500.25`, `2026-11-30 @500` | 0 to 999.99. The date refers to Biel (UTC+1); without a date, today’s date in Biel is used. |
+
+The result shows Unix seconds, Unix milliseconds, hexadecimal, binary, the local and UTC date, ISO 8601 (UTC and local), the distance from now and the Swatch Internet Time. Each value has a “Copy” button.
+
+More help:
+- **Format:** if automatic detection does not fit, set the format yourself.
+- **Date picker** and **Now:** pick a date from a calendar or use the current time.
+- **Examples:** one click inserts typical values, e.g. `2147483647`.
+- **Warnings:** for local times that do not exist or occur twice because of a clock change, and for values that do not fit into a signed 32-bit integer.
+
+The representable range is roughly the year −271821 to 275760.
+
+## World clock {#d-world}
+The world clock shows each city’s time, date and the difference from your time (e.g. “+8 h”), plus ☀️ when it is roughly daytime there (6 am–6 pm), otherwise 🌙. Default list: Berlin, London, New York, Los Angeles, Tokyo, Sydney. “×” removes a city, “Default list” resets the selection.
+
+There are two ways to add places:
+- **Place search:** about 32,000 places worldwide with roughly 15,000 inhabitants or more, with German and English names. Case and accents do not matter (“sao paulo” finds “São Paulo”). Results show region, country and time zone, so places with the same name such as Springfield (Illinois) and Springfield (Missouri) can be told apart. Select by click/tap or with [[↑]]/[[↓]] and [[Enter]]; [[Esc]] closes the list.
+- **Drop-down list:** the “Major cities” group and all time zones, sorted by continent.
+
+Smaller places may be missing – they have the same time as the nearest larger city. For “Not found” there is also a “Look it up on OpenStreetMap” link (see [External links](#p-links)). City names follow the language (Tokio / Tokyo, München / Munich). Your selection is stored in the browser.
+
+## 24-hour timeline {#d-timeline}
+Each column is a UTC offset from −12 to +14 with the local hour there. Colours show the time of day: morning (6–10 am), day (10 am–6 pm), evening (6–10 pm) and night (10 pm–6 am). ▼ marks your time zone. Below it, well-known cities are listed per time of day. On narrow screens the timeline can be scrolled sideways, also with the arrow keys when it has focus.
+
+## Time zone calculator {#d-calc}
+Enter a date and time and choose the source zone. The result appears in any number of target time zones, each with the difference from the source time. The default targets are UTC, New York and Tokyo; “Add” adds more, “×” removes them. If the time entered does not exist or occurs twice because of a clock change, a notice appears. The target time zones are stored.
+
+## All UTC offsets {#d-offsets}
+A table of all UTC offsets from −12 to +14 with the current local time and example places. Specials are explained, such as +5:30 (India), +5:45 (Nepal), +8:45 (Eucla), +12:45 (Chatham Islands) and +14 (Kiribati). An asterisk (*) means summer time is currently in effect there. Your time zone is highlighted in yellow. Because of daylight saving time, some places move to a different row during the year.
+
+## Epochalypse 2038 {#d-2038}
+The countdown runs to **19 January 2038, 03:14:07 UTC** (including when that is for you). It shows days and time, the remaining seconds and, calendar-accurate, years, months, days, hours, minutes and seconds. A progress bar shows how much of the 32-bit counter has been used up since 1970.
+
+The **Round milestones** table lists special Unix times: every full 100 million up to 4.3 billion, plus 1234567890, repdigits such as 2222222222, 2 billion, 2³¹ − 1 (the year 2038 problem) and 2³² − 1 (the end of unsigned 32 bits). The next milestone is highlighted.
+
+## Mini window {#d-popup}
+The “Open in new window” button (in the 2038 section) shows the time, date and the running Unix counter in a small separate window – handy to keep on the side. It follows the app’s language and summer/winter time mode. If the browser blocks the window, a notice appears; then allow pop-ups for this page.
+
+## Language {#d-lang}
+The app is available in German and English, with the DE/EN switch in the top right corner. On the first visit the browser language is used, afterwards the saved choice. Date and number formats follow the language.
+
+This page comes in three versions: German, Easy German (Einfache Sprache) and English. If you choose a language here, the app uses it when you go back (English → EN, both German versions → DE). The other way round, the “ℹ️ About” link in the app opens this page in the app’s language; a previously chosen Easy German stays selected.
+
+## Keyboard use {#d-keys}
+All buttons, fields and links can be reached with [[Tab]] and have a clear focus outline.
+
+| Where | Key | Effect |
+|---|---|---|
+| Menu (phone) | [[Esc]] | close the menu |
+| Place search | [[↑]] [[↓]] | choose a result |
+| Place search | [[Enter]] | add the result |
+| Place search | [[Esc]] | close the result list |
+| Timeline | [[←]] [[→]] | scroll sideways (when it has focus) |
+| This page, search | [[Enter]] | jump to the first result |
+| This page, search | [[Esc]] | clear the search |
+
+On this page the first [[Tab]] goes to “Skip to content”. FAQ questions open and close with [[Enter]] or [[Space]].
+
+# Privacy {#privacy}
+## In short {#p-summary}
+- Epochalypse **only uses your device’s system clock and time zone setting** (via the browser’s `Intl` API).
+- **No location data:** no geolocation, no IP lookup.
+- **No network requests:** no external fonts, libraries or images. A Content Security Policy additionally blocks every request.
+- **No cookies, no tracking, no analytics.**
+- A few settings are kept in your browser’s local storage, only on this device.
+
+## What is stored {#p-storage}
+Epochalypse creates these keys in the browser’s local storage (localStorage):
+
+| Key | Content |
+|---|---|
+| `epochalypse.lang` | App language (`de` or `en`) |
+| `epochalypse.view` | View (`single` or `all`) |
+| `epochalypse.dstMode` | Summer/winter time mode (`auto`, `summer` or `winter`) |
+| `epochalypse.worldClocks` | World clock cities (list) |
+| `epochalypse.calcTargets` | Target time zones of the time zone calculator (list) |
+| `epochalypse.aboutLang` | Language chosen on this page (`de`, `de-einfach` or `en`) |
+
+A world clock entry is either a time zone such as `Europe/Berlin` or a place from the search with its time zone, German and English name, country and region. Nothing else is stored – no sessionStorage, no cookies, no converter inputs. The “Copy” button only puts a value on the clipboard after you click it.
+
+## Deleting data {#p-delete}
+- **In the app:** “Default list” resets the world clock, “×” removes target time zones, “Automatic” ends the manual mode.
+- **Everything from Epochalypse, specifically:** open the developer tools ([[F12]]) → “Application” (Edge/Chrome) or “Storage” (Firefox) → “Local storage” → delete all entries starting with `epochalypse.`.
+- **Via the browser settings:** delete the site data for `schelter87.github.io`.
+
+> Other projects by the same author are also hosted under `schelter87.github.io`. Deleting the site data removes their stored settings too. To delete only Epochalypse, use the developer tools.
+
+In a private window nothing remains stored after closing it.
+
+## External links {#p-links}
+Links to GitHub, GeoNames, Creative Commons and OpenStreetMap are ordinary links. Only when you click one does your browser open the page in a new tab; that site’s privacy rules then apply. Epochalypse itself makes no request for this. The “Look it up on OpenStreetMap” link passes your search term to openstreetmap.org in the address. The address of Epochalypse is not sent along (no referrer).
+
+## Website on GitHub Pages {#p-github}
+The online version is hosted on GitHub Pages (GitHub, Inc.). When you visit it, GitHub processes technically necessary access data such as your IP address in order to deliver the file; Epochalypse has no influence on this. If you want to avoid this, download `index.html` and open the file locally.
+
+The repository also contains the file `googlee1adf2e0be1d8ac4.html`. It only serves to verify the site in Google Search Console. No Google code is loaded on the Epochalypse pages, and there is no tracking.
+
+## Content Security Policy {#p-csp}
+Both pages, `index.html` and this page, contain the same policy:
+
+`default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'`
+
+This means: only the script and styling inside the file itself are allowed, plus embedded images (`data:`). Everything else – requests to the internet, external scripts, fonts and images – is blocked by the browser.
+
+# Licences and sources {#licenses}
+## MIT License {#l-mit}
+The code of Epochalypse is released under the [MIT License](https://github.com/schelter87/Epochalypse/blob/main/LICENSE), © 2026 schelter87. The place data is excluded (see below).
+
+## Place data: GeoNames {#l-geonames}
+The place data for the world clock search comes from [GeoNames](https://www.geonames.org/) (file `cities15000`, German and English names from `alternateNamesV2`, regions from `admin1CodesASCII`). It is licensed under [Creative Commons Attribution 4.0 (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/) and is **not** covered by the MIT License.
+
+It has been shortened and processed: without city districts and historical, abandoned or destroyed places; only name, German and English name, country, region, time zone and population (in thousands). **Data as of 1 December 2026** – 31,808 places, 356 time zones, 247 major cities. The data is in the block between `CITYDATA:BEGIN` and `CITYDATA:END` at the end of `index.html`.
+
+## The browser’s time zone data {#l-tz}
+Times, UTC offsets and clock changes are calculated by the browser via its `Intl` API. It is based on the IANA time zone database (tz database), which ships with the browser or the operating system. It is not included in Epochalypse and is not downloaded either. Its version therefore depends on your browser – a browser update brings new rules.
+
+## OpenStreetMap {#l-osm}
+Epochalypse does not use any OpenStreetMap data. There is only a search link to [openstreetmap.org](https://www.openstreetmap.org/), which is opened only when clicked. The data there belongs to the OpenStreetMap contributors and is licensed under the Open Database License (ODbL).
+
+## Swatch Internet Time {#l-swatch}
+“Swatch” is a trademark of the Swatch Group. Epochalypse is an independent project and has no connection with Swatch. Beat time is only calculated according to the publicly described rule (1000 beats per day, based on UTC+1).
+
+## Standards {#l-standards}
+- **Unix time:** seconds since 1 January 1970, 00:00:00 UTC, without leap seconds – as defined in POSIX.
+- **ISO 8601:** the international date and time format, e.g. `2038-01-19T03:14:07Z`.
+- **IANA time zone names** such as `Europe/Berlin` or `America/New_York`.
+
+Fonts and emojis come from the operating system; Epochalypse does not embed any fonts.
+
+# Building on it {#fork}
+## Explicitly welcome {#f-welcome}
+You may copy Epochalypse, modify it, build it into your own projects and share it – privately and commercially. Improvements and ideas are welcome via the [issues on GitHub](https://github.com/schelter87/Epochalypse/issues).
+
+## The conditions {#f-conditions}
+- **Code (MIT):** the copyright notice “© 2026 schelter87” and the licence text must be kept in copies. The software comes without warranty.
+- **Place data (CC BY 4.0):** name GeoNames as the source, state the licence and indicate that the data has been modified.
+
+## Structure and tools {#f-howto}
+- `index.html` is the complete app: HTML, CSS and JavaScript in one file, with no build step and no libraries.
+- All texts are in the `I18N` object in `index.html` – always in German and English.
+- `about.html` is this page. Its three language versions are text blocks in the file and must have the same sections in the same order.
+- `tools/build-cities.mjs` rebuilds the place data from the GeoNames files (Node.js 18 or later, no other packages). Instructions are in the README.
+- The Content Security Policy stays strict: no external requests, no location lookups, no external libraries or fonts.
+
+# Versions {#versions}
+- **Version 3 (3 December 2026):** this “About” page with FAQ, documentation, privacy and licences in three language versions.
+- **1 December 2026:** world clock with place search (31,808 places from GeoNames) and “Major cities” in the drop-down; 2038 countdown also calendar-accurate; accessibility: focus outlines, progress bar with name and value, timeline usable with the keyboard.
+- **29–30 November 2026:** Swatch Internet Time in the live display and the converter, also as input; binary values with spaces and the “Did you mean binary?” hint; links to GitHub and the licence.
+- **Version 2 (29 November 2026):** side menu, world clock and time zones (timeline, calculator, all UTC offsets).
+- **Version 1 (29 November 2026):** live display, summer/winter time, converter, 2038 countdown with milestones and mini window.
+</script>
+
+<script>
+(function () {
+  'use strict';
+  var LANGS = ['de', 'de-einfach', 'en'];
+  var LANG_KEY = 'epochalypse.aboutLang', APP_LANG_KEY = 'epochalypse.lang';
+  var UI = {
+    'de': { html: 'de', title: 'Über Epochalypse', sub: 'Häufige Fragen, Dokumentation, Datenschutz und Lizenzen',
+      back: '← Zurück zu Epochalypse', skip: 'Zum Inhalt springen',
+      search: 'Hilfe durchsuchen', ph: 'z. B. Zeitzone, Datenschutz, 2038 …', scope: 'Bereich', all: 'Alles', faq: 'FAQ', doc: 'Dokumentation',
+      keys: 'Enter springt zum ersten Treffer, Escape leert die Suche.',
+      hits: function (n) { return n === 1 ? '1 Treffer' : n + ' Treffer'; }, none: 'Keine Treffer. Versuche ein anderes Wort.',
+      toc: 'Inhalt', lang: 'Sprache', nav: 'Navigation', source: 'Quellcode auf GitHub', lic: 'MIT-Lizenz', ver: 'Version 3',
+      newTab: '(öffnet in neuem Tab)' },
+    'de-einfach': { html: 'de', title: 'Über Epochalypse (Einfache Sprache)', sub: 'Fragen, Anleitung, Datenschutz und Lizenzen in Einfacher Sprache',
+      back: '← Zurück zu Epochalypse', skip: 'Zum Inhalt springen',
+      search: 'Suchen', ph: 'Ein Wort eingeben, zum Beispiel Sommerzeit', scope: 'Wo suchen?', all: 'Überall', faq: 'Fragen', doc: 'Anleitung',
+      keys: 'Mit Enter springen Sie zum ersten Treffer. Mit Escape löschen Sie die Suche.',
+      hits: function (n) { return n === 1 ? '1 Treffer gefunden' : n + ' Treffer gefunden'; }, none: 'Nichts gefunden. Probieren Sie ein anderes Wort.',
+      toc: 'Inhalt', lang: 'Sprache', nav: 'Navigation', source: 'Quellcode bei GitHub', lic: 'MIT-Lizenz', ver: 'Version 3',
+      newTab: '(öffnet in neuem Tab)' },
+    'en': { html: 'en', title: 'About Epochalypse', sub: 'FAQ, documentation, privacy and licences',
+      back: '← Back to Epochalypse', skip: 'Skip to content',
+      search: 'Search help', ph: 'e.g. time zone, privacy, 2038 …', scope: 'Section', all: 'Everything', faq: 'FAQ', doc: 'Documentation',
+      keys: 'Enter jumps to the first result, Escape clears the search.',
+      hits: function (n) { return n === 1 ? '1 result' : n + ' results'; }, none: 'No results. Try another word.',
+      toc: 'Contents', lang: 'Language', nav: 'Navigation', source: 'Source code on GitHub', lic: 'MIT License', ver: 'Version 3',
+      newTab: '(opens in a new tab)' }
+  };
+
+  function $(s, el) { return (el || document).querySelector(s); }
+  function $$(s, el) { return Array.prototype.slice.call((el || document).querySelectorAll(s)); }
+  function get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function put(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* ignorieren */ } }
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+
+  // ---- Suche unabhängig von Groß/klein, Akzenten, Umlaut-Schreibweise (ä = a, ae = ä) und ß = ss ----
+  // fold() liefert den gefalteten Text und je Zeichen Anfang/Ende im Original (für die Markierung).
+  function fold(s) {
+    var t = '', a = [], b = [];
+    for (var i = 0; i < s.length; i++) {
+      var c = s.charAt(i).toLowerCase(), r;
+      if (c === 'ß') r = 'ss';
+      else r = c.normalize ? c.normalize('NFD').replace(/[̀-ͯ]/g, '') : c;
+      for (var k = 0; k < r.length; k++) { t += r.charAt(k); a.push(i); b.push(i + 1); }
+    }
+    return { t: t, a: a, b: b };
+  }
+  // Jedes Suchwort wird zu Varianten: wie getippt und mit ae/oe/ue → a/o/u („fuer“ findet „für“)
+  function tokens(q) {
+    return fold(q.trim()).t.split(/\s+/).filter(function (w) { return w.length > 1; }).map(function (w) {
+      var v = w.replace(/([aou])e/g, '$1');
+      return v !== w && v.length > 1 ? [w, v] : [w];
+    });
+  }
+  function hasTok(text, alts) { return alts.some(function (k) { return text.indexOf(k) >= 0; }); }
+
+  // ---- Mini-Markdown ----
+  function inline(s) {
+    s = esc(s);
+    var codes = [];
+    s = s.replace(/`([^`]+)`/g, function (_, c) { codes.push(c); return '\u0000' + (codes.length - 1) + '\u0000'; });
+    s = s.replace(/\[\[([^\]]+)\]\]/g, '<kbd>$1</kbd>');
+    s = s.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+    s = s.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, function (_, t, u) {
+      var ext = /^https?:/.test(u);
+      return '<a href="' + u + '"' + (ext ? ' target="_blank" rel="noopener noreferrer"' : '') + '>' + t +
+        (ext ? '<span class="ext" aria-hidden="true">&nbsp;↗</span><span class="sr-only"> ' + UI[LANG].newTab + '</span>' : '') + '</a>';
+    });
+    return s.replace(/\u0000(\d+)\u0000/g, function (_, i) { return '<code>' + codes[+i] + '</code>'; });
+  }
+  function blocks(lines) {
+    var out = '', i = 0, l, items, ordered, rows, p;
+    function cells(r) { return r.replace(/^\||\|$/g, '').split('|').map(function (c) { return c.trim(); }); }
+    while (i < lines.length) {
+      l = lines[i];
+      if (!l.trim()) { i++; continue; }
+      if (/^\|/.test(l)) {
+        rows = []; while (i < lines.length && /^\|/.test(lines[i])) rows.push(lines[i++]);
+        var head = cells(rows[0]), body = rows.slice(2).map(cells);
+        out += '<table><thead><tr>' + head.map(function (h) { return '<th scope="col">' + inline(h) + '</th>'; }).join('') + '</tr></thead><tbody>' +
+          body.map(function (r) { return '<tr>' + r.map(function (c) { return '<td>' + inline(c) + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table>';
+        continue;
+      }
+      if (/^- /.test(l) || /^\d+\. /.test(l)) {
+        ordered = /^\d+\. /.test(l); items = [];
+        while (i < lines.length && (ordered ? /^\d+\. /.test(lines[i]) : /^- /.test(lines[i]))) items.push(lines[i++].replace(/^(-|\d+\.) /, ''));
+        out += '<' + (ordered ? 'ol' : 'ul') + '>' + items.map(function (t) { return '<li>' + inline(t) + '</li>'; }).join('') + '</' + (ordered ? 'ol' : 'ul') + '>';
+        continue;
+      }
+      if (/^> /.test(l)) {
+        var q = []; while (i < lines.length && /^> /.test(lines[i])) q.push(lines[i++].slice(2));
+        out += '<div class="note"><p>' + q.map(inline).join(' ') + '</p></div>';
+        continue;
+      }
+      p = []; while (i < lines.length && lines[i].trim() && !/^(\||- |\d+\. |> )/.test(lines[i])) p.push(lines[i++]);
+      out += '<p>' + p.map(inline).join(' ') + '</p>';
+    }
+    return out;
+  }
+  function heading(line, re) {
+    var m = line.match(re); if (!m) return null;
+    var id = m[1].match(/\s*\{#([a-z0-9-]+)\}\s*$/);
+    return { title: m[1].replace(/\s*\{#[a-z0-9-]+\}\s*$/, '').trim(), id: id ? id[1] : null };
+  }
+  // → [{id, title, kind, html, text, subs: [{id, title, faq, html, text}]}]
+  var cache = {};
+  function parse(lang) {
+    if (cache[lang]) return cache[lang];
+    var src = document.getElementById('md-' + lang).textContent.split(/\r?\n/), secs = [], sec = null, sub = null, h;
+    src.forEach(function (line) {
+      if ((h = heading(line, /^# (.+)/))) { sec = { id: h.id, title: h.title, intro: [], subs: [] }; sec.kind = h.id === 'faq' ? 'faq' : h.id === 'doc' ? 'doc' : 'other'; secs.push(sec); sub = null; return; }
+      if (!sec) return;
+      if ((h = heading(line, /^#{2,3} (.+)/))) { sub = { id: h.id, title: h.title, lines: [], faq: /^###/.test(line) }; sec.subs.push(sub); return; }
+      (sub ? sub.lines : sec.intro).push(line);
+    });
+    var tmp = document.createElement('div');
+    function plain(html) { tmp.innerHTML = html; return tmp.textContent.replace(/\s+/g, ' '); }
+    secs.forEach(function (s) {
+      s.html = blocks(s.intro); s.text = fold(s.title + ' ' + plain(s.html)).t;
+      s.subs.forEach(function (b) { b.html = blocks(b.lines); b.text = fold(s.title + ' ' + b.title + ' ' + plain(b.html)).t; });
+    });
+    return (cache[lang] = secs);
+  }
+
+  // ---- Sprache wählen ----
+  // Reihenfolge: ?lang= (Link aus der App) → gespeicherte Wahl dieser Seite → Sprache der App → Browsersprache.
+  // Kommt aus der App „de“ und war hier „Einfache Sprache“ gewählt, bleibt es bei der Einfachen Sprache.
+  var LANG = pickLang(), currentHits = [];
+  function pickLang() {
+    var q = null; try { q = new URLSearchParams(location.search).get('lang'); } catch (e) { /* ältere Browser */ }
+    var s = get(LANG_KEY);
+    if (q === 'de' && s === 'de-einfach') return s;
+    if (LANGS.indexOf(q) >= 0) return q;
+    if (LANGS.indexOf(s) >= 0) return s;
+    var a = get(APP_LANG_KEY); if (a === 'de' || a === 'en') return a;
+    var nl = (navigator.languages && navigator.languages[0]) || navigator.language || '';
+    return /^de\b/i.test(nl) ? 'de' : 'en';
+  }
+
+  // ---- Darstellung ----
+  function render() {
+    var u = UI[LANG], secs = parse(LANG), q = $('#aSearch').value, toks = tokens(q), scope = $('#aScope').value, html = '';
+    var match = function (t) { return toks.every(function (alts) { return hasTok(t, alts); }); };
+    currentHits = [];
+    secs.forEach(function (s) {
+      if (toks.length && scope !== 'all' && s.kind !== scope) return;
+      var introHit = toks.length ? match(s.text) : true;
+      var subs = s.subs.filter(function (b) { return !toks.length || match(b.text); });
+      if (toks.length && !introHit && !subs.length) return;
+      html += '<section class="panel asec" id="' + s.id + '" aria-labelledby="' + s.id + '-h"><h2 id="' + s.id + '-h" tabindex="-1">' + inline(s.title) + '</h2>';
+      if (s.html && (introHit || !toks.length)) html += '<div class="intro">' + s.html + '</div>';
+      if (toks.length && introHit && s.html) currentHits.push({ id: s.id, title: s.title, sec: '' });
+      subs.forEach(function (b) {
+        if (toks.length) currentHits.push({ id: b.id, title: b.title, sec: s.title });
+        html += b.faq
+          ? '<details class="faq" id="' + b.id + '"' + (toks.length ? ' open' : '') + '><summary><h3>' + inline(b.title) + '</h3></summary>' + b.html + '</details>'
+          : '<div class="ablock" id="' + b.id + '"><h3 tabindex="-1">' + inline(b.title) + '</h3>' + b.html + '</div>';
+      });
+      html += '</section>';
+    });
+    var body = $('#aBody');
+    body.innerHTML = html || '<div class="panel"><p>' + esc(u.none) + '</p></div>';
+    if (toks.length) markAll(body, toks);
+    $('#aCount').textContent = toks.length ? (currentHits.length ? u.hits(currentHits.length) : u.none) : '';
+    $('#aHits').innerHTML = toks.length ? currentHits.map(function (h) {
+      return '<li><a href="#' + h.id + '" data-go="' + h.id + '">' + inline(h.title) + '</a>' + (h.sec ? ' <span class="in">– ' + inline(h.sec) + '</span>' : '') + '</li>';
+    }).join('') : '';
+  }
+
+  function renderToc() {
+    $('#toc').innerHTML = parse(LANG).map(function (s) {
+      var subs = s.kind === 'faq' ? '' : s.subs.map(function (b) { return '<li><a href="#' + b.id + '">' + inline(b.title) + '</a></li>'; }).join('');
+      return '<li><a href="#' + s.id + '">' + inline(s.title) + '</a>' + (subs ? '<ul>' + subs + '</ul>' : '') + '</li>';
+    }).join('');
+  }
+
+  function markAll(root, toks) {
+    var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), nodes = [];
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+    nodes.forEach(function (n) {
+      if (n.parentNode.closest('.sr-only')) return;
+      var s = n.nodeValue, f = fold(s), ranges = [];
+      toks.forEach(function (alts) { alts.forEach(function (k) { var i = 0; while ((i = f.t.indexOf(k, i)) >= 0) { ranges.push([f.a[i], f.b[i + k.length - 1]]); i += k.length; } }); });
+      if (!ranges.length) return;
+      ranges.sort(function (x, y) { return x[0] - y[0]; });
+      var frag = document.createDocumentFragment(), pos = 0;
+      ranges.forEach(function (r) {
+        if (r[0] < pos) return;
+        frag.appendChild(document.createTextNode(s.slice(pos, r[0])));
+        var m = document.createElement('mark'); m.textContent = s.slice(r[0], r[1]); frag.appendChild(m);
+        pos = r[1];
+      });
+      frag.appendChild(document.createTextNode(s.slice(pos)));
+      n.parentNode.replaceChild(frag, n);
+    });
+  }
+
+  // Zu einem Abschnitt springen; ist er durch die Suche ausgeblendet, wird die Suche geleert
+  function go(id, keepUrl) {
+    var el = document.getElementById(id);
+    if (!el || !$('#aBody').contains(el)) {
+      if (!parse(LANG).some(function (s) { return s.id === id || s.subs.some(function (b) { return b.id === id; }); })) return false;
+      $('#aSearch').value = ''; render();
+      el = document.getElementById(id); if (!el) return false;
+    }
+    if (el.tagName === 'DETAILS') el.open = true;
+    var f = el.tagName === 'DETAILS' ? el.querySelector('summary') : (el.matches('h2, h3') ? el : el.querySelector('h2, h3')) || el;
+    el.scrollIntoView({ block: 'start' });
+    f.focus({ preventScroll: true });
+    if (!keepUrl) try { history.replaceState(null, '', '#' + id); } catch (e) { /* file:// o. Ä. */ }
+    return true;
+  }
+
+  function applyUI() {
+    var u = UI[LANG];
+    document.documentElement.lang = u.html;
+    document.title = u.title;
+    document.body.classList.toggle('lang-simple', LANG === 'de-einfach');
+    $('#aTitle').textContent = u.title; $('#aSub').textContent = u.sub;
+    $('#skipLink').textContent = u.skip;
+    $('#lnkBack').textContent = u.back; $('#topNav').setAttribute('aria-label', u.nav);
+    $('#aSearchLbl').textContent = u.search; $('#aSearch').placeholder = u.ph; $('#aScopeLbl').textContent = u.scope; $('#aKeys').textContent = u.keys;
+    var o = $('#aScope').options; o[0].text = u.all; o[1].text = u.faq; o[2].text = u.doc;
+    $('#tocTitle').textContent = u.toc; $('#langLegend').textContent = u.lang;
+    $('#lnkSource').textContent = u.source; $('#licTxt').textContent = u.lic; $('#verTxt').textContent = u.ver;
+    $$('input[name=alang]').forEach(function (r) { r.checked = r.value === LANG; });
+    fitSwitch();
+  }
+
+  // ---- Sprachumschalter: passt er nicht in eine Zeile, volle Breite und schrittweise enger ----
+  // Breit genug: Aussehen unverändert. Sonst Klasse „stacked“ (volle Breite, Optionen teilen sich den Platz)
+  // und die erste Stufe (data-fit 0–5), bei der nichts überläuft.
+  function fitSwitch() {
+    var box = $('.switches'), sw = $('#langSwitch');
+    box.classList.remove('stacked'); box.removeAttribute('data-fit');
+    if (fits(sw) && sw.getBoundingClientRect().right <= box.getBoundingClientRect().right + 0.25) return;
+    box.classList.add('stacked');
+    for (var lv = 0; lv <= 5; lv++) {
+      box.setAttribute('data-fit', lv);
+      if (fits(sw)) return;
+    }
+    // passt der Inhalt genau (auf Bruchteile von Pixeln) in den Rahmen?
+    function fits(s) {
+      var cs = getComputedStyle(s), inner = s.getBoundingClientRect().right - parseFloat(cs.borderRightWidth) - parseFloat(cs.paddingRight);
+      var last = s.lastElementChild.getBoundingClientRect().right;
+      return s.scrollWidth <= s.clientWidth && last <= inner + 0.25;
+    }
+  }
+  var fitPending = false;
+  window.addEventListener('resize', function () {
+    if (fitPending) return; fitPending = true;
+    requestAnimationFrame(function () { fitPending = false; fitSwitch(); });
+  });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitSwitch);
+
+  // Sprachwahl: hier merken und für die App übernehmen (Englisch → en, beide deutschen Fassungen → de)
+  function setLang(lang, first) {
+    LANG = lang;
+    if (!first) { put(LANG_KEY, lang); put(APP_LANG_KEY, lang === 'en' ? 'en' : 'de'); }
+    try { var url = new URL(location.href); url.searchParams.set('lang', lang); history.replaceState(null, '', url.pathname + url.search + url.hash); } catch (e) { /* file:// o. Ä. */ }
+    applyUI(); renderToc(); render();
+  }
+
+  // ---- Ereignisse ----
+  var timer;
+  var search = $('#aSearch');
+  search.addEventListener('input', function () { clearTimeout(timer); timer = setTimeout(render, 150); });
+  search.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') { e.preventDefault(); clearTimeout(timer); render(); if (currentHits.length) go(currentHits[0].id); }
+    else if (e.key === 'Escape' || e.key === 'Esc') { e.preventDefault(); clearTimeout(timer); search.value = ''; render(); }
+  });
+  $('#aScope').addEventListener('change', render);
+  $$('input[name=alang]').forEach(function (r) { r.addEventListener('change', function () { if (r.checked) setLang(r.value); }); });
+  // Interne Sprunglinks (Inhaltsverzeichnis, Trefferliste, Querverweise)
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="#"]');
+    if (!a || a.id === 'skipLink') return;
+    var id = a.getAttribute('href').slice(1);
+    if (id && go(id)) e.preventDefault();
+  });
+  window.addEventListener('hashchange', function () { var id = location.hash.slice(1); if (id) go(id, true); });
+
+  // Druck: alle Fragen aufklappen, danach wiederherstellen
+  var closed = [];
+  window.addEventListener('beforeprint', function () { var c = $$('details.faq:not([open])'); c.forEach(function (d) { d.open = true; }); closed = closed.concat(c); });
+  window.addEventListener('afterprint', function () { closed.forEach(function (d) { d.open = false; }); closed = []; });
+
+  setLang(LANG, true);
+  // Direktlink (about.html#q-issues): jetzt öffnen und nach dem Laden noch einmal anspringen,
+  // weil der Browser beim eigenen Sprung zur Textmarke den Fokus zurücksetzt
+  if (location.hash.length > 1) {
+    var startId = decodeURIComponent(location.hash.slice(1));
+    go(startId, true);
+    window.addEventListener('load', function () { setTimeout(function () { if (location.hash === '#' + startId) go(startId, true); }, 0); });
+  }
+
+  // Für Tests
+  window.EpochalypseAbout = { parse: parse, fold: fold, tokens: tokens, lang: function () { return LANG; } };
+})();
+</script>
+</body>
+</html>

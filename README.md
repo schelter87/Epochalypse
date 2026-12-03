@@ -29,13 +29,14 @@ Oben neben DE/EN gibt es den Ansicht-Umschalter **„Einzeln / Alles“**:
 - **Mini-Fenster:** Button „In neuem Fenster öffnen“ zeigt Uhrzeit und Live-Unix-Zähler in einem kleinen separaten Fenster.
 - **Zweisprachig:** Deutsch und Englisch, Umschalter oben rechts. Beim ersten Aufruf wird die Browsersprache verwendet, danach die gespeicherte Auswahl. Datums- und Zahlenformate passen sich der Sprache an.
 - **Responsive:** funktioniert auch auf dem Handy.
+- **Über-Seite (`about.html`):** Häufige Fragen, ausführliche Dokumentation, Datenschutz, Lizenzen und Versionen – durchsuchbar, in drei Fassungen (Deutsch, Einfache Sprache, Englisch). Erreichbar über den Link „ℹ️ Über“ unten in der App.
 
 ## Datenschutz
 
 - Verwendet werden **nur die Systemuhr und die Zeitzonen-Einstellung** des Geräts (über die Browser-Funktion `Intl`).
 - **Keine Standortdaten:** keine Geolocation, keine IP-Ermittlung.
 - **Keine Netzwerkdaten:** keine Anfragen ins Internet, keine externen Schriften oder Bibliotheken. Eine Content-Security-Policy in der Datei blockiert zusätzlich jede Netzwerkanfrage.
-- Im Browser (`localStorage`) gespeichert werden nur die gewählte Sprache, die Ansicht (Einzeln/Alles), der Sommerzeit-Modus sowie die Städte der Weltuhr und die Ziel-Zeitzonen des Rechners.
+- Im Browser (`localStorage`) gespeichert werden nur die gewählte Sprache, die Ansicht (Einzeln/Alles), der Sommerzeit-Modus, die Städte der Weltuhr, die Ziel-Zeitzonen des Rechners und die Sprachwahl der Über-Seite.
 - Der Link „Auf OpenStreetMap nachsehen“ ist ein normaler Link: Erst wenn du ihn anklickst, öffnet dein Browser openstreetmap.org in einem neuen Tab und übergibt dabei den Suchbegriff. Die Seite selbst stellt dafür keine Anfrage.
 - Städtenamen, Beispielorte und die Ortsdaten der Suche stehen fest in der Datei bzw. stammen aus den Zeitzonendaten des Browsers – es wird nichts nachgeladen.
 
@@ -81,13 +82,14 @@ Next to DE/EN at the top there is the view switch **“Single / All”**:
 - **Mini window:** the “Open in new window” button shows the time and the live Unix counter in a small separate window.
 - **Bilingual:** German and English, switch in the top right corner. On the first visit the browser language is used, afterwards the saved choice. Date and number formats follow the language.
 - **Responsive:** works on phones too.
+- **About page (`about.html`):** FAQ, detailed documentation, privacy, licences and versions – searchable, in three versions (German, Easy German, English). Reachable via the “ℹ️ About” link at the bottom of the app.
 
 ## Privacy
 
 - Only the device’s **system clock and time zone setting** are used (via the browser’s `Intl` API).
 - **No location data:** no geolocation, no IP lookup.
 - **No network data:** no requests to the internet, no external fonts or libraries. A Content Security Policy in the file additionally blocks every network request.
-- Only the selected language, the view (Single/All), the DST mode, the world clock cities and the calculator’s target time zones are stored in the browser (`localStorage`).
+- Only the selected language, the view (Single/All), the DST mode, the world clock cities, the calculator’s target time zones and the language chosen on the About page are stored in the browser (`localStorage`).
 - The “Look it up on OpenStreetMap” link is an ordinary link: only when you click it does your browser open openstreetmap.org in a new tab and pass on the search term. The page itself makes no request for this.
 - City names, example places and the place data for the search are built into the file or come from the browser’s time zone data – nothing is downloaded.
 
