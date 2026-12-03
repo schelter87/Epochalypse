@@ -1,0 +1,21 @@
+name: 🐞 Fehler melden / Report a bug
+description: Etwas funktioniert nicht wie erwartet. / Something does not work as expected.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Issues sind öffentlich sichtbar – bitte keine persönlichen Daten (keine Namen, Adressen, Telefonnummern und nicht deinen Wohnort).
+        Issues are publicly visible – please do not include personal data (no names, addresses, phone numbers or your home town).
+  - type: textarea
+    id: description
+    attributes:
+      label: Was ist passiert? / What happened?
+      description: Was hast du gemacht, was ist passiert, was hättest du erwartet? / What did you do, what happened, what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: technical
+    attributes:
+      label: Technische Infos / Technical info
+      description: Version (unten auf der Seite „Über“), Browser, Gerät. / Version (at the bottom of the “About” page), browser, device.

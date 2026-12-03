@@ -173,6 +173,9 @@ footer { color: var(--muted); font-size: .85rem; border-top: 1px dashed var(--bo
 .footer-data { margin: 4px 0 8px; font-size: .8rem; }
 .footer-data a { color: var(--muted); text-decoration: none; border-bottom: 1px dotted var(--border); }
 .footer-data a:hover, .footer-data a:focus-visible { color: var(--fg-soft); border-bottom-color: var(--fg-soft); }
+/* Feedback-Knopf in der Fußzeile: sieht aus wie die Links daneben */
+.footer-links button.fb-open { color: var(--muted); }
+.footer-links button.fb-open:hover, .footer-links button.fb-open:focus-visible { color: var(--fg-soft); border-bottom-color: var(--fg-soft); background: none; }
 
 /* ---------- Seitenmenü ---------- */
 .layout { display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 18px; align-items: start; }
@@ -290,6 +293,65 @@ table.out tr.src td { background: rgba(51,255,102,.06); }
   table.ms th:nth-child(3), table.ms td:nth-child(3) { display: none; }
   .row select, .row input[type=datetime-local] { flex: 1 1 100%; }
 }
+
+/* ---------- Feedback: Knopf und Dialog (gleicher Block in index.html und about.html) ---------- */
+button.fb-open { font: inherit; line-height: inherit; padding: 0; margin: 0; border: 0; border-bottom: 1px dotted var(--border); border-radius: 0; background: none; cursor: pointer; }
+html.fb-lock { overflow: hidden; scrollbar-gutter: stable; }
+dialog.fb {
+  padding: 0; border: 1px solid var(--fg); border-radius: 4px; background: var(--panel); color: var(--fg-soft);
+  box-shadow: 0 0 18px rgba(51,255,102,.18), 0 12px 40px rgba(0,0,0,.6); width: 560px; max-width: calc(100vw - 24px);
+  max-height: calc(100vh - 24px); max-height: calc(100dvh - 24px); overflow: hidden; overscroll-behavior: contain;
+  font-family: var(--mono); font-size: 15px; line-height: 1.45; text-align: left;
+}
+dialog.fb::backdrop { background: rgba(0,0,0,.72); }
+.fb-box { display: flex; flex-direction: column; max-height: calc(100vh - 26px); max-height: calc(100dvh - 26px); }
+.fb-head { display: flex; align-items: center; gap: 8px; padding: 6px 6px 6px 16px; border-bottom: 1px dashed var(--border); flex: none; }
+dialog.fb .fb-head h2 { flex: 1 1 auto; min-width: 0; margin: 0; font-size: 17px; line-height: 1.3; color: var(--fg); text-shadow: var(--glow); border-radius: 3px; }
+dialog.fb .fb-head h2::before { content: none; }
+dialog.fb .fb-head h2:focus { outline: none; }
+dialog.fb .fb-head h2:focus-visible { outline: 2px solid var(--fg); outline-offset: 2px; }
+.fb-gt { color: var(--dim); text-shadow: none; }
+dialog.fb .fb-head button.fb-x { order: 2; flex: none; min-width: 44px; min-height: 44px; padding: 0 10px; border: 0; border-radius: 3px; background: transparent; color: var(--muted); font: inherit; font-size: 26px; line-height: 1; cursor: pointer; }
+dialog.fb .fb-head button.fb-x:hover { background: rgba(51,255,102,.1); color: var(--fg); }
+.fb-body { padding: 12px 16px 4px; overflow-y: auto; overscroll-behavior: contain; min-height: 0; }
+.fb-f { margin: 0 0 12px; }
+dialog.fb .fb-lb { display: block; margin: 0 0 4px; font-size: 14px; font-weight: bold; color: var(--fg); }
+.fb-hint { margin: 0 0 6px; font-size: 13px; color: var(--muted); }
+dialog.fb .fb-body select, dialog.fb .fb-body input.fb-in, dialog.fb .fb-body textarea {
+  display: block; width: 100%; max-width: 100%; height: auto; margin: 0; box-sizing: border-box;
+  font: inherit; font-size: 16px; line-height: 1.4; /* mind. 16 px: kein Hineinzoomen auf dem iPhone */
+  padding: 8px 10px; border: 1px solid var(--border); border-radius: 3px; background: #020402; color: var(--fg);
+}
+dialog.fb .fb-body textarea { resize: vertical; min-height: 7.5em; }
+dialog.fb .fb-body select:focus, dialog.fb .fb-body input.fb-in:focus, dialog.fb .fb-body textarea:focus { border-color: var(--fg); outline: 2px solid var(--fg); outline-offset: 1px; box-shadow: var(--glow); }
+dialog.fb .fb-body [aria-invalid="true"] { border-color: var(--warn); }
+dialog.fb label.fb-chk { display: flex; align-items: flex-start; gap: 8px; margin: 0; font-size: 15px; font-weight: bold; color: var(--fg); cursor: pointer; }
+dialog.fb .fb-chk input { width: 20px; height: 20px; flex: none; margin: 1px 0 0; padding: 0; accent-color: var(--fg); }
+.fb-chk + .fb-hint { margin: 4px 0 0 28px; }
+.fb-note { margin: 0 0 12px; padding: 8px 12px; border-left: 3px solid var(--warn); background: rgba(255,210,63,.06); font-size: 14px; color: var(--fg-soft); }
+.fb-pre { margin: 0; padding: 8px 10px; max-height: 12em; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; font-family: var(--mono); font-size: 13px; line-height: 1.4; background: #020402; color: var(--fg-soft); border: 1px solid var(--border); border-radius: 3px; }
+.fb-long { margin: 6px 0 0; font-size: 13px; color: var(--warn); }
+.fb-act { display: flex; flex-wrap: wrap; gap: 8px; padding: 10px 16px 2px; border-top: 1px dashed var(--border); flex: none; }
+dialog.fb .fb-act button { flex: 1 1 180px; min-height: 44px; margin: 0; padding: 8px 14px; border: 1px solid var(--fg); border-radius: 3px; font: inherit; font-size: 15px; font-weight: bold; line-height: 1.3; cursor: pointer; }
+dialog.fb .fb-act button.fb-gh { background: var(--fg); color: var(--bg); }
+dialog.fb .fb-act button.fb-gh:hover { background: var(--fg-soft); border-color: var(--fg-soft); }
+dialog.fb .fb-act button.fb-cp { background: transparent; color: var(--fg); }
+dialog.fb .fb-act button.fb-cp:hover { background: rgba(51,255,102,.1); }
+dialog.fb button:focus-visible, .fb-pre:focus-visible, .fb-chk input:focus-visible { outline: 2px solid var(--fg); outline-offset: 2px; }
+.fb-status { margin: 0; padding: 2px 16px 10px; min-height: 1.6em; font-size: 14px; font-weight: bold; color: var(--fg); flex: none; }
+.fb-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@media (max-width: 600px) {
+  dialog.fb {
+    width: 100%; max-width: 100%; margin: auto 0 0; border-radius: 6px 6px 0 0; border-bottom: none;
+    max-height: calc(100vh - 12px); max-height: calc(100dvh - 12px);
+    padding-bottom: env(safe-area-inset-bottom); padding-left: env(safe-area-inset-left); padding-right: env(safe-area-inset-right);
+  }
+  .fb-box { max-height: calc(100vh - 14px); max-height: calc(100dvh - 14px); }
+  .fb-body { padding: 10px 12px 2px; }
+  .fb-act { padding: 8px 12px 2px; }
+  .fb-status { padding: 2px 12px 8px; }
+}
+@media print { dialog.fb, button.fb-open { display: none !important; } }
 </style>
 </head>
 <body>
@@ -506,6 +568,7 @@ table.out tr.src td { background: rgba(51,255,102,.06); }
   <p class="footer-data" data-i18n-html="footer.data"></p>
   <p class="footer-links">
     <a href="about.html" id="aboutLink" data-i18n="footer.about"></a>
+    <button type="button" class="fb-open" id="fbOpen" aria-haspopup="dialog" data-i18n-html="fb.open"></button>
     <a href="https://github.com/schelter87/Epochalypse" target="_blank" rel="noopener" data-i18n="footer.source"></a>
     <a href="https://github.com/schelter87/Epochalypse/blob/main/LICENSE" target="_blank" rel="noopener" data-i18n="footer.license"></a>
   </p>
@@ -713,6 +776,30 @@ const I18N = {
     'footer.about': 'ℹ️ Über',
     'footer.source': 'Quellcode auf GitHub',
     'footer.license': 'MIT-Lizenz · © 2026 schelter87',
+    'fb.open': '<span aria-hidden="true">💬 </span>Feedback',
+    // Feedback-Dialog (Aufbau siehe fbSetup). Technische Infos: nur diese fünf Angaben, nie gespeicherte Daten.
+    fb: {
+      html: 'de', head: 'Feedback geben', close: 'Schließen',
+      note: 'Zum Absenden brauchst du ein kostenloses GitHub-Konto. Issues sind öffentlich sichtbar – schreib keine persönlichen Daten hinein (keine Namen, Adressen, Telefonnummern und nicht deinen Wohnort). Es wird nichts automatisch gesendet.',
+      type: 'Art', types: { bug: '🐞 Fehler', idea: '💡 Idee', a11y: '♿ Barrierefreiheit', question: '❓ Frage', praise: '🎉 Lob' },
+      title: 'Titel', titleHint: 'Kurz, worum es geht.',
+      text: 'Beschreibung', hints: {
+        bug: 'Was hast du gemacht, was ist passiert, was hättest du erwartet?',
+        idea: 'Was soll Epochalypse können? Wofür brauchst du es?',
+        a11y: 'Was ist schwierig? Wo genau? Welches Hilfsmittel (Screenreader, Tastatur, Zoom, Kontrast …)?',
+        question: 'Was möchtest du wissen?', praise: 'Was gefällt dir?' },
+      sys: 'Technische Infos anhängen',
+      sysHint: 'Nur: Version, Seite, Sprache, Browser/Gerät und Fenstergröße. Nie deine Weltuhr-Orte, die Zeitzonen im Rechner, deine Zeitzone, Eingaben im Umrechner oder die Sommer-/Winterzeit-Einstellung.',
+      preview: 'Vorschau', gh: 'Auf GitHub öffnen', newTab: '(öffnet in neuem Tab)', copy: 'Text kopieren', copied: '✓ Kopiert',
+      copiedMsg: 'Text in die Zwischenablage kopiert.',
+      copyFail: 'Kopieren hat nicht geklappt. Der Text in der Vorschau ist markiert – bitte mit Strg+C (Mac: ⌘+C) kopieren.',
+      needTitle: 'Bitte einen kurzen Titel eingeben.', opened: 'GitHub wurde in einem neuen Tab geöffnet.',
+      long: 'Der Text ist für die GitHub-Adresse zu lang. Auf GitHub wird die Beschreibung gekürzt – den vollständigen Text bekommst du über „Text kopieren“.',
+      openedCut: 'GitHub wurde in einem neuen Tab geöffnet. Die Beschreibung wurde gekürzt; den vollständigen Text bekommst du über „Text kopieren“.',
+      cut: '… [gekürzt – vollständiger Text über „Text kopieren“]',
+      art: 'Art', noText: '(keine Beschreibung)', tech: 'Technische Infos',
+      ver: 'Version', page: 'Seite', lang: 'Sprache', ua: 'Browser/Gerät', win: 'Fenster'
+    },
     'footer.data': 'Ortsdaten der Weltuhr-Suche: <a href="https://www.geonames.org/" target="_blank" rel="noopener">GeoNames</a>, Lizenz <a href="https://creativecommons.org/licenses/by/4.0/deed.de" target="_blank" rel="noopener">CC BY 4.0</a> – gekürzt und aufbereitet (nicht unter der MIT-Lizenz).'
   },
   en: {
@@ -905,6 +992,30 @@ const I18N = {
     'footer.about': 'ℹ️ About',
     'footer.source': 'Source code on GitHub',
     'footer.license': 'MIT License · © 2026 schelter87',
+    'fb.open': '<span aria-hidden="true">💬 </span>Feedback',
+    // Feedback dialog (see fbSetup). Technical info: only these five items, never stored data.
+    fb: {
+      html: 'en', head: 'Send feedback', close: 'Close',
+      note: 'You need a free GitHub account to submit. Issues are publicly visible – do not include personal data (no names, addresses, phone numbers or your home town). Nothing is sent automatically.',
+      type: 'Type', types: { bug: '🐞 Bug', idea: '💡 Idea', a11y: '♿ Accessibility', question: '❓ Question', praise: '🎉 Praise' },
+      title: 'Title', titleHint: 'In a few words, what is it about?',
+      text: 'Description', hints: {
+        bug: 'What did you do, what happened, what did you expect?',
+        idea: 'What should Epochalypse be able to do? What do you need it for?',
+        a11y: 'What is difficult? Where exactly? Which assistive technology (screen reader, keyboard, zoom, contrast …)?',
+        question: 'What would you like to know?', praise: 'What do you like?' },
+      sys: 'Attach technical info',
+      sysHint: 'Only: version, page, language, browser/device and window size. Never your world clock places, the calculator time zones, your time zone, converter inputs or the daylight saving setting.',
+      preview: 'Preview', gh: 'Open on GitHub', newTab: '(opens in a new tab)', copy: 'Copy text', copied: '✓ Copied',
+      copiedMsg: 'Text copied to the clipboard.',
+      copyFail: 'Copying did not work. The text in the preview is selected – please press Ctrl+C (Mac: ⌘+C).',
+      needTitle: 'Please enter a short title.', opened: 'GitHub was opened in a new tab.',
+      long: 'The text is too long for the GitHub link. On GitHub the description will be shortened – use “Copy text” to get the full text.',
+      openedCut: 'GitHub was opened in a new tab. The description was shortened; use “Copy text” to get the full text.',
+      cut: '… [shortened – full text via “Copy text”]',
+      art: 'Type', noText: '(no description)', tech: 'Technical info',
+      ver: 'Version', page: 'Page', lang: 'Language', ua: 'Browser/device', win: 'Window'
+    },
     'footer.data': 'Place data for the world clock search: <a href="https://www.geonames.org/" target="_blank" rel="noopener">GeoNames</a>, licensed under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> – shortened and processed (not covered by the MIT License).'
   }
 };
@@ -2425,8 +2536,197 @@ $('zcOut').addEventListener('click', e => {
   (next || $('zcAdd')).focus();
 });
 
+/* =====================================================================
+   Feedback-Dialog (gleicher Kern fbSetup in index.html und about.html)
+   Sendet nichts von selbst: „Auf GitHub öffnen“ öffnet erst auf Klick in einem neuen Tab das Issue-Formular
+   mit vorausgefüllten Feldern (window.open ist ein Seitenaufruf, keine Anfrage dieser Seite – die CSP bleibt
+   unverändert). „Text kopieren“ legt den Text in die Zwischenablage. Technische Infos nur mit Häkchen und nur
+   diese fünf: Version, Seite, Sprache, Browser/Gerät (User-Agent), Fenstergröße. Nie gespeicherte Daten oder
+   Eingaben: keine Weltuhr-Orte, keine Rechner-Zeitzonen, nicht die eigene Zeitzone, nichts aus dem Umrechner,
+   kein Sommer-/Winterzeit-Modus.
+   ===================================================================== */
+function fbSetup(cfg) {
+  var btn = document.getElementById('fbOpen');
+  if (!btn) return null;
+  if (typeof HTMLDialogElement !== 'function') { btn.hidden = true; return null; }
+
+  var NEW_ISSUE = 'https://github.com/schelter87/Epochalypse/issues/new';
+  var MAX_URL = 7000, MAX_TITLE = 256;
+  var TYPES = ['bug', 'idea', 'a11y', 'question', 'praise'];
+  var st = { type: 'bug', title: '', text: '', sys: false };
+  var dlg = null, el = {}, S = null, builtLang = null, downOutside = false, copyTimer = null, msgTimer = null;
+
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  // In Zeichen zerlegen, ohne Emoji oder Umlaut-Kombinationen zu zerschneiden
+  function chars(s) {
+    if (window.Intl && Intl.Segmenter) {
+      var out = [], it = new Intl.Segmenter().segment(s)[Symbol.iterator](), r;
+      while (!(r = it.next()).done) out.push(r.value.segment);
+      return out;
+    }
+    return Array.from(s);
+  }
+
+  function build() {
+    var L = cfg.lang();
+    if (dlg && builtLang === L) return;
+    if (dlg) dlg.parentNode.removeChild(dlg);
+    builtLang = L; S = cfg.strings();
+    dlg = document.createElement('dialog');
+    dlg.className = 'fb';
+    dlg.lang = S.html;
+    dlg.setAttribute('aria-labelledby', 'fbHead');
+    dlg.setAttribute('aria-describedby', 'fbNote');
+    dlg.innerHTML =
+      '<div class="fb-box">' +
+        // × steht im HTML vor der Überschrift (per CSS rechts): Tab von der Überschrift führt direkt zu „Art“
+        '<div class="fb-head"><button type="button" class="fb-x" id="fbX" aria-label="' + esc(S.close) + '" title="' + esc(S.close) + '"><span aria-hidden="true">×</span></button>' +
+          '<h2 id="fbHead" tabindex="-1"><span class="fb-gt" aria-hidden="true">&gt; </span>' + esc(S.head) + '</h2></div>' +
+        '<div class="fb-body">' +
+          '<p class="fb-note" id="fbNote">' + esc(S.note) + '</p>' +
+          '<div class="fb-f"><label class="fb-lb" for="fbType">' + esc(S.type) + '</label><select id="fbType">' +
+            TYPES.map(function (k) { return '<option value="' + k + '">' + esc(S.types[k]) + '</option>'; }).join('') + '</select></div>' +
+          '<div class="fb-f"><label class="fb-lb" for="fbTitle">' + esc(S.title) + '</label><p class="fb-hint" id="fbTitleHint">' + esc(S.titleHint) + '</p>' +
+            '<input type="text" class="fb-in" id="fbTitle" maxlength="' + MAX_TITLE + '" autocomplete="off" aria-describedby="fbTitleHint"></div>' +
+          '<div class="fb-f"><label class="fb-lb" for="fbText">' + esc(S.text) + '</label><p class="fb-hint" id="fbTextHint"></p>' +
+            '<textarea id="fbText" rows="6" aria-describedby="fbTextHint"></textarea></div>' +
+          '<div class="fb-f"><label class="fb-chk"><input type="checkbox" id="fbSys" aria-describedby="fbSysHint"><span>' + esc(S.sys) + '</span></label>' +
+            '<p class="fb-hint" id="fbSysHint">' + esc(S.sysHint) + '</p></div>' +
+          '<div class="fb-f"><p class="fb-lb" id="fbPreHead">' + esc(S.preview) + '</p>' +
+            '<pre class="fb-pre" id="fbPre" tabindex="0" role="region" aria-labelledby="fbPreHead"></pre>' +
+            '<p class="fb-long" id="fbLong" hidden>' + esc(S.long) + '</p></div>' +
+        '</div>' +
+        '<div class="fb-act">' +
+          '<button type="button" class="fb-gh" id="fbGh">' + esc(S.gh) + '<span aria-hidden="true"> ↗</span><span class="fb-sr"> ' + esc(S.newTab) + '</span></button>' +
+          '<button type="button" class="fb-cp" id="fbCp">' + esc(S.copy) + '</button>' +
+        '</div>' +
+        '<p class="fb-status" id="fbStatus" role="status" aria-live="polite" aria-atomic="true"></p>' +
+      '</div>';
+    document.body.appendChild(dlg);
+    ['Head', 'Type', 'Title', 'Text', 'Sys', 'Pre', 'Long', 'Gh', 'Cp', 'Status', 'TextHint', 'X'].forEach(function (k) { el[k] = dlg.querySelector('#fb' + k); });
+    el.Type.value = st.type; el.Title.value = st.title; el.Text.value = st.text; el.Sys.checked = st.sys;
+
+    el.Type.addEventListener('change', function () { st.type = el.Type.value; update(); });
+    el.Title.addEventListener('input', function () { st.title = el.Title.value; el.Title.removeAttribute('aria-invalid'); update(); });
+    el.Text.addEventListener('input', function () { st.text = el.Text.value; update(); });
+    el.Sys.addEventListener('change', function () { st.sys = el.Sys.checked; update(); });
+    el.X.addEventListener('click', function () { dlg.close(); });
+    el.Gh.addEventListener('click', openGitHub);
+    el.Cp.addEventListener('click', copy);
+    // Tipp auf den abgedunkelten Hintergrund schließt (nur wenn Drücken und Loslassen dort waren)
+    dlg.addEventListener('pointerdown', function (e) { downOutside = e.target === dlg; });
+    dlg.addEventListener('click', function (e) { if (e.target === dlg && downOutside) dlg.close(); downOutside = false; });
+    dlg.addEventListener('close', function () {
+      document.documentElement.classList.remove('fb-lock');
+      if (document.contains(btn)) btn.focus();
+    });
+  }
+
+  // ---- Texte ----
+  function techLines() {
+    return [
+      '- ' + S.ver + ': ' + cfg.version,
+      '- ' + S.page + ': ' + cfg.page,
+      '- ' + S.lang + ': ' + builtLang,
+      '- ' + S.ua + ': ' + navigator.userAgent,
+      '- ' + S.win + ': ' + window.innerWidth + ' × ' + window.innerHeight
+    ].join('\n');
+  }
+  function fullText() {
+    var txt = st.text.trim();
+    var out = st.title.trim() + '\n\n' + S.art + ': ' + S.types[st.type] + '\n\n' + (txt || S.noText) + '\n';
+    if (st.sys) out += '\n---\n' + S.tech + ':\n' + techLines() + '\n';
+    return out;
+  }
+  // GitHub-Adresse: template=<art>.yml, title, description, technical (Feld-ids der Vorlagen).
+  // Bei Lob gibt es kein Feld „technical“, dort hängen die Infos an der Beschreibung.
+  // Ist die Adresse länger als MAX_URL Zeichen, wird nur die Beschreibung gekürzt (gemessen an der kodierten Länge).
+  function gitHubUrl() {
+    var txt = st.text.trim();
+    var title = chars(st.title.trim()).slice(0, MAX_TITLE).join('');
+    var tech = st.sys ? techLines() : '', inDesc = st.type === 'praise';
+    function url(d) {
+      var q = new URLSearchParams();
+      q.set('template', st.type + '.yml');
+      q.set('title', title);
+      q.set('description', inDesc && tech ? (d ? d + '\n\n' : '') + S.tech + ':\n' + tech : d);
+      if (tech && !inDesc) q.set('technical', tech);
+      return NEW_ISSUE + '?' + q.toString();
+    }
+    var u = url(txt);
+    if (u.length <= MAX_URL) return { url: u, cut: false };
+    var c = chars(txt), lo = 0, hi = c.length, mid;
+    while (lo < hi) { mid = (lo + hi + 1) >> 1; if (url(c.slice(0, mid).join('') + S.cut).length <= MAX_URL) lo = mid; else hi = mid - 1; }
+    return { url: url(c.slice(0, lo).join('').replace(/\s+$/, '') + S.cut), cut: true };
+  }
+
+  function update() {
+    el.TextHint.textContent = S.hints[st.type];
+    el.Pre.textContent = fullText();
+    el.Long.hidden = !gitHubUrl().cut;
+  }
+  function say(msg) {
+    clearTimeout(msgTimer);
+    el.Status.textContent = '';
+    if (msg) msgTimer = setTimeout(function () { el.Status.textContent = msg; }, 60); // leeren und neu setzen: wird jedes Mal angesagt
+  }
+
+  // ---- Die zwei Wege ----
+  function openGitHub() {
+    if (!st.title.trim()) { el.Title.setAttribute('aria-invalid', 'true'); el.Title.focus(); say(S.needTitle); return; }
+    var r = gitHubUrl();
+    window.open(r.url, '_blank', 'noopener,noreferrer');
+    say(r.cut ? S.openedCut : S.opened);
+  }
+  function copy() {
+    var txt = fullText();
+    function done(ok) {
+      if (ok) {
+        el.Cp.textContent = S.copied;
+        clearTimeout(copyTimer);
+        copyTimer = setTimeout(function () { el.Cp.textContent = S.copy; }, 2500);
+        say(S.copiedMsg);
+      } else {
+        var range = document.createRange(), sel = window.getSelection();
+        range.selectNodeContents(el.Pre); sel.removeAllRanges(); sel.addRange(range);
+        el.Pre.focus();
+        say(S.copyFail);
+      }
+    }
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(txt).then(function () { done(true); }, function () { done(fallback(txt)); });
+    else done(fallback(txt));
+  }
+  // Ersatz für file:// und ältere Browser: verstecktes Textfeld markieren und kopieren
+  function fallback(txt) {
+    var ta = document.createElement('textarea'), ok = false;
+    ta.value = txt; ta.setAttribute('readonly', ''); ta.setAttribute('aria-hidden', 'true'); ta.tabIndex = -1;
+    ta.style.cssText = 'position:fixed;top:0;left:0;width:1px;height:1px;opacity:0;font-size:16px;';
+    dlg.appendChild(ta); ta.select();
+    try { ok = document.execCommand('copy'); } catch (e) { /* nicht unterstützt */ }
+    dlg.removeChild(ta); el.Cp.focus();
+    return ok;
+  }
+
+  // ---- Öffnen ----
+  btn.addEventListener('click', function () {
+    build();
+    clearTimeout(copyTimer); el.Cp.textContent = S.copy;
+    say('');
+    update();
+    document.documentElement.classList.add('fb-lock');
+    dlg.showModal();
+    // Fokus auf die Überschrift, nicht auf ein Feld: sonst klappt am iPhone sofort die Auswahlliste oder die Tastatur auf
+    el.Head.focus();
+  });
+  return { text: fullText, url: function () { return gitHubUrl(); } };
+}
+// Versionsnummer für die technischen Infos im Feedback – bei einer neuen Version auch about.html anpassen
+const APP_VERSION = '4';
+const fb = fbSetup({ lang: () => state.lang, strings: () => t('fb'), page: 'Epochalypse (index.html)', version: APP_VERSION });
+
 // Für Tests und Neugierige
 window.Epochalypse = {
+  fb,
   tzOffsetMin, findTransitions, dstInfo, effectiveOffset, formatOffset, toHex, toBin, swatchBeat,
   parseInput, milestoneList, popupHTML, state, I18N,
   zonedToUtc, phaseOf, cityName, allZones, canonZone, CITY, POOL,

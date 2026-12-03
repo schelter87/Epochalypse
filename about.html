@@ -171,6 +171,67 @@ footer a:hover, footer a:focus-visible { color: var(--fg-soft); border-bottom-co
   mark { background: none; color: inherit; }
   footer { border-top-color: #999; }
 }
+/* Feedback-Knopf oben neben „Zurück“: sieht aus wie der Link daneben */
+.top-nav button.fb-open { color: var(--fg); }
+.top-nav button.fb-open:hover { border-bottom-color: var(--fg); }
+/* ---------- Feedback: Knopf und Dialog (gleicher Block in index.html und about.html) ---------- */
+button.fb-open { font: inherit; line-height: inherit; padding: 0; margin: 0; border: 0; border-bottom: 1px dotted var(--border); border-radius: 0; background: none; cursor: pointer; }
+html.fb-lock { overflow: hidden; scrollbar-gutter: stable; }
+dialog.fb {
+  padding: 0; border: 1px solid var(--fg); border-radius: 4px; background: var(--panel); color: var(--fg-soft);
+  box-shadow: 0 0 18px rgba(51,255,102,.18), 0 12px 40px rgba(0,0,0,.6); width: 560px; max-width: calc(100vw - 24px);
+  max-height: calc(100vh - 24px); max-height: calc(100dvh - 24px); overflow: hidden; overscroll-behavior: contain;
+  font-family: var(--mono); font-size: 15px; line-height: 1.45; text-align: left;
+}
+dialog.fb::backdrop { background: rgba(0,0,0,.72); }
+.fb-box { display: flex; flex-direction: column; max-height: calc(100vh - 26px); max-height: calc(100dvh - 26px); }
+.fb-head { display: flex; align-items: center; gap: 8px; padding: 6px 6px 6px 16px; border-bottom: 1px dashed var(--border); flex: none; }
+dialog.fb .fb-head h2 { flex: 1 1 auto; min-width: 0; margin: 0; font-size: 17px; line-height: 1.3; color: var(--fg); text-shadow: var(--glow); border-radius: 3px; }
+dialog.fb .fb-head h2::before { content: none; }
+dialog.fb .fb-head h2:focus { outline: none; }
+dialog.fb .fb-head h2:focus-visible { outline: 2px solid var(--fg); outline-offset: 2px; }
+.fb-gt { color: var(--dim); text-shadow: none; }
+dialog.fb .fb-head button.fb-x { order: 2; flex: none; min-width: 44px; min-height: 44px; padding: 0 10px; border: 0; border-radius: 3px; background: transparent; color: var(--muted); font: inherit; font-size: 26px; line-height: 1; cursor: pointer; }
+dialog.fb .fb-head button.fb-x:hover { background: rgba(51,255,102,.1); color: var(--fg); }
+.fb-body { padding: 12px 16px 4px; overflow-y: auto; overscroll-behavior: contain; min-height: 0; }
+.fb-f { margin: 0 0 12px; }
+dialog.fb .fb-lb { display: block; margin: 0 0 4px; font-size: 14px; font-weight: bold; color: var(--fg); }
+.fb-hint { margin: 0 0 6px; font-size: 13px; color: var(--muted); }
+dialog.fb .fb-body select, dialog.fb .fb-body input.fb-in, dialog.fb .fb-body textarea {
+  display: block; width: 100%; max-width: 100%; height: auto; margin: 0; box-sizing: border-box;
+  font: inherit; font-size: 16px; line-height: 1.4; /* mind. 16 px: kein Hineinzoomen auf dem iPhone */
+  padding: 8px 10px; border: 1px solid var(--border); border-radius: 3px; background: #020402; color: var(--fg);
+}
+dialog.fb .fb-body textarea { resize: vertical; min-height: 7.5em; }
+dialog.fb .fb-body select:focus, dialog.fb .fb-body input.fb-in:focus, dialog.fb .fb-body textarea:focus { border-color: var(--fg); outline: 2px solid var(--fg); outline-offset: 1px; box-shadow: var(--glow); }
+dialog.fb .fb-body [aria-invalid="true"] { border-color: var(--warn); }
+dialog.fb label.fb-chk { display: flex; align-items: flex-start; gap: 8px; margin: 0; font-size: 15px; font-weight: bold; color: var(--fg); cursor: pointer; }
+dialog.fb .fb-chk input { width: 20px; height: 20px; flex: none; margin: 1px 0 0; padding: 0; accent-color: var(--fg); }
+.fb-chk + .fb-hint { margin: 4px 0 0 28px; }
+.fb-note { margin: 0 0 12px; padding: 8px 12px; border-left: 3px solid var(--warn); background: rgba(255,210,63,.06); font-size: 14px; color: var(--fg-soft); }
+.fb-pre { margin: 0; padding: 8px 10px; max-height: 12em; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; font-family: var(--mono); font-size: 13px; line-height: 1.4; background: #020402; color: var(--fg-soft); border: 1px solid var(--border); border-radius: 3px; }
+.fb-long { margin: 6px 0 0; font-size: 13px; color: var(--warn); }
+.fb-act { display: flex; flex-wrap: wrap; gap: 8px; padding: 10px 16px 2px; border-top: 1px dashed var(--border); flex: none; }
+dialog.fb .fb-act button { flex: 1 1 180px; min-height: 44px; margin: 0; padding: 8px 14px; border: 1px solid var(--fg); border-radius: 3px; font: inherit; font-size: 15px; font-weight: bold; line-height: 1.3; cursor: pointer; }
+dialog.fb .fb-act button.fb-gh { background: var(--fg); color: var(--bg); }
+dialog.fb .fb-act button.fb-gh:hover { background: var(--fg-soft); border-color: var(--fg-soft); }
+dialog.fb .fb-act button.fb-cp { background: transparent; color: var(--fg); }
+dialog.fb .fb-act button.fb-cp:hover { background: rgba(51,255,102,.1); }
+dialog.fb button:focus-visible, .fb-pre:focus-visible, .fb-chk input:focus-visible { outline: 2px solid var(--fg); outline-offset: 2px; }
+.fb-status { margin: 0; padding: 2px 16px 10px; min-height: 1.6em; font-size: 14px; font-weight: bold; color: var(--fg); flex: none; }
+.fb-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@media (max-width: 600px) {
+  dialog.fb {
+    width: 100%; max-width: 100%; margin: auto 0 0; border-radius: 6px 6px 0 0; border-bottom: none;
+    max-height: calc(100vh - 12px); max-height: calc(100dvh - 12px);
+    padding-bottom: env(safe-area-inset-bottom); padding-left: env(safe-area-inset-left); padding-right: env(safe-area-inset-right);
+  }
+  .fb-box { max-height: calc(100vh - 14px); max-height: calc(100dvh - 14px); }
+  .fb-body { padding: 10px 12px 2px; }
+  .fb-act { padding: 8px 12px 2px; }
+  .fb-status { padding: 2px 12px 8px; }
+}
+@media print { dialog.fb, button.fb-open { display: none !important; } }
 </style>
 </head>
 <body>
@@ -188,6 +249,7 @@ footer a:hover, footer a:focus-visible { color: var(--fg-soft); border-bottom-co
     </div>
     <nav class="top-nav" id="topNav" aria-label="Navigation">
       <a href="index.html" id="lnkBack">← Zurück zu Epochalypse</a>
+      <button type="button" class="fb-open" id="fbOpen" aria-haspopup="dialog"><span aria-hidden="true">💬 </span>Feedback</button>
     </nav>
   </div>
 
@@ -229,7 +291,7 @@ footer a:hover, footer a:focus-visible { color: var(--fg-soft); border-bottom-co
     <p class="footer-links">
       <a href="https://github.com/schelter87/Epochalypse" target="_blank" rel="noopener noreferrer" id="lnkSource">Quellcode auf GitHub</a>
       <a href="https://github.com/schelter87/Epochalypse/blob/main/LICENSE" target="_blank" rel="noopener noreferrer"><span id="licTxt">MIT-Lizenz</span> · © 2026 schelter87</a>
-      <span id="verTxt">Version 3</span>
+      <span id="verTxt">Version 4</span>
     </p>
   </footer>
 </div>
@@ -266,7 +328,7 @@ Ja. Alles läuft auf deinem Gerät, auch die Ortssuche – die Ortsdaten stecken
 Aus der Zeitzonen-Einstellung deines Geräts. Der Browser liefert sie über seine Funktion `Intl` als Namen wie `Europe/Berlin`. Es gibt keine Standortabfrage (Geolocation) und keine Ermittlung über die IP-Adresse. Aus dem Namen der Zeitzone berechnet Epochalypse UTC-Abstand, Sommerzeit und die nächsten Zeitumstellungen.
 
 ### Werden meine Eingaben irgendwohin gesendet? {#q-send}
-Nein. Epochalypse hat keinen Server und stellt keine Anfragen ins Internet: keine Cookies, kein Tracking, keine Statistik, keine externen Schriften oder Bibliotheken. Eine Content-Security-Policy in der Datei blockiert zusätzlich jede Netzwerkanfrage. Nur beim Laden der Online-Version verarbeitet GitHub technische Zugriffsdaten – siehe [Webseite bei GitHub Pages](#p-github).
+Nein. Epochalypse hat keinen Server und stellt keine Anfragen ins Internet: keine Cookies, kein Tracking, keine Statistik, keine externen Schriften oder Bibliotheken. Eine Content-Security-Policy in der Datei blockiert zusätzlich jede Netzwerkanfrage. Nur beim Laden der Online-Version verarbeitet GitHub technische Zugriffsdaten – siehe [Webseite bei GitHub Pages](#p-github). Auch über **💬 Feedback** wird nichts automatisch gesendet: GitHub öffnet sich erst, wenn du „Auf GitHub öffnen“ anklickst, und abgeschickt wird erst, wenn du es dort selbst tust.
 
 ### Was wird gespeichert, und wie lösche ich es? {#q-storage}
 Nur wenige Einstellungen, im lokalen Speicher (localStorage) deines Browsers auf diesem Gerät: Sprache, Ansicht, Sommerzeit-Modus, die Städte der Weltuhr, die Ziel-Zeitzonen des Rechners und die Sprachwahl dieser Seite. Die vollständige Liste steht unter [Was gespeichert wird](#p-storage), die Schritte zum Löschen unter [Daten löschen](#p-delete).
@@ -304,7 +366,9 @@ Zeitzonen sind politische Entscheidungen, keine reinen Rechenstreifen. Indien un
 Ja, ausdrücklich. Der Code steht unter der MIT-Lizenz: Du darfst ihn frei nutzen, ändern und weitergeben, auch gewerblich, solange Urheberrechtsvermerk und Lizenztext erhalten bleiben. Für die Ortsdaten gilt CC BY 4.0 mit Quellenangabe GeoNames. Mehr unter [Weiterentwickeln](#fork).
 
 ### Wie melde ich einen Fehler oder mache einen Vorschlag? {#q-issues}
-Über die [Issues auf GitHub](https://github.com/schelter87/Epochalypse/issues). Dafür ist ein (kostenloses) GitHub-Konto nötig. Issues sind öffentlich sichtbar – schreibe deshalb keine persönlichen Daten hinein, also keine Namen, Adressen oder Telefonnummern. Hilfreich sind: Was hast du gemacht, was hast du erwartet, was ist passiert, welcher Browser bzw. welches Gerät, welche Zeitzone, und die Version (steht unten auf dieser Seite).
+Am einfachsten über den Knopf **💬 Feedback** – in Epochalypse unten neben „ℹ️ Über“, auf dieser Seite oben neben „← Zurück zu Epochalypse“. Dort wählst du die Art (Fehler, Idee, Barrierefreiheit, Frage oder Lob), gibst Titel und Beschreibung ein und öffnest mit „Auf GitHub öffnen“ das passende Formular auf GitHub – oder kopierst den Text mit „Text kopieren“. Mehr dazu unter [Feedback geben](#d-feedback).
+
+Du kannst auch direkt über die [Issues auf GitHub](https://github.com/schelter87/Epochalypse/issues) schreiben. In beiden Fällen ist ein (kostenloses) GitHub-Konto nötig. Issues sind öffentlich sichtbar – schreibe deshalb keine persönlichen Daten hinein, also keine Namen, Adressen, Telefonnummern und nicht deinen Wohnort. Hilfreich sind: Was hast du gemacht, was hast du erwartet, was ist passiert, welcher Browser bzw. welches Gerät, welche Zeitzone, und die Version (steht unten auf dieser Seite). Das Häkchen „Technische Infos anhängen“ im Feedback-Fenster fügt Version, Browser und Gerät auf Wunsch selbst hinzu – die Zeitzone nicht, die schreibst du nur hinein, wenn du willst.
 
 # Dokumentation {#doc}
 ## Starten {#d-start}
@@ -409,8 +473,22 @@ Alle Knöpfe, Felder und Links sind mit [[Tab]] erreichbar und haben einen deutl
 | Zeitstrahl | [[←]] [[→]] | seitlich verschieben (wenn er den Fokus hat) |
 | Diese Seite, Suche | [[Enter]] | zum ersten Treffer springen |
 | Diese Seite, Suche | [[Esc]] | Suche leeren |
+| Feedback-Fenster | [[Tab]] | zwischen den Feldern wechseln |
+| Feedback-Fenster | [[Esc]] | Fenster schließen; der Fokus steht wieder auf „💬 Feedback“ |
 
 Auf dieser Seite springt der erste [[Tab]] zu „Zum Inhalt springen“. Die Fragen der FAQ öffnen und schließen sich mit [[Enter]] oder [[Leertaste]].
+
+## Feedback geben {#d-feedback}
+Der Knopf **💬 Feedback** steht in Epochalypse unten in der Fußzeile neben „ℹ️ Über“ und auf dieser Seite oben neben „← Zurück zu Epochalypse“. Er öffnet ein Fenster:
+1. Die **Art** wählen: Fehler, Idee, Barrierefreiheit, Frage oder Lob.
+2. **Titel** und **Beschreibung** eingeben. Über dem Feld steht, was bei der gewählten Art hilfreich ist.
+3. Auf Wunsch **„Technische Infos anhängen“** ankreuzen (standardmäßig aus). Dann kommen genau fünf Angaben dazu: Version, Seite, Sprache, Browser/Gerät (User-Agent) und Fenstergröße. Nie dabei: deine Weltuhr-Orte, die Zeitzonen im Rechner, deine Zeitzone, Eingaben im Umrechner, die Sommer-/Winterzeit-Einstellung oder andere gespeicherte Daten.
+4. Die **Vorschau** zeigt den fertigen Text.
+5. **„Auf GitHub öffnen“** öffnet in einem neuen Tab das passende Formular mit vorausgefülltem Titel, Beschreibung und ggf. technischen Infos. Abgeschickt wird erst, wenn du es dort selbst abschickst; dafür brauchst du ein (kostenloses) GitHub-Konto. **„Text kopieren“** legt denselben Text in die Zwischenablage.
+
+> Issues sind öffentlich sichtbar. Schreib keine persönlichen Daten hinein – keine Namen, Adressen, Telefonnummern und nicht deinen Wohnort.
+
+Sehr lange Beschreibungen passen nicht in die Adresse, mit der GitHub geöffnet wird. Dann wird die Beschreibung auf GitHub gekürzt und mit „[gekürzt …]“ markiert; den vollständigen Text bekommst du über „Text kopieren“. Was du im Fenster eingibst, bleibt erhalten, solange die Seite offen ist, und wird nirgends gespeichert. [[Esc]], × oder ein Tipp neben das Fenster schließen es. Beim Öffnen steht der Fokus auf der Überschrift des Fensters; mit [[Tab]] geht es zur Art, mit [[Umschalt]]+[[Tab]] zu ×.
 
 # Datenschutz {#privacy}
 ## Kurz gesagt {#p-summary}
@@ -419,6 +497,7 @@ Auf dieser Seite springt der erste [[Tab]] zu „Zum Inhalt springen“. Die Fra
 - **Keine Netzwerkanfragen:** keine externen Schriften, Bibliotheken oder Bilder. Eine Content-Security-Policy blockiert zusätzlich jede Anfrage.
 - **Keine Cookies, kein Tracking, keine Statistik.**
 - Ein paar Einstellungen bleiben im lokalen Speicher deines Browsers, nur auf diesem Gerät.
+- **Feedback nur auf deinen Wunsch:** **💬 Feedback** öffnet GitHub erst beim Klick, technische Infos kommen nur mit Häkchen dazu, und abgeschickt wird erst, wenn du es auf GitHub selbst tust (siehe [Feedback geben](#d-feedback)).
 
 ## Was gespeichert wird {#p-storage}
 Diese Schlüssel legt Epochalypse im lokalen Speicher (localStorage) des Browsers an:
@@ -432,7 +511,7 @@ Diese Schlüssel legt Epochalypse im lokalen Speicher (localStorage) des Browser
 | `epochalypse.calcTargets` | Ziel-Zeitzonen des Zeitzonen-Rechners (Liste) |
 | `epochalypse.aboutLang` | Sprachwahl dieser Seite (`de`, `de-einfach` oder `en`) |
 
-Ein Eintrag der Weltuhr ist entweder eine Zeitzone wie `Europe/Berlin` oder ein Ort aus der Suche mit Zeitzone, deutschem und englischem Namen, Land und Region. Mehr wird nicht gespeichert – kein sessionStorage, keine Cookies, keine Eingaben aus dem Umrechner. Der Knopf „Kopieren“ legt einen Wert nur nach deinem Klick in die Zwischenablage.
+Ein Eintrag der Weltuhr ist entweder eine Zeitzone wie `Europe/Berlin` oder ein Ort aus der Suche mit Zeitzone, deutschem und englischem Namen, Land und Region. Mehr wird nicht gespeichert – kein sessionStorage, keine Cookies, keine Eingaben aus dem Umrechner und nichts aus dem Feedback-Fenster. Der Knopf „Kopieren“ legt einen Wert nur nach deinem Klick in die Zwischenablage.
 
 ## Daten löschen {#p-delete}
 - **In der App:** „Standardliste“ stellt die Weltuhr zurück, „×“ entfernt Ziel-Zeitzonen, „Automatisch“ beendet den manuellen Modus.
@@ -445,6 +524,8 @@ In einem privaten Fenster bleibt nach dem Schließen nichts gespeichert.
 
 ## Links nach außen {#p-links}
 Links zu GitHub, GeoNames, Creative Commons und OpenStreetMap sind normale Links. Erst wenn du einen anklickst, öffnet dein Browser die Seite in einem neuen Tab; dort gelten deren Datenschutzregeln. Epochalypse selbst stellt dafür keine Anfrage. Der Link „Auf OpenStreetMap nachsehen“ übergibt deinen Suchbegriff in der Adresse an openstreetmap.org. Die Adresse von Epochalypse wird dabei nicht mitgeschickt (kein Referrer).
+
+Genauso der Knopf „Auf GitHub öffnen“ im Feedback-Fenster: Er öffnet erst beim Klick einen neuen Tab und übergibt Art, Titel, Beschreibung und – nur mit Häkchen – die technischen Infos in der Adresse an github.com, ebenfalls ohne Referrer. Gespeichert oder gesendet wird dabei von Epochalypse nichts.
 
 ## Webseite bei GitHub Pages {#p-github}
 Die Online-Version liegt bei GitHub Pages (GitHub, Inc.). Beim Aufruf verarbeitet GitHub technisch notwendige Zugriffsdaten wie die IP-Adresse, um die Datei auszuliefern; darauf hat Epochalypse keinen Einfluss. Wer das vermeiden möchte, lädt `index.html` herunter und öffnet die Datei lokal.
@@ -485,7 +566,7 @@ Schrift und Emojis kommen vom Betriebssystem; Epochalypse bindet keine Schriften
 
 # Weiterentwickeln {#fork}
 ## Ausdrücklich erwünscht {#f-welcome}
-Du darfst Epochalypse kopieren, verändern, in eigene Projekte einbauen und weitergeben – privat und gewerblich. Verbesserungen und Ideen sind über die [Issues auf GitHub](https://github.com/schelter87/Epochalypse/issues) willkommen.
+Du darfst Epochalypse kopieren, verändern, in eigene Projekte einbauen und weitergeben – privat und gewerblich. Verbesserungen und Ideen sind über **💬 Feedback** oder direkt über die [Issues auf GitHub](https://github.com/schelter87/Epochalypse/issues) willkommen.
 
 ## Die Bedingungen {#f-conditions}
 - **Code (MIT):** Der Urheberrechtsvermerk „© 2026 schelter87“ und der Lizenztext müssen in Kopien erhalten bleiben. Die Software kommt ohne Gewähr.
@@ -499,6 +580,7 @@ Du darfst Epochalypse kopieren, verändern, in eigene Projekte einbauen und weit
 - Die Content-Security-Policy bleibt streng: keine externen Anfragen, keine Standortabfragen, keine externen Bibliotheken oder Schriften.
 
 # Versionen {#versions}
+- **Version 4 (03.12.2026):** Knopf „💬 Feedback“: Fehler, Ideen, Hinweise zur Barrierefreiheit, Fragen und Lob als vorausgefülltes Formular auf GitHub öffnen oder als Text kopieren.
 - **Version 3 (03.12.2026):** diese Seite „Über“ mit FAQ, Dokumentation, Datenschutz und Lizenzen in drei Sprachfassungen.
 - **01.12.2026:** Weltuhr mit Ortssuche (31.808 Orte von GeoNames) und „Große Städte“ im Auswahlmenü; Countdown 2038 zusätzlich kalendergenau; Barrierefreiheit: Fokusrahmen, Fortschrittsbalken mit Name und Wert, Zeitstrahl per Tastatur.
 - **29.–30.11.2026:** Swatch Internet Time in der Live-Anzeige und im Umrechner, auch als Eingabe; Binärwerte mit Leerzeichen und Hinweis „Meintest du Binär?“; Links zu GitHub und zur Lizenz.
@@ -543,6 +625,8 @@ Epochalypse fragt **nicht** nach Ihrem Ort. Epochalypse benutzt kein GPS. Epocha
 
 ### Schickt Epochalypse meine Daten ins Internet? {#q-send}
 Nein. Epochalypse schickt nichts weg. Es gibt keine Cookies. Niemand zählt Ihre Besuche. Ein Schutz in der Datei verbietet alle Verbindungen ins Internet.
+
+Auch der Knopf **💬 Feedback** schickt nichts von allein. Ihr Text kommt nur zu GitHub, wenn Sie ihn dort selbst abschicken.
 
 Nur GitHub sieht Ihren Besuch, wenn Sie die Seite im Internet öffnen. GitHub stellt die Seite bereit. Mehr dazu steht bei [Die Seite liegt bei GitHub](#p-github).
 
@@ -597,9 +681,11 @@ Jedes Land bestimmt seine Uhrzeit selbst. Manche Länder haben eine halbe Stunde
 Ja. Sie dürfen Epochalypse kopieren und ändern. Sie dürfen es auch weitergeben. Bitte lassen Sie dabei den Hinweis auf den Urheber und die Lizenz stehen. Mehr dazu: [Selbst weiterentwickeln](#fork).
 
 ### Wie melde ich einen Fehler oder eine Idee? {#q-issues}
-Schreiben Sie einen Eintrag bei GitHub. Die Adresse ist [github.com/schelter87/Epochalypse/issues](https://github.com/schelter87/Epochalypse/issues). Sie brauchen dafür ein Konto bei GitHub. Das Konto ist kostenlos.
+Am einfachsten geht das mit dem Knopf **💬 Feedback**. Feedback heißt: Rückmeldung. In Epochalypse ist der Knopf ganz unten. Auf dieser Seite ist er ganz oben. Sie wählen: Fehler, Idee, Frage oder Lob. Dann schreiben Sie Ihre Nachricht. Mit „Bei GitHub öffnen“ kommt Ihr Text zu GitHub. Mehr dazu steht unter [Rückmeldung geben](#d-feedback).
 
-Wichtig: Alle Menschen können Ihren Eintrag lesen. Schreiben Sie deshalb keine persönlichen Daten hinein. Also keinen Namen, keine Adresse und keine Telefonnummer.
+Sie können auch selbst einen Eintrag bei GitHub schreiben. Die Adresse ist [github.com/schelter87/Epochalypse/issues](https://github.com/schelter87/Epochalypse/issues). Sie brauchen dafür ein Konto bei GitHub. Das Konto ist kostenlos.
+
+Wichtig: Alle Menschen können Ihren Eintrag lesen. Schreiben Sie deshalb keine persönlichen Daten hinein. Also keinen Namen, keine Adresse, keine Telefonnummer und nicht Ihren Wohnort.
 
 Schreiben Sie: Was haben Sie gemacht? Was ist passiert? Welches Gerät nutzen Sie?
 
@@ -705,12 +791,26 @@ Diese Seite gibt es in 3 Sprachen: Deutsch, Einfache Sprache und Englisch. Wähl
 Sie können Epochalypse ohne Maus bedienen:
 - Mit [[Tab]] gehen Sie zum nächsten Knopf.
 - Mit [[Enter]] drücken Sie einen Knopf.
-- Mit [[Esc]] schließen Sie das Menü oder eine Liste.
+- Mit [[Esc]] schließen Sie das Menü, eine Liste oder das Fenster „Feedback“.
 - In der Liste der Orte gehen Sie mit [[↑]] und [[↓]].
 
 Auf dieser Seite gilt:
 - Mit [[Enter]] im Such-Feld springen Sie zum ersten Treffer.
 - Mit [[Esc]] löschen Sie die Suche.
+
+## Rückmeldung geben {#d-feedback}
+Es gibt den Knopf **💬 Feedback**. Feedback heißt: Rückmeldung. In Epochalypse ist der Knopf ganz unten. Auf dieser Seite ist er ganz oben. So geht es:
+1. Drücken Sie auf „💬 Feedback“. Ein Fenster geht auf.
+2. Wählen Sie, was Sie melden möchten. Zum Beispiel einen Fehler oder eine Idee.
+3. Schreiben Sie eine Überschrift und Ihre Nachricht.
+4. Wenn Sie möchten: Setzen Sie ein Häkchen bei „Technische Angaben mitschicken“. Dann kommen 5 Angaben dazu: die Version, die Seite, die Sprache, Ihr Browser und Gerät und die Größe vom Fenster. Ihre Orte in der Weltuhr, Ihre Zeitzonen und Ihre Eingaben kommen nie dazu.
+5. Unten im Fenster sehen Sie Ihren Text.
+6. Drücken Sie auf „Bei GitHub öffnen“. GitHub öffnet sich in einem neuen Tab. Ihr Text steht schon dort. Abgeschickt ist er erst, wenn Sie bei GitHub selbst auf den Knopf zum Abschicken drücken.
+7. Oder drücken Sie auf „Text kopieren“. Dann können Sie den Text woanders einfügen.
+
+> Alle Menschen können Ihren Eintrag bei GitHub lesen. Schreiben Sie keine persönlichen Daten hinein. Sie brauchen ein Konto bei GitHub. Das Konto ist kostenlos.
+
+Ein sehr langer Text passt nicht ganz zu GitHub. Dann wird er dort gekürzt. Den ganzen Text bekommen Sie mit „Text kopieren“. Mit [[Esc]] schließen Sie das Fenster.
 
 # Datenschutz {#privacy}
 ## Das Wichtigste {#p-summary}
@@ -720,6 +820,7 @@ Auf dieser Seite gilt:
 - Es gibt keine Cookies.
 - Niemand zählt Ihre Besuche.
 - Ein paar Einstellungen bleiben auf Ihrem Gerät.
+- Der Knopf „💬 Feedback“ schickt nichts von allein. Ihr Text kommt nur zu GitHub, wenn Sie ihn dort selbst abschicken.
 
 ## Was gespeichert wird {#p-storage}
 Ihr Browser hat einen kleinen Speicher. Dieser Speicher heißt localStorage. Epochalypse speichert dort diese Dinge:
@@ -733,7 +834,7 @@ Ihr Browser hat einen kleinen Speicher. Dieser Speicher heißt localStorage. Epo
 | `epochalypse.calcTargets` | Ihre Zeitzonen im Rechner |
 | `epochalypse.aboutLang` | Ihre Sprache auf dieser Seite |
 
-Mehr speichert Epochalypse nicht. Ihre Eingaben im Umrechner speichert Epochalypse nicht.
+Mehr speichert Epochalypse nicht. Ihre Eingaben im Umrechner speichert Epochalypse nicht. Was Sie im Fenster „Feedback“ schreiben, speichert Epochalypse auch nicht.
 
 ## Daten löschen {#p-delete}
 So löschen Sie die Einstellungen:
@@ -746,6 +847,8 @@ Sie können auch ein privates Fenster benutzen. Dann speichert der Browser nicht
 
 ## Links zu anderen Seiten {#p-links}
 Auf dieser Seite gibt es Links zu anderen Seiten. Zum Beispiel zu GitHub oder zu OpenStreetMap. Erst wenn Sie einen Link anklicken, öffnet sich die andere Seite. Dann gelten die Regeln von dieser anderen Seite.
+
+Das gilt auch für den Knopf „Bei GitHub öffnen“ im Fenster „Feedback“. Erst wenn Sie darauf drücken, öffnet sich GitHub. Ihr Text steht dann in der Adresse von GitHub.
 
 ## Die Seite liegt bei GitHub {#p-github}
 Die Seite im Internet liegt bei der Firma GitHub. GitHub bekommt beim Besuch technische Daten. Zum Beispiel Ihre Internet-Adresse. Das ist nötig, damit die Seite bei Ihnen ankommt.
@@ -782,7 +885,7 @@ OpenStreetMap ist eine Karte im Internet. Epochalypse benutzt keine Daten von Op
 
 # Selbst weiterentwickeln {#fork}
 ## Das ist erwünscht {#f-welcome}
-Sie dürfen Epochalypse verändern. Sie dürfen Epochalypse in eigene Programme einbauen. Sie dürfen Epochalypse auch weitergeben.
+Sie dürfen Epochalypse verändern. Sie dürfen Epochalypse in eigene Programme einbauen. Sie dürfen Epochalypse auch weitergeben. Ideen können Sie mit dem Knopf **💬 Feedback** schicken.
 
 ## Das ist wichtig {#f-conditions}
 - Lassen Sie den Hinweis „© 2026 schelter87“ stehen.
@@ -796,6 +899,7 @@ Sie dürfen Epochalypse verändern. Sie dürfen Epochalypse in eigene Programme 
 - Mehr dazu steht auf [GitHub](https://github.com/schelter87/Epochalypse).
 
 # Versionen {#versions}
+- **Version 4 (3. Dezember 2026):** Neuer Knopf „💬 Feedback“. Damit melden Sie Fehler, Ideen, Fragen und Lob.
 - **Version 3 (3. Dezember 2026):** diese Seite mit Fragen, Anleitung und Datenschutz. In 3 Sprachen.
 - **1. Dezember 2026:** Suche nach Orten in der Weltuhr. Bessere Bedienung mit der Tastatur.
 - **29. und 30. November 2026:** die Uhrzeit .beat. Bessere Eingabe im Umrechner.
@@ -826,7 +930,7 @@ Yes. Everything runs on your device, including the place search – the place da
 From your device’s time zone setting. The browser provides it via its `Intl` API as a name such as `Europe/Berlin`. There is no location lookup (geolocation) and no detection via your IP address. From the time zone name, Epochalypse calculates the UTC offset, daylight saving time and the next clock changes.
 
 ### Is anything I enter sent anywhere? {#q-send}
-No. Epochalypse has no server and makes no requests to the internet: no cookies, no tracking, no analytics, no external fonts or libraries. A Content Security Policy in the file additionally blocks every network request. Only when the online version is loaded does GitHub process technical access data – see [Website on GitHub Pages](#p-github).
+No. Epochalypse has no server and makes no requests to the internet: no cookies, no tracking, no analytics, no external fonts or libraries. A Content Security Policy in the file additionally blocks every network request. Only when the online version is loaded does GitHub process technical access data – see [Website on GitHub Pages](#p-github). The **💬 Feedback** button does not send anything by itself either: GitHub only opens when you click “Open on GitHub”, and nothing is submitted until you do so yourself on GitHub.
 
 ### What is stored, and how do I delete it? {#q-storage}
 Only a few settings, in your browser’s local storage (localStorage) on this device: language, view, DST mode, the world clock cities, the calculator’s target time zones and the language chosen on this page. The full list is under [What is stored](#p-storage), and the steps to delete it are under [Deleting data](#p-delete).
@@ -864,7 +968,9 @@ Time zones are political decisions, not just mathematical stripes. India and Sri
 Yes, explicitly. The code is licensed under the MIT License: you may use, modify and share it freely, including commercially, as long as the copyright notice and the licence text are kept. The place data is licensed under CC BY 4.0 with attribution to GeoNames. More under [Building on it](#fork).
 
 ### How do I report a bug or make a suggestion? {#q-issues}
-Via the [issues on GitHub](https://github.com/schelter87/Epochalypse/issues). You need a (free) GitHub account. Issues are publicly visible, so do not include any personal data – no names, addresses or phone numbers. Helpful information: what you did, what you expected, what happened, which browser or device, which time zone, and the version (shown at the bottom of this page).
+The easiest way is the **💬 Feedback** button – in Epochalypse at the bottom next to “ℹ️ About”, on this page at the top next to “← Back to Epochalypse”. Choose the type (bug, idea, accessibility, question or praise), enter a title and description, then open the matching form on GitHub with “Open on GitHub” – or copy the text with “Copy text”. See [Sending feedback](#d-feedback).
+
+You can also write directly via the [issues on GitHub](https://github.com/schelter87/Epochalypse/issues). Either way you need a (free) GitHub account. Issues are publicly visible, so do not include any personal data – no names, addresses, phone numbers or your home town. Helpful information: what you did, what you expected, what happened, which browser or device, which time zone, and the version (shown at the bottom of this page). The “Attach technical info” checkbox in the feedback window adds version, browser and device for you if you like – but not the time zone; only mention it if you want to.
 
 # Documentation {#doc}
 ## Getting started {#d-start}
@@ -969,8 +1075,22 @@ All buttons, fields and links can be reached with [[Tab]] and have a clear focus
 | Timeline | [[←]] [[→]] | scroll sideways (when it has focus) |
 | This page, search | [[Enter]] | jump to the first result |
 | This page, search | [[Esc]] | clear the search |
+| Feedback window | [[Tab]] | move between the fields |
+| Feedback window | [[Esc]] | close the window; focus returns to “💬 Feedback” |
 
 On this page the first [[Tab]] goes to “Skip to content”. FAQ questions open and close with [[Enter]] or [[Space]].
+
+## Sending feedback {#d-feedback}
+The **💬 Feedback** button is in Epochalypse at the bottom in the footer next to “ℹ️ About”, and on this page at the top next to “← Back to Epochalypse”. It opens a window:
+1. Choose the **type**: bug, idea, accessibility, question or praise.
+2. Enter a **title** and **description**. Above the field you will find what is helpful for the chosen type.
+3. If you like, tick **“Attach technical info”** (off by default). Exactly five details are then added: version, page, language, browser/device (user agent) and window size. Never included: your world clock places, the calculator time zones, your time zone, converter inputs, the daylight saving setting or any other stored data.
+4. The **preview** shows the finished text.
+5. **“Open on GitHub”** opens the matching form in a new tab with the title, description and, if ticked, technical info already filled in. Nothing is submitted until you submit it there yourself; you need a (free) GitHub account for that. **“Copy text”** puts the same text on the clipboard.
+
+> Issues are publicly visible. Do not include personal data – no names, addresses, phone numbers or your home town.
+
+Very long descriptions do not fit into the link that opens GitHub. In that case the description is shortened on GitHub and marked “[shortened …]”; use “Copy text” to get the full text. What you type in the window is kept while the page is open and is never stored. [[Esc]], × or a tap next to the window closes it. When the window opens, focus is on its heading; [[Tab]] goes to the type, [[Shift]]+[[Tab]] to ×.
 
 # Privacy {#privacy}
 ## In short {#p-summary}
@@ -979,6 +1099,7 @@ On this page the first [[Tab]] goes to “Skip to content”. FAQ questions open
 - **No network requests:** no external fonts, libraries or images. A Content Security Policy additionally blocks every request.
 - **No cookies, no tracking, no analytics.**
 - A few settings are kept in your browser’s local storage, only on this device.
+- **Feedback only if you want:** **💬 Feedback** only opens GitHub when you click, technical info is only added when ticked, and nothing is submitted until you do so yourself on GitHub (see [Sending feedback](#d-feedback)).
 
 ## What is stored {#p-storage}
 Epochalypse creates these keys in the browser’s local storage (localStorage):
@@ -992,7 +1113,7 @@ Epochalypse creates these keys in the browser’s local storage (localStorage):
 | `epochalypse.calcTargets` | Target time zones of the time zone calculator (list) |
 | `epochalypse.aboutLang` | Language chosen on this page (`de`, `de-einfach` or `en`) |
 
-A world clock entry is either a time zone such as `Europe/Berlin` or a place from the search with its time zone, German and English name, country and region. Nothing else is stored – no sessionStorage, no cookies, no converter inputs. The “Copy” button only puts a value on the clipboard after you click it.
+A world clock entry is either a time zone such as `Europe/Berlin` or a place from the search with its time zone, German and English name, country and region. Nothing else is stored – no sessionStorage, no cookies, no converter inputs and nothing from the feedback window. The “Copy” button only puts a value on the clipboard after you click it.
 
 ## Deleting data {#p-delete}
 - **In the app:** “Default list” resets the world clock, “×” removes target time zones, “Automatic” ends the manual mode.
@@ -1005,6 +1126,8 @@ In a private window nothing remains stored after closing it.
 
 ## External links {#p-links}
 Links to GitHub, GeoNames, Creative Commons and OpenStreetMap are ordinary links. Only when you click one does your browser open the page in a new tab; that site’s privacy rules then apply. Epochalypse itself makes no request for this. The “Look it up on OpenStreetMap” link passes your search term to openstreetmap.org in the address. The address of Epochalypse is not sent along (no referrer).
+
+The same goes for the “Open on GitHub” button in the feedback window: only when you click it does it open a new tab, passing the type, title, description and – only if ticked – the technical info to github.com in the address, also without a referrer. Epochalypse itself stores or sends nothing.
 
 ## Website on GitHub Pages {#p-github}
 The online version is hosted on GitHub Pages (GitHub, Inc.). When you visit it, GitHub processes technically necessary access data such as your IP address in order to deliver the file; Epochalypse has no influence on this. If you want to avoid this, download `index.html` and open the file locally.
@@ -1045,7 +1168,7 @@ Fonts and emojis come from the operating system; Epochalypse does not embed any 
 
 # Building on it {#fork}
 ## Explicitly welcome {#f-welcome}
-You may copy Epochalypse, modify it, build it into your own projects and share it – privately and commercially. Improvements and ideas are welcome via the [issues on GitHub](https://github.com/schelter87/Epochalypse/issues).
+You may copy Epochalypse, modify it, build it into your own projects and share it – privately and commercially. Improvements and ideas are welcome via **💬 Feedback** or directly via the [issues on GitHub](https://github.com/schelter87/Epochalypse/issues).
 
 ## The conditions {#f-conditions}
 - **Code (MIT):** the copyright notice “© 2026 schelter87” and the licence text must be kept in copies. The software comes without warranty.
@@ -1059,6 +1182,7 @@ You may copy Epochalypse, modify it, build it into your own projects and share i
 - The Content Security Policy stays strict: no external requests, no location lookups, no external libraries or fonts.
 
 # Versions {#versions}
+- **Version 4 (3 December 2026):** “💬 Feedback” button: open bugs, ideas, accessibility notes, questions and praise as a pre-filled form on GitHub or copy them as text.
 - **Version 3 (3 December 2026):** this “About” page with FAQ, documentation, privacy and licences in three language versions.
 - **1 December 2026:** world clock with place search (31,808 places from GeoNames) and “Major cities” in the drop-down; 2038 countdown also calendar-accurate; accessibility: focus outlines, progress bar with name and value, timeline usable with the keyboard.
 - **29–30 November 2026:** Swatch Internet Time in the live display and the converter, also as input; binary values with spaces and the “Did you mean binary?” hint; links to GitHub and the licence.
@@ -1077,21 +1201,21 @@ You may copy Epochalypse, modify it, build it into your own projects and share i
       search: 'Hilfe durchsuchen', ph: 'z. B. Zeitzone, Datenschutz, 2038 …', scope: 'Bereich', all: 'Alles', faq: 'FAQ', doc: 'Dokumentation',
       keys: 'Enter springt zum ersten Treffer, Escape leert die Suche.',
       hits: function (n) { return n === 1 ? '1 Treffer' : n + ' Treffer'; }, none: 'Keine Treffer. Versuche ein anderes Wort.',
-      toc: 'Inhalt', lang: 'Sprache', nav: 'Navigation', source: 'Quellcode auf GitHub', lic: 'MIT-Lizenz', ver: 'Version 3',
+      toc: 'Inhalt', lang: 'Sprache', nav: 'Navigation', source: 'Quellcode auf GitHub', lic: 'MIT-Lizenz', ver: 'Version 4',
       newTab: '(öffnet in neuem Tab)' },
     'de-einfach': { html: 'de', title: 'Über Epochalypse (Einfache Sprache)', sub: 'Fragen, Anleitung, Datenschutz und Lizenzen in Einfacher Sprache',
       back: '← Zurück zu Epochalypse', skip: 'Zum Inhalt springen',
       search: 'Suchen', ph: 'Ein Wort eingeben, zum Beispiel Sommerzeit', scope: 'Wo suchen?', all: 'Überall', faq: 'Fragen', doc: 'Anleitung',
       keys: 'Mit Enter springen Sie zum ersten Treffer. Mit Escape löschen Sie die Suche.',
       hits: function (n) { return n === 1 ? '1 Treffer gefunden' : n + ' Treffer gefunden'; }, none: 'Nichts gefunden. Probieren Sie ein anderes Wort.',
-      toc: 'Inhalt', lang: 'Sprache', nav: 'Navigation', source: 'Quellcode bei GitHub', lic: 'MIT-Lizenz', ver: 'Version 3',
+      toc: 'Inhalt', lang: 'Sprache', nav: 'Navigation', source: 'Quellcode bei GitHub', lic: 'MIT-Lizenz', ver: 'Version 4',
       newTab: '(öffnet in neuem Tab)' },
     'en': { html: 'en', title: 'About Epochalypse', sub: 'FAQ, documentation, privacy and licences',
       back: '← Back to Epochalypse', skip: 'Skip to content',
       search: 'Search help', ph: 'e.g. time zone, privacy, 2038 …', scope: 'Section', all: 'Everything', faq: 'FAQ', doc: 'Documentation',
       keys: 'Enter jumps to the first result, Escape clears the search.',
       hits: function (n) { return n === 1 ? '1 result' : n + ' results'; }, none: 'No results. Try another word.',
-      toc: 'Contents', lang: 'Language', nav: 'Navigation', source: 'Source code on GitHub', lic: 'MIT License', ver: 'Version 3',
+      toc: 'Contents', lang: 'Language', nav: 'Navigation', source: 'Source code on GitHub', lic: 'MIT License', ver: 'Version 4',
       newTab: '(opens in a new tab)' }
   };
 
@@ -1362,8 +1486,264 @@ You may copy Epochalypse, modify it, build it into your own projects and share i
     window.addEventListener('load', function () { setTimeout(function () { if (location.hash === '#' + startId) go(startId, true); }, 0); });
   }
 
+  /* =====================================================================
+     Feedback-Dialog (gleicher Kern fbSetup in index.html und about.html)
+     Sendet nichts von selbst: „Auf GitHub öffnen“ öffnet erst auf Klick in einem neuen Tab das Issue-Formular
+     mit vorausgefüllten Feldern (window.open ist ein Seitenaufruf, keine Anfrage dieser Seite – die CSP bleibt
+     unverändert). „Text kopieren“ legt den Text in die Zwischenablage. Technische Infos nur mit Häkchen und nur
+     diese fünf: Version, Seite, Sprache, Browser/Gerät (User-Agent), Fenstergröße. Nie gespeicherte Daten oder
+     Eingaben: keine Weltuhr-Orte, keine Rechner-Zeitzonen, nicht die eigene Zeitzone, nichts aus dem Umrechner,
+     kein Sommer-/Winterzeit-Modus.
+     ===================================================================== */
+  function fbSetup(cfg) {
+    var btn = document.getElementById('fbOpen');
+    if (!btn) return null;
+    if (typeof HTMLDialogElement !== 'function') { btn.hidden = true; return null; }
+
+    var NEW_ISSUE = 'https://github.com/schelter87/Epochalypse/issues/new';
+    var MAX_URL = 7000, MAX_TITLE = 256;
+    var TYPES = ['bug', 'idea', 'a11y', 'question', 'praise'];
+    var st = { type: 'bug', title: '', text: '', sys: false };
+    var dlg = null, el = {}, S = null, builtLang = null, downOutside = false, copyTimer = null, msgTimer = null;
+
+    function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+    // In Zeichen zerlegen, ohne Emoji oder Umlaut-Kombinationen zu zerschneiden
+    function chars(s) {
+      if (window.Intl && Intl.Segmenter) {
+        var out = [], it = new Intl.Segmenter().segment(s)[Symbol.iterator](), r;
+        while (!(r = it.next()).done) out.push(r.value.segment);
+        return out;
+      }
+      return Array.from(s);
+    }
+
+    function build() {
+      var L = cfg.lang();
+      if (dlg && builtLang === L) return;
+      if (dlg) dlg.parentNode.removeChild(dlg);
+      builtLang = L; S = cfg.strings();
+      dlg = document.createElement('dialog');
+      dlg.className = 'fb';
+      dlg.lang = S.html;
+      dlg.setAttribute('aria-labelledby', 'fbHead');
+      dlg.setAttribute('aria-describedby', 'fbNote');
+      dlg.innerHTML =
+        '<div class="fb-box">' +
+          // × steht im HTML vor der Überschrift (per CSS rechts): Tab von der Überschrift führt direkt zu „Art“
+          '<div class="fb-head"><button type="button" class="fb-x" id="fbX" aria-label="' + esc(S.close) + '" title="' + esc(S.close) + '"><span aria-hidden="true">×</span></button>' +
+            '<h2 id="fbHead" tabindex="-1"><span class="fb-gt" aria-hidden="true">&gt; </span>' + esc(S.head) + '</h2></div>' +
+          '<div class="fb-body">' +
+            '<p class="fb-note" id="fbNote">' + esc(S.note) + '</p>' +
+            '<div class="fb-f"><label class="fb-lb" for="fbType">' + esc(S.type) + '</label><select id="fbType">' +
+              TYPES.map(function (k) { return '<option value="' + k + '">' + esc(S.types[k]) + '</option>'; }).join('') + '</select></div>' +
+            '<div class="fb-f"><label class="fb-lb" for="fbTitle">' + esc(S.title) + '</label><p class="fb-hint" id="fbTitleHint">' + esc(S.titleHint) + '</p>' +
+              '<input type="text" class="fb-in" id="fbTitle" maxlength="' + MAX_TITLE + '" autocomplete="off" aria-describedby="fbTitleHint"></div>' +
+            '<div class="fb-f"><label class="fb-lb" for="fbText">' + esc(S.text) + '</label><p class="fb-hint" id="fbTextHint"></p>' +
+              '<textarea id="fbText" rows="6" aria-describedby="fbTextHint"></textarea></div>' +
+            '<div class="fb-f"><label class="fb-chk"><input type="checkbox" id="fbSys" aria-describedby="fbSysHint"><span>' + esc(S.sys) + '</span></label>' +
+              '<p class="fb-hint" id="fbSysHint">' + esc(S.sysHint) + '</p></div>' +
+            '<div class="fb-f"><p class="fb-lb" id="fbPreHead">' + esc(S.preview) + '</p>' +
+              '<pre class="fb-pre" id="fbPre" tabindex="0" role="region" aria-labelledby="fbPreHead"></pre>' +
+              '<p class="fb-long" id="fbLong" hidden>' + esc(S.long) + '</p></div>' +
+          '</div>' +
+          '<div class="fb-act">' +
+            '<button type="button" class="fb-gh" id="fbGh">' + esc(S.gh) + '<span aria-hidden="true"> ↗</span><span class="fb-sr"> ' + esc(S.newTab) + '</span></button>' +
+            '<button type="button" class="fb-cp" id="fbCp">' + esc(S.copy) + '</button>' +
+          '</div>' +
+          '<p class="fb-status" id="fbStatus" role="status" aria-live="polite" aria-atomic="true"></p>' +
+        '</div>';
+      document.body.appendChild(dlg);
+      ['Head', 'Type', 'Title', 'Text', 'Sys', 'Pre', 'Long', 'Gh', 'Cp', 'Status', 'TextHint', 'X'].forEach(function (k) { el[k] = dlg.querySelector('#fb' + k); });
+      el.Type.value = st.type; el.Title.value = st.title; el.Text.value = st.text; el.Sys.checked = st.sys;
+
+      el.Type.addEventListener('change', function () { st.type = el.Type.value; update(); });
+      el.Title.addEventListener('input', function () { st.title = el.Title.value; el.Title.removeAttribute('aria-invalid'); update(); });
+      el.Text.addEventListener('input', function () { st.text = el.Text.value; update(); });
+      el.Sys.addEventListener('change', function () { st.sys = el.Sys.checked; update(); });
+      el.X.addEventListener('click', function () { dlg.close(); });
+      el.Gh.addEventListener('click', openGitHub);
+      el.Cp.addEventListener('click', copy);
+      // Tipp auf den abgedunkelten Hintergrund schließt (nur wenn Drücken und Loslassen dort waren)
+      dlg.addEventListener('pointerdown', function (e) { downOutside = e.target === dlg; });
+      dlg.addEventListener('click', function (e) { if (e.target === dlg && downOutside) dlg.close(); downOutside = false; });
+      dlg.addEventListener('close', function () {
+        document.documentElement.classList.remove('fb-lock');
+        if (document.contains(btn)) btn.focus();
+      });
+    }
+
+    // ---- Texte ----
+    function techLines() {
+      return [
+        '- ' + S.ver + ': ' + cfg.version,
+        '- ' + S.page + ': ' + cfg.page,
+        '- ' + S.lang + ': ' + builtLang,
+        '- ' + S.ua + ': ' + navigator.userAgent,
+        '- ' + S.win + ': ' + window.innerWidth + ' × ' + window.innerHeight
+      ].join('\n');
+    }
+    function fullText() {
+      var txt = st.text.trim();
+      var out = st.title.trim() + '\n\n' + S.art + ': ' + S.types[st.type] + '\n\n' + (txt || S.noText) + '\n';
+      if (st.sys) out += '\n---\n' + S.tech + ':\n' + techLines() + '\n';
+      return out;
+    }
+    // GitHub-Adresse: template=<art>.yml, title, description, technical (Feld-ids der Vorlagen).
+    // Bei Lob gibt es kein Feld „technical“, dort hängen die Infos an der Beschreibung.
+    // Ist die Adresse länger als MAX_URL Zeichen, wird nur die Beschreibung gekürzt (gemessen an der kodierten Länge).
+    function gitHubUrl() {
+      var txt = st.text.trim();
+      var title = chars(st.title.trim()).slice(0, MAX_TITLE).join('');
+      var tech = st.sys ? techLines() : '', inDesc = st.type === 'praise';
+      function url(d) {
+        var q = new URLSearchParams();
+        q.set('template', st.type + '.yml');
+        q.set('title', title);
+        q.set('description', inDesc && tech ? (d ? d + '\n\n' : '') + S.tech + ':\n' + tech : d);
+        if (tech && !inDesc) q.set('technical', tech);
+        return NEW_ISSUE + '?' + q.toString();
+      }
+      var u = url(txt);
+      if (u.length <= MAX_URL) return { url: u, cut: false };
+      var c = chars(txt), lo = 0, hi = c.length, mid;
+      while (lo < hi) { mid = (lo + hi + 1) >> 1; if (url(c.slice(0, mid).join('') + S.cut).length <= MAX_URL) lo = mid; else hi = mid - 1; }
+      return { url: url(c.slice(0, lo).join('').replace(/\s+$/, '') + S.cut), cut: true };
+    }
+
+    function update() {
+      el.TextHint.textContent = S.hints[st.type];
+      el.Pre.textContent = fullText();
+      el.Long.hidden = !gitHubUrl().cut;
+    }
+    function say(msg) {
+      clearTimeout(msgTimer);
+      el.Status.textContent = '';
+      if (msg) msgTimer = setTimeout(function () { el.Status.textContent = msg; }, 60); // leeren und neu setzen: wird jedes Mal angesagt
+    }
+
+    // ---- Die zwei Wege ----
+    function openGitHub() {
+      if (!st.title.trim()) { el.Title.setAttribute('aria-invalid', 'true'); el.Title.focus(); say(S.needTitle); return; }
+      var r = gitHubUrl();
+      window.open(r.url, '_blank', 'noopener,noreferrer');
+      say(r.cut ? S.openedCut : S.opened);
+    }
+    function copy() {
+      var txt = fullText();
+      function done(ok) {
+        if (ok) {
+          el.Cp.textContent = S.copied;
+          clearTimeout(copyTimer);
+          copyTimer = setTimeout(function () { el.Cp.textContent = S.copy; }, 2500);
+          say(S.copiedMsg);
+        } else {
+          var range = document.createRange(), sel = window.getSelection();
+          range.selectNodeContents(el.Pre); sel.removeAllRanges(); sel.addRange(range);
+          el.Pre.focus();
+          say(S.copyFail);
+        }
+      }
+      if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(txt).then(function () { done(true); }, function () { done(fallback(txt)); });
+      else done(fallback(txt));
+    }
+    // Ersatz für file:// und ältere Browser: verstecktes Textfeld markieren und kopieren
+    function fallback(txt) {
+      var ta = document.createElement('textarea'), ok = false;
+      ta.value = txt; ta.setAttribute('readonly', ''); ta.setAttribute('aria-hidden', 'true'); ta.tabIndex = -1;
+      ta.style.cssText = 'position:fixed;top:0;left:0;width:1px;height:1px;opacity:0;font-size:16px;';
+      dlg.appendChild(ta); ta.select();
+      try { ok = document.execCommand('copy'); } catch (e) { /* nicht unterstützt */ }
+      dlg.removeChild(ta); el.Cp.focus();
+      return ok;
+    }
+
+    // ---- Öffnen ----
+    btn.addEventListener('click', function () {
+      build();
+      clearTimeout(copyTimer); el.Cp.textContent = S.copy;
+      say('');
+      update();
+      document.documentElement.classList.add('fb-lock');
+      dlg.showModal();
+      // Fokus auf die Überschrift, nicht auf ein Feld: sonst klappt am iPhone sofort die Auswahlliste oder die Tastatur auf
+      el.Head.focus();
+    });
+    return { text: fullText, url: function () { return gitHubUrl(); } };
+  }
+  // Texte des Feedback-Dialogs in den drei Sprachfassungen. Technische Infos: nur diese fünf Angaben, nie gespeicherte Daten.
+  var FB_T = {
+    'de': {
+      html: 'de', head: 'Feedback geben', close: 'Schließen',
+      note: 'Zum Absenden brauchst du ein kostenloses GitHub-Konto. Issues sind öffentlich sichtbar – schreib keine persönlichen Daten hinein (keine Namen, Adressen, Telefonnummern und nicht deinen Wohnort). Es wird nichts automatisch gesendet.',
+      type: 'Art', types: { bug: '🐞 Fehler', idea: '💡 Idee', a11y: '♿ Barrierefreiheit', question: '❓ Frage', praise: '🎉 Lob' },
+      title: 'Titel', titleHint: 'Kurz, worum es geht.',
+      text: 'Beschreibung', hints: {
+        bug: 'Was hast du gemacht, was ist passiert, was hättest du erwartet?',
+        idea: 'Was soll Epochalypse können? Wofür brauchst du es?',
+        a11y: 'Was ist schwierig? Wo genau? Welches Hilfsmittel (Screenreader, Tastatur, Zoom, Kontrast …)?',
+        question: 'Was möchtest du wissen?', praise: 'Was gefällt dir?' },
+      sys: 'Technische Infos anhängen',
+      sysHint: 'Nur: Version, Seite, Sprache, Browser/Gerät und Fenstergröße. Nie deine Weltuhr-Orte, die Zeitzonen im Rechner, deine Zeitzone, Eingaben im Umrechner oder die Sommer-/Winterzeit-Einstellung.',
+      preview: 'Vorschau', gh: 'Auf GitHub öffnen', newTab: '(öffnet in neuem Tab)', copy: 'Text kopieren', copied: '✓ Kopiert',
+      copiedMsg: 'Text in die Zwischenablage kopiert.',
+      copyFail: 'Kopieren hat nicht geklappt. Der Text in der Vorschau ist markiert – bitte mit Strg+C (Mac: ⌘+C) kopieren.',
+      needTitle: 'Bitte einen kurzen Titel eingeben.', opened: 'GitHub wurde in einem neuen Tab geöffnet.',
+      long: 'Der Text ist für die GitHub-Adresse zu lang. Auf GitHub wird die Beschreibung gekürzt – den vollständigen Text bekommst du über „Text kopieren“.',
+      openedCut: 'GitHub wurde in einem neuen Tab geöffnet. Die Beschreibung wurde gekürzt; den vollständigen Text bekommst du über „Text kopieren“.',
+      cut: '… [gekürzt – vollständiger Text über „Text kopieren“]',
+      art: 'Art', noText: '(keine Beschreibung)', tech: 'Technische Infos',
+      ver: 'Version', page: 'Seite', lang: 'Sprache', ua: 'Browser/Gerät', win: 'Fenster'
+    },
+    'de-einfach': {
+      html: 'de', head: 'Rückmeldung geben', close: 'Schließen',
+      note: 'Sie brauchen ein Konto bei GitHub. Das Konto ist kostenlos. Alle Menschen können Ihren Eintrag lesen. Schreiben Sie deshalb keine persönlichen Daten hinein. Also keinen Namen, keine Adresse, keine Telefonnummer und nicht Ihren Wohnort. Es wird nichts von allein verschickt.',
+      type: 'Was möchten Sie melden?', types: { bug: '🐞 Fehler', idea: '💡 Idee', a11y: '♿ Etwas ist schwer zu benutzen', question: '❓ Frage', praise: '🎉 Lob' },
+      title: 'Überschrift', titleHint: 'Ein kurzer Satz.',
+      text: 'Ihre Nachricht', hints: {
+        bug: 'Was haben Sie gemacht? Was ist passiert? Was haben Sie erwartet?',
+        idea: 'Was soll Epochalypse können? Wofür brauchen Sie das?',
+        a11y: 'Was ist schwer? Wo genau? Welches Hilfsmittel nutzen Sie? Zum Beispiel: Vorlese-Programm, Tastatur, Vergrößerung.',
+        question: 'Was möchten Sie wissen?', praise: 'Was gefällt Ihnen?' },
+      sys: 'Technische Angaben mitschicken',
+      sysHint: 'Das sind nur: Version, Seite, Sprache, Browser und Gerät, Größe vom Fenster. Ihre Orte in der Weltuhr, Ihre Zeitzonen, Ihre Eingaben und Ihre Einstellung für Sommerzeit werden nie mitgeschickt.',
+      preview: 'So sieht Ihr Text aus', gh: 'Bei GitHub öffnen', newTab: '(öffnet in neuem Tab)', copy: 'Text kopieren', copied: '✓ Kopiert',
+      copiedMsg: 'Der Text ist kopiert.',
+      copyFail: 'Das Kopieren hat nicht geklappt. Der Text ist jetzt markiert. Drücken Sie Strg und C (am Mac: ⌘ und C).',
+      needTitle: 'Bitte schreiben Sie eine kurze Überschrift.', opened: 'GitHub ist jetzt in einem neuen Tab offen.',
+      long: 'Ihr Text ist sehr lang. Bei GitHub wird er gekürzt. Den ganzen Text bekommen Sie mit „Text kopieren“.',
+      openedCut: 'GitHub ist jetzt in einem neuen Tab offen. Ihr Text wurde gekürzt. Den ganzen Text bekommen Sie mit „Text kopieren“.',
+      cut: '… [gekürzt – vollständiger Text über „Text kopieren“]',
+      art: 'Art', noText: '(keine Beschreibung)', tech: 'Technische Infos',
+      ver: 'Version', page: 'Seite', lang: 'Sprache', ua: 'Browser/Gerät', win: 'Fenster'
+    },
+    'en': {
+      html: 'en', head: 'Send feedback', close: 'Close',
+      note: 'You need a free GitHub account to submit. Issues are publicly visible – do not include personal data (no names, addresses, phone numbers or your home town). Nothing is sent automatically.',
+      type: 'Type', types: { bug: '🐞 Bug', idea: '💡 Idea', a11y: '♿ Accessibility', question: '❓ Question', praise: '🎉 Praise' },
+      title: 'Title', titleHint: 'In a few words, what is it about?',
+      text: 'Description', hints: {
+        bug: 'What did you do, what happened, what did you expect?',
+        idea: 'What should Epochalypse be able to do? What do you need it for?',
+        a11y: 'What is difficult? Where exactly? Which assistive technology (screen reader, keyboard, zoom, contrast …)?',
+        question: 'What would you like to know?', praise: 'What do you like?' },
+      sys: 'Attach technical info',
+      sysHint: 'Only: version, page, language, browser/device and window size. Never your world clock places, the calculator time zones, your time zone, converter inputs or the daylight saving setting.',
+      preview: 'Preview', gh: 'Open on GitHub', newTab: '(opens in a new tab)', copy: 'Copy text', copied: '✓ Copied',
+      copiedMsg: 'Text copied to the clipboard.',
+      copyFail: 'Copying did not work. The text in the preview is selected – please press Ctrl+C (Mac: ⌘+C).',
+      needTitle: 'Please enter a short title.', opened: 'GitHub was opened in a new tab.',
+      long: 'The text is too long for the GitHub link. On GitHub the description will be shortened – use “Copy text” to get the full text.',
+      openedCut: 'GitHub was opened in a new tab. The description was shortened; use “Copy text” to get the full text.',
+      cut: '… [shortened – full text via “Copy text”]',
+      art: 'Type', noText: '(no description)', tech: 'Technical info',
+      ver: 'Version', page: 'Page', lang: 'Language', ua: 'Browser/device', win: 'Window'
+    }
+  };
+  // Versionsnummer für die technischen Infos – gleich wie APP_VERSION in index.html und „Version …“ in UI
+  var fb = fbSetup({ lang: function () { return LANG; }, strings: function () { return FB_T[LANG]; }, page: 'about.html', version: '4' });
+
   // Für Tests
-  window.EpochalypseAbout = { parse: parse, fold: fold, tokens: tokens, lang: function () { return LANG; } };
+  window.EpochalypseAbout = { parse: parse, fold: fold, tokens: tokens, lang: function () { return LANG; }, fb: fb };
 })();
 </script>
 </body>
