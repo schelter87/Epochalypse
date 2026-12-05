@@ -18,9 +18,13 @@
   --dim: #1fa347;
   --muted: #5f8f6a;
   --border: #174d27;
+  --input-border: #206d37; /* Rahmen der Eingabefelder: mind. 3:1 zu --panel (WCAG 1.4.11) */
+  --input-bg: #020402;
   --warn: #ffd23f;
   --err: #ff6b5f;
-  --glow: 0 0 6px rgba(51, 255, 102, .45);
+  --fg-rgb: 51, 255, 102;  /* gleiche Farbe wie --fg, für durchscheinende Töne */
+  --warn-rgb: 255, 210, 63;
+  --glow: 0 0 6px rgba(var(--fg-rgb), .45);
   --mono: ui-monospace, "Cascadia Mono", "Cascadia Code", Consolas, "SF Mono", Menlo, "DejaVu Sans Mono", "Liberation Mono", "Courier New", monospace;
 }
 * { box-sizing: border-box; }
@@ -30,7 +34,7 @@ body {
   background: var(--bg);
   color: var(--fg);
   font-family: var(--mono);
-  font-size: 15px;
+  font-size: calc(15px * var(--ep-fs, 1));
   line-height: 1.5;
 }
 body::after { /* dezente Scanlines */
@@ -46,13 +50,13 @@ button {
   background: transparent; border: 1px solid var(--border); color: var(--fg);
   padding: 4px 10px; border-radius: 3px; cursor: pointer;
 }
-button:hover { border-color: var(--fg); background: rgba(51,255,102,.07); }
+button:hover { border-color: var(--fg); background: rgba(var(--fg-rgb), .07); }
 :focus-visible { outline: 2px solid var(--fg); outline-offset: 2px; }
 
 .top { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
 .brand { display: flex; align-items: baseline; gap: 10px; }
 .brand .prompt { color: var(--dim); font-size: 1.4rem; }
-h1 { margin: 0; font-size: clamp(1.4rem, 5vw, 2rem); letter-spacing: .18em; text-shadow: var(--glow); }
+h1 { margin: 0; font-size: clamp(1.4rem, calc(5 * var(--ep-vw, 1vw)), 2rem); letter-spacing: .18em; text-shadow: var(--glow); }
 .cursor { animation: blink 1s steps(1) infinite; font-size: 1.4rem; }
 @keyframes blink { 50% { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .cursor { animation: none; } }
@@ -77,14 +81,14 @@ hr { border: 0; border-top: 1px dashed var(--border); margin: 16px 0; }
 .err { color: var(--err); }
 
 .clock {
-  font-size: clamp(3rem, 16vw, 7.5rem); line-height: 1.05; font-weight: bold;
-  text-align: center; text-shadow: 0 0 14px rgba(51,255,102,.55); letter-spacing: .03em;
+  font-size: clamp(3rem, calc(16 * var(--ep-vw, 1vw)), 7.5rem); line-height: 1.05; font-weight: bold;
+  text-align: center; text-shadow: 0 0 14px rgba(var(--fg-rgb), .55); letter-spacing: .03em;
   font-variant-numeric: tabular-nums;
 }
-.clock.manual { color: var(--warn); text-shadow: 0 0 14px rgba(255,210,63,.45); }
+.clock.manual { color: var(--warn); text-shadow: 0 0 14px rgba(var(--warn-rgb), .45); }
 .date { text-align: center; color: var(--fg-soft); margin: 4px 0 14px; }
 .banner {
-  border: 1px solid var(--warn); color: var(--warn); background: rgba(255,210,63,.06);
+  border: 1px solid var(--warn); color: var(--warn); background: rgba(var(--warn-rgb), .06);
   padding: 8px 12px; border-radius: 3px; margin-bottom: 12px;
 }
 dl.kv { margin: 0; display: grid; grid-template-columns: max-content 1fr; gap: 4px 16px; }
@@ -94,7 +98,7 @@ dl.kv dd { margin: 0; overflow-wrap: anywhere; }
 .unix { text-align: center; }
 .unix .lbl { display: block; color: var(--muted); }
 .unix .big2 {
-  display: block; font-size: clamp(1.9rem, 9vw, 3.6rem); font-weight: bold;
+  display: block; font-size: clamp(1.9rem, calc(9 * var(--ep-vw, 1vw)), 3.6rem); font-weight: bold;
   text-shadow: var(--glow); font-variant-numeric: tabular-nums; overflow-wrap: anywhere;
 }
 .unix .grp { display: block; color: var(--fg-soft); margin-bottom: 12px; }
@@ -106,7 +110,7 @@ dl.kv dd { margin: 0; overflow-wrap: anywhere; }
   border: 1px solid var(--border); padding: 5px 12px; border-radius: 3px;
 }
 .seg input { accent-color: var(--fg); margin: 0; }
-.seg label:has(input:checked) { border-color: var(--fg); background: rgba(51,255,102,.1); }
+.seg label:has(input:checked) { border-color: var(--fg); background: rgba(var(--fg-rgb), .1); }
 .trans { margin: 8px 0; padding-left: 12px; border-left: 2px solid var(--border); }
 .trans .k { color: var(--fg-soft); display: block; }
 details.info { margin-top: 14px; border-top: 1px dashed var(--border); padding-top: 10px; }
@@ -116,7 +120,7 @@ details.info li { margin-bottom: 6px; }
 
 .conv-in label.blk { display: block; color: var(--muted); margin-bottom: 4px; }
 input[type=text], input[type=search], select, input[type=datetime-local] {
-  background: #020402; border: 1px solid var(--border); border-radius: 3px; padding: 7px 9px;
+  background: var(--input-bg); border: 1px solid var(--input-border); border-radius: 3px; padding: 7px 9px;
   color: var(--fg); min-width: 0;
 }
 input[type=text], input[type=search] { width: 100%; font-size: 1.05rem; }
@@ -127,7 +131,7 @@ input[type=text]:focus, input[type=search]:focus, select:focus, input[type=datet
    Textfelder gelten im Browser auch bei Mausklick als :focus-visible – .ptr (siehe Skript) hält das Aussehen für Maus/Touch unverändert. */
 html:not(.ptr) input[type=text]:focus-visible, html:not(.ptr) input[type=search]:focus-visible, html:not(.ptr) select:focus-visible, html:not(.ptr) input[type=datetime-local]:focus-visible { outline: 2px solid var(--fg); outline-offset: 2px; }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
-input[type=datetime-local]::-webkit-calendar-picker-indicator { filter: invert(.7) sepia(1) saturate(5) hue-rotate(70deg); border-radius: 2px; }
+input[type=datetime-local]::-webkit-calendar-picker-indicator { filter: var(--picker-filter, invert(.7) sepia(1) saturate(5) hue-rotate(70deg)); border-radius: 2px; }
 /* Kalender-Symbol per Tab angesteuert: Fokus liegt dann im Feld, aber nicht auf dem Feld selbst.
    Ohne Filter, weil der Filter sonst auch den Rahmen umfärbt. */
 input[type=datetime-local]:focus-within:not(:focus)::-webkit-calendar-picker-indicator { filter: none; outline: 2px solid var(--fg); outline-offset: 1px; }
@@ -151,12 +155,12 @@ table.out .copy { font-size: .8rem; padding: 2px 8px; white-space: nowrap; }
 
 .target { color: var(--fg-soft); }
 .countdown {
-  font-size: clamp(1.7rem, 8vw, 3.2rem); font-weight: bold; text-align: center;
+  font-size: clamp(1.7rem, calc(8 * var(--ep-vw, 1vw)), 3.2rem); font-weight: bold; text-align: center;
   text-shadow: var(--glow); margin: 10px 0 2px; font-variant-numeric: tabular-nums;
 }
 .countdown .u { font-size: .5em; color: var(--fg-soft); font-weight: normal; margin: 0 .3em; }
 .cdsec { text-align: center; color: var(--fg-soft); }
-.cdcal { text-align: center; color: var(--fg); text-shadow: var(--glow); font-size: clamp(1rem, 2.2vw, 1.5rem); margin: 4px 0 0; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.cdcal { text-align: center; color: var(--fg); text-shadow: var(--glow); font-size: clamp(1rem, calc(2.2 * var(--ep-vw, 1vw)), 1.5rem); margin: 4px 0 0; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
 .progress { height: 14px; border: 1px solid var(--border); margin: 14px 0 4px; border-radius: 2px; overflow: hidden; }
 .progress > div { height: 100%; background: repeating-linear-gradient(90deg, var(--fg) 0 8px, var(--dim) 8px 10px); box-shadow: var(--glow); }
 .progtext { text-align: right; color: var(--muted); font-size: .85rem; margin: 0; }
@@ -164,7 +168,7 @@ table.ms th { text-align: left; color: var(--muted); font-weight: normal; paddin
 table.ms td { padding: 5px 6px; border-bottom: 1px dashed var(--border); vertical-align: top; }
 table.ms td.n { white-space: nowrap; font-variant-numeric: tabular-nums; }
 table.ms .tag { display: block; color: var(--warn); font-size: .8rem; }
-.highlight { border-left: 3px solid var(--fg); padding: 6px 10px; background: rgba(51,255,102,.05); }
+.highlight { border-left: 3px solid var(--fg); padding: 6px 10px; background: rgba(var(--fg-rgb), .05); }
 .popup-row { margin-top: 18px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
 footer { color: var(--muted); font-size: .85rem; border-top: 1px dashed var(--border); padding-top: 12px; }
 .footer-links { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 4px 0 0; font-size: .8rem; }
@@ -174,8 +178,9 @@ footer { color: var(--muted); font-size: .85rem; border-top: 1px dashed var(--bo
 .footer-data a { color: var(--muted); text-decoration: none; border-bottom: 1px dotted var(--border); }
 .footer-data a:hover, .footer-data a:focus-visible { color: var(--fg-soft); border-bottom-color: var(--fg-soft); }
 /* Feedback-Knopf in der Fußzeile: sieht aus wie die Links daneben */
-.footer-links button.fb-open { color: var(--muted); }
-.footer-links button.fb-open:hover, .footer-links button.fb-open:focus-visible { color: var(--fg-soft); border-bottom-color: var(--fg-soft); background: none; }
+/* Anzeige-Knopf daneben: gleiches Aussehen */
+.footer-links button.fb-open, .footer-links button.ep-disp-open { color: var(--muted); }
+.footer-links button.fb-open:hover, .footer-links button.fb-open:focus-visible, .footer-links button.ep-disp-open:hover, .footer-links button.ep-disp-open:focus-visible { color: var(--fg-soft); border-bottom-color: var(--fg-soft); background: none; }
 
 /* ---------- Seitenmenü ---------- */
 .layout { display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 18px; align-items: start; }
@@ -189,8 +194,8 @@ nav.side a {
   border-left: 2px solid transparent; border-radius: 2px;
 }
 nav.side a::before { content: "> "; color: var(--dim); }
-nav.side a:hover { background: rgba(51,255,102,.07); }
-nav.side a[aria-current="page"] { background: rgba(51,255,102,.12); border-left-color: var(--fg); font-weight: bold; }
+nav.side a:hover { background: rgba(var(--fg-rgb), .07); }
+nav.side a[aria-current="page"] { background: rgba(var(--fg-rgb), .12); border-left-color: var(--fg); font-weight: bold; }
 .menu-btn { display: none; font-size: 1.25rem; line-height: 1; padding: 6px 10px; }
 .backdrop { position: fixed; inset: 0; background: rgba(0,0,0,.65); z-index: 15; }
 .top-left { display: flex; align-items: center; gap: 12px; }
@@ -225,8 +230,8 @@ nav.side a[aria-current="page"] { background: rgba(51,255,102,.12); border-left-
 .cs-list li:last-child { border-bottom: 0; }
 .cs-list li .alt { color: var(--muted); }
 .cs-list li small { display: block; color: var(--muted); }
-.cs-list li:hover { background: rgba(51,255,102,.07); }
-.cs-list li.active { background: rgba(51,255,102,.14); outline: 2px solid var(--fg); outline-offset: -2px; }
+.cs-list li:hover { background: rgba(var(--fg-rgb), .07); }
+.cs-list li.active { background: rgba(var(--fg-rgb), .14); outline: 2px solid var(--fg); outline-offset: -2px; }
 
 /* ---------- Zeitstrahl ---------- */
 .tl-scroll { overflow-x: auto; padding-bottom: 6px; }
@@ -249,7 +254,7 @@ table.offs td, table.offs th { padding: 6px; border-bottom: 1px dashed var(--bor
 table.offs th { color: var(--muted); font-weight: normal; border-bottom: 1px solid var(--border); }
 table.offs td.n { white-space: nowrap; font-weight: bold; }
 table.offs td.t { white-space: nowrap; font-variant-numeric: tabular-nums; }
-table.offs tr.me td { background: rgba(255,210,63,.08); }
+table.offs tr.me td { background: rgba(var(--warn-rgb), .08); }
 table.offs tr.me td.n { color: var(--warn); }
 table.offs .note { display: block; color: var(--warn); font-size: .82rem; }
 table.offs tr.empty td { color: var(--muted); }
@@ -257,13 +262,13 @@ table.offs tr.empty td { color: var(--muted); }
 .calc-grid label { color: var(--muted); }
 .calc-grid .ctl { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; min-width: 0; }
 .calc-grid select { max-width: 100%; flex: 1 1 260px; }
-table.out tr.src td { background: rgba(51,255,102,.06); }
+table.out tr.src td { background: rgba(var(--fg-rgb), .06); }
 
 @media (max-width: 800px) {
   .layout { grid-template-columns: minmax(0, 1fr); }
   .menu-btn { display: inline-block; position: relative; z-index: 30; background: var(--panel); }
   nav.side {
-    position: fixed; top: 0; left: 0; bottom: 0; z-index: 20; width: min(80vw, 280px);
+    position: fixed; top: 0; left: 0; bottom: 0; z-index: 20; width: min(calc(80 * var(--ep-vw, 1vw)), 280px);
     border-radius: 0; padding: 64px 10px 10px; transform: translateX(-105%); transition: transform .2s ease;
     visibility: hidden;
   }
@@ -283,7 +288,7 @@ table.out tr.src td { background: rgba(51,255,102,.06); }
   .calc-grid .ctl { margin-bottom: 8px; }
   .phases b { display: block; }
   table.offs td, table.offs th { padding: 5px 3px; }
-  body { font-size: 14px; }
+  body { font-size: calc(14px * var(--ep-fs, 1)); }
   .panel { padding: 12px; }
   dl.kv { grid-template-columns: 1fr; gap: 0; }
   dl.kv dd { margin-bottom: 8px; }
@@ -295,50 +300,50 @@ table.out tr.src td { background: rgba(51,255,102,.06); }
 }
 
 /* ---------- Feedback: Knopf und Dialog (gleicher Block in index.html und about.html) ---------- */
-button.fb-open { font: inherit; line-height: inherit; padding: 0; margin: 0; border: 0; border-bottom: 1px dotted var(--border); border-radius: 0; background: none; cursor: pointer; }
+button.fb-open, button.ep-disp-open { font: inherit; line-height: inherit; padding: 0; margin: 0; border: 0; border-bottom: 1px dotted var(--border); border-radius: 0; background: none; cursor: pointer; }
 html.fb-lock { overflow: hidden; scrollbar-gutter: stable; }
 dialog.fb {
   padding: 0; border: 1px solid var(--fg); border-radius: 4px; background: var(--panel); color: var(--fg-soft);
-  box-shadow: 0 0 18px rgba(51,255,102,.18), 0 12px 40px rgba(0,0,0,.6); width: 560px; max-width: calc(100vw - 24px);
+  box-shadow: 0 0 18px rgba(var(--fg-rgb), .18), 0 12px 40px rgba(0,0,0,.6); width: 560px; max-width: calc(100vw - 24px);
   max-height: calc(100vh - 24px); max-height: calc(100dvh - 24px); overflow: hidden; overscroll-behavior: contain;
-  font-family: var(--mono); font-size: 15px; line-height: 1.45; text-align: left;
+  font-family: var(--mono); font-size: calc(15px * var(--ep-fs, 1)); line-height: 1.45; text-align: left;
 }
 dialog.fb::backdrop { background: rgba(0,0,0,.72); }
 .fb-box { display: flex; flex-direction: column; max-height: calc(100vh - 26px); max-height: calc(100dvh - 26px); }
 .fb-head { display: flex; align-items: center; gap: 8px; padding: 6px 6px 6px 16px; border-bottom: 1px dashed var(--border); flex: none; }
-dialog.fb .fb-head h2 { flex: 1 1 auto; min-width: 0; margin: 0; font-size: 17px; line-height: 1.3; color: var(--fg); text-shadow: var(--glow); border-radius: 3px; }
+dialog.fb .fb-head h2 { flex: 1 1 auto; min-width: 0; margin: 0; font-size: calc(17px * var(--ep-fs, 1)); line-height: 1.3; color: var(--fg); text-shadow: var(--glow); border-radius: 3px; }
 dialog.fb .fb-head h2::before { content: none; }
 dialog.fb .fb-head h2:focus { outline: none; }
 dialog.fb .fb-head h2:focus-visible { outline: 2px solid var(--fg); outline-offset: 2px; }
 .fb-gt { color: var(--dim); text-shadow: none; }
-dialog.fb .fb-head button.fb-x { order: 2; flex: none; min-width: 44px; min-height: 44px; padding: 0 10px; border: 0; border-radius: 3px; background: transparent; color: var(--muted); font: inherit; font-size: 26px; line-height: 1; cursor: pointer; }
-dialog.fb .fb-head button.fb-x:hover { background: rgba(51,255,102,.1); color: var(--fg); }
+dialog.fb .fb-head button.fb-x { order: 2; flex: none; min-width: 44px; min-height: 44px; padding: 0 10px; border: 0; border-radius: 3px; background: transparent; color: var(--muted); font: inherit; font-size: calc(26px * var(--ep-fs, 1)); line-height: 1; cursor: pointer; }
+dialog.fb .fb-head button.fb-x:hover { background: rgba(var(--fg-rgb), .1); color: var(--fg); }
 .fb-body { padding: 12px 16px 4px; overflow-y: auto; overscroll-behavior: contain; min-height: 0; }
 .fb-f { margin: 0 0 12px; }
-dialog.fb .fb-lb { display: block; margin: 0 0 4px; font-size: 14px; font-weight: bold; color: var(--fg); }
-.fb-hint { margin: 0 0 6px; font-size: 13px; color: var(--muted); }
+dialog.fb .fb-lb { display: block; margin: 0 0 4px; font-size: calc(14px * var(--ep-fs, 1)); font-weight: bold; color: var(--fg); }
+.fb-hint { margin: 0 0 6px; font-size: calc(13px * var(--ep-fs, 1)); color: var(--muted); }
 dialog.fb .fb-body select, dialog.fb .fb-body input.fb-in, dialog.fb .fb-body textarea {
   display: block; width: 100%; max-width: 100%; height: auto; margin: 0; box-sizing: border-box;
-  font: inherit; font-size: 16px; line-height: 1.4; /* mind. 16 px: kein Hineinzoomen auf dem iPhone */
-  padding: 8px 10px; border: 1px solid var(--border); border-radius: 3px; background: #020402; color: var(--fg);
+  font: inherit; font-size: max(16px, calc(16px * var(--ep-fs, 1))); line-height: 1.4; /* mind. 16 px: kein Hineinzoomen auf dem iPhone */
+  padding: 8px 10px; border: 1px solid var(--input-border); border-radius: 3px; background: var(--input-bg); color: var(--fg);
 }
 dialog.fb .fb-body textarea { resize: vertical; min-height: 7.5em; }
 dialog.fb .fb-body select:focus, dialog.fb .fb-body input.fb-in:focus, dialog.fb .fb-body textarea:focus { border-color: var(--fg); outline: 2px solid var(--fg); outline-offset: 1px; box-shadow: var(--glow); }
 dialog.fb .fb-body [aria-invalid="true"] { border-color: var(--warn); }
-dialog.fb label.fb-chk { display: flex; align-items: flex-start; gap: 8px; margin: 0; font-size: 15px; font-weight: bold; color: var(--fg); cursor: pointer; }
+dialog.fb label.fb-chk { display: flex; align-items: flex-start; gap: 8px; margin: 0; font-size: calc(15px * var(--ep-fs, 1)); font-weight: bold; color: var(--fg); cursor: pointer; }
 dialog.fb .fb-chk input { width: 20px; height: 20px; flex: none; margin: 1px 0 0; padding: 0; accent-color: var(--fg); }
 .fb-chk + .fb-hint { margin: 4px 0 0 28px; }
-.fb-note { margin: 0 0 12px; padding: 8px 12px; border-left: 3px solid var(--warn); background: rgba(255,210,63,.06); font-size: 14px; color: var(--fg-soft); }
-.fb-pre { margin: 0; padding: 8px 10px; max-height: 12em; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; font-family: var(--mono); font-size: 13px; line-height: 1.4; background: #020402; color: var(--fg-soft); border: 1px solid var(--border); border-radius: 3px; }
-.fb-long { margin: 6px 0 0; font-size: 13px; color: var(--warn); }
+.fb-note { margin: 0 0 12px; padding: 8px 12px; border-left: 3px solid var(--warn); background: rgba(var(--warn-rgb), .06); font-size: calc(14px * var(--ep-fs, 1)); color: var(--fg-soft); }
+.fb-pre { margin: 0; padding: 8px 10px; max-height: 12em; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; font-family: var(--mono); font-size: calc(13px * var(--ep-fs, 1)); line-height: 1.4; background: var(--input-bg); color: var(--fg-soft); border: 1px solid var(--border); border-radius: 3px; }
+.fb-long { margin: 6px 0 0; font-size: calc(13px * var(--ep-fs, 1)); color: var(--warn); }
 .fb-act { display: flex; flex-wrap: wrap; gap: 8px; padding: 10px 16px 2px; border-top: 1px dashed var(--border); flex: none; }
-dialog.fb .fb-act button { flex: 1 1 180px; min-height: 44px; margin: 0; padding: 8px 14px; border: 1px solid var(--fg); border-radius: 3px; font: inherit; font-size: 15px; font-weight: bold; line-height: 1.3; cursor: pointer; }
+dialog.fb .fb-act button { flex: 1 1 180px; min-height: 44px; margin: 0; padding: 8px 14px; border: 1px solid var(--fg); border-radius: 3px; font: inherit; font-size: calc(15px * var(--ep-fs, 1)); font-weight: bold; line-height: 1.3; cursor: pointer; }
 dialog.fb .fb-act button.fb-gh { background: var(--fg); color: var(--bg); }
 dialog.fb .fb-act button.fb-gh:hover { background: var(--fg-soft); border-color: var(--fg-soft); }
 dialog.fb .fb-act button.fb-cp { background: transparent; color: var(--fg); }
-dialog.fb .fb-act button.fb-cp:hover { background: rgba(51,255,102,.1); }
+dialog.fb .fb-act button.fb-cp:hover { background: rgba(var(--fg-rgb), .1); }
 dialog.fb button:focus-visible, .fb-pre:focus-visible, .fb-chk input:focus-visible { outline: 2px solid var(--fg); outline-offset: 2px; }
-.fb-status { margin: 0; padding: 2px 16px 10px; min-height: 1.6em; font-size: 14px; font-weight: bold; color: var(--fg); flex: none; }
+.fb-status { margin: 0; padding: 2px 16px 10px; min-height: 1.6em; font-size: calc(14px * var(--ep-fs, 1)); font-weight: bold; color: var(--fg); flex: none; }
 .fb-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 @media (max-width: 600px) {
   dialog.fb {
@@ -353,6 +358,962 @@ dialog.fb button:focus-visible, .fb-pre:focus-visible, .fb-chk input:focus-visib
 }
 @media print { dialog.fb, button.fb-open { display: none !important; } }
 </style>
+<!-- EP-DISPLAY BEGIN -->
+<!-- Anzeige-Einstellungen (Barrierefreiheit): Farbschema, eigene Farben mit Kontrastprüfung, Schrift, Rahmen, Zoom, Bedienung.
+     Dieser Block steht byte-gleich in index.html und about.html. Vorlage ist index.html; nach einer Änderung
+     „node tools/sync-display.mjs“ ausführen. Speichert nur im Browser (localStorage „epochalypse.display“), sendet nichts,
+     lädt nichts nach. Ohne Einstellungen ändert er nichts an der Seite. -->
+<style id="ep-disp-base">
+@media screen {
+  html.ep-fw body { font-weight: var(--ep-fwb); }
+  html.ep-lh body, html.ep-lh p, html.ep-lh li, html.ep-lh td, html.ep-lh th, html.ep-lh dd, html.ep-lh dt, html.ep-lh summary, html.ep-lh label, html.ep-lh .hint, html.ep-lh .sub { line-height: var(--ep-lh) !important; }
+  html.ep-ls body * { letter-spacing: var(--ep-ls) !important; }
+  html.ep-ws body * { word-spacing: var(--ep-ws) !important; }
+  /* Effekte aus: kein Leuchten, keine Scanlines, kein blinkender Cursor */
+  html.ep-nofx body::after { display: none !important; }
+  html.ep-nofx body { background: var(--bg) !important; }
+  html.ep-nofx *, html.ep-nofx *::before, html.ep-nofx *::after { text-shadow: none !important; }
+  html.ep-nofx .cursor { animation: none !important; }
+  html.ep-nofx dialog { box-shadow: 0 12px 40px rgba(0, 0, 0, .45) !important; }
+  html.ep-focus :focus-visible, html.ep-focus .switch input:focus-visible + span { outline: var(--ep-fwid, 2px) solid var(--ep-focus, var(--fg)) !important; outline-offset: 2px !important; }
+  html.ep-ul a, html.ep-ul button.fb-open, html.ep-ul button.ep-disp-open, html.ep-ul button.linkbtn { text-decoration: underline !important; text-underline-offset: .15em; }
+  html.ep-ul .footer-links a, html.ep-ul .footer-data a, html.ep-ul footer a, html.ep-ul .top-nav a, html.ep-ul button.fb-open, html.ep-ul .footer-links button.ep-disp-open { border-bottom-color: transparent !important; }
+  html.ep-nomotion *, html.ep-nomotion *::before, html.ep-nomotion *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  /* Große Klickflächen: mindestens 44 × 44 Pixel */
+  html.ep-big button, html.ep-big select, html.ep-big input:not([type=checkbox]):not([type=radio]):not([type=range]), html.ep-big summary { min-height: 44px; }
+  html.ep-big .lang button { min-width: 44px; }
+  html.ep-big button.fb-open, html.ep-big button.ep-disp-open, html.ep-big .footer-links a, html.ep-big .footer-data a, html.ep-big footer a, html.ep-big .top-nav a, html.ep-big button.linkbtn { display: inline-flex; align-items: center; min-height: 44px; }
+  html.ep-big nav.side a, html.ep-big .cs-list li { display: flex; align-items: center; min-height: 44px; }
+  html.ep-big .seg label { min-height: 44px; }
+  html.ep-big input[type=checkbox], html.ep-big input[type=radio] { min-width: 22px; min-height: 22px; }
+  html.ep-big .switch label > span, html.ep-big .switch .sw-label { min-height: 44px; display: flex; align-items: center; justify-content: center; }
+  /* Rahmen: Stärke, Art, Rundung */
+  html.ep-bd :is(.panel, nav.side, .seg label, .tl, .cs-list, .progress, details.faq, .switch, dialog, .fb-pre, code, kbd, select, textarea, input:not([type=checkbox]):not([type=radio]):not([type=range]), button:not(.fb-open):not(.ep-disp-open):not(.linkbtn):not(.fb-x):not(.epd-x)) { border-width: var(--ep-bw) !important; border-style: var(--ep-bs) !important; }
+  .switches button.ep-disp-open { border-width: var(--ep-bw, 1px) !important; border-style: var(--ep-bs, solid) !important; }
+  html.ep-r0 :is(.panel, nav.side, .seg label, .tl, .cs-list, .progress, details.faq, .switch, .switch span, dialog, .fb-pre, code, kbd, select, textarea, input, button, mark) { border-radius: 0 !important; }
+  html.ep-r2 :is(.panel, nav.side, .tl, .cs-list, details.faq, .switch, dialog, .fb-pre, select, textarea, input:not([type=checkbox]):not([type=radio]):not([type=range]), button:not(.fb-open):not(.ep-disp-open):not(.linkbtn), .seg label) { border-radius: 10px !important; }
+  html.ep-r2 .switches button.ep-disp-open { border-radius: 10px !important; }
+  /* Größere Schrift: lange Zahlen und Zeilen dürfen umbrechen statt seitlich überzulaufen */
+  html.ep-sz body { overflow-wrap: anywhere; }
+  html.ep-sz td, html.ep-sz th { white-space: normal !important; overflow-wrap: anywhere; }
+  html.ep-sz .switch { flex-wrap: wrap; max-width: 100%; }
+  html.ep-sz .switch label > span, html.ep-sz .switch .sw-label { white-space: normal; }
+  html.ep-sz .switch .sw-label { border-right: 0; }
+  html.ep-sz .switches button.ep-disp-open { white-space: normal; }
+  /* Zoom: Fenster dürfen nicht größer als der sichtbare Bereich werden */
+  html.ep-zoom dialog { max-width: calc((100vw - 24px) / var(--ep-zoom)) !important; max-height: calc((100dvh - 24px) / var(--ep-zoom)) !important; }
+  html.ep-zoom dialog > div { max-height: calc((100dvh - 26px) / var(--ep-zoom)) !important; }
+  html.ep-lock { overflow: hidden; scrollbar-gutter: stable; }
+}
+@media print {
+  html { zoom: 1 !important; }
+  button.ep-disp-open, dialog.epd { display: none !important; }
+}
+/* ---------- Dialog „Anzeige“ ---------- */
+dialog.epd {
+  padding: 0; border: 1px solid var(--fg); border-radius: 4px; background: var(--panel); color: var(--fg-soft);
+  box-shadow: 0 0 18px rgba(var(--fg-rgb), .18), 0 12px 40px rgba(0, 0, 0, .6); width: 40rem; max-width: calc(100vw - 24px);
+  max-height: calc(100vh - 24px); max-height: calc(100dvh - 24px); overflow: hidden; overscroll-behavior: contain;
+  font-family: var(--mono); font-size: .9375rem; line-height: 1.45; text-align: left; overflow-wrap: break-word;
+}
+dialog.epd::backdrop { background: rgba(0, 0, 0, .72); }
+dialog.epd .epd-box { display: flex; flex-direction: column; max-height: calc(100vh - 26px); max-height: calc(100dvh - 26px); }
+dialog.epd .epd-head { display: flex; align-items: center; gap: 8px; padding: 6px 6px 6px 16px; border-bottom: 1px dashed var(--border); flex: none; }
+dialog.epd .epd-head h2 { flex: 1 1 auto; min-width: 0; margin: 0; font-size: 1.0625rem; line-height: 1.3; color: var(--fg); text-shadow: var(--glow); border-radius: 3px; }
+dialog.epd .epd-head h2::before { content: none; }
+dialog.epd .epd-head h2:focus { outline: none; }
+dialog.epd .epd-head h2:focus-visible { outline: 2px solid var(--fg); outline-offset: 2px; }
+dialog.epd .epd-gt { color: var(--dim); text-shadow: none; }
+dialog.epd button.epd-x { order: 2; flex: none; min-width: 44px; min-height: 44px; padding: 0 10px; border: 0; border-radius: 3px; background: transparent; color: var(--muted); font: inherit; font-size: 1.625rem; line-height: 1; cursor: pointer; }
+dialog.epd button.epd-x:hover { background: rgba(var(--fg-rgb), .1); color: var(--fg); }
+dialog.epd .epd-scroll { overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; padding: 4px 16px 16px; min-height: 0; }
+dialog.epd .epd-intro { margin: 10px 0 4px; font-size: .875rem; color: var(--muted); }
+dialog.epd section { border-top: 1px dashed var(--border); padding: 12px 0 4px; margin-top: 10px; }
+dialog.epd section:first-of-type { border-top: 0; margin-top: 0; }
+dialog.epd h3 { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 8px; font-size: 1rem; line-height: 1.3; color: var(--fg); }
+dialog.epd h3 .epd-rs { margin-left: auto; }
+dialog.epd fieldset { border: 0; margin: 0 0 8px; padding: 0; min-width: 0; }
+dialog.epd legend { padding: 0; margin: 0 0 4px; font-size: .875rem; font-weight: bold; color: var(--fg-soft); }
+dialog.epd label { display: flex; align-items: center; gap: 8px; margin: 0; color: var(--fg-soft); cursor: pointer; }
+dialog.epd .epd-row { display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; margin: 0 0 10px; }
+dialog.epd .epd-row > label { font-size: .875rem; font-weight: bold; cursor: default; }
+dialog.epd .epd-rng { display: flex; align-items: center; gap: 10px; }
+dialog.epd .epd-rng input { flex: 1 1 auto; min-width: 0; width: auto; margin: 0; padding: 0; accent-color: var(--fg); }
+dialog.epd output { flex: none; min-width: 4.5em; text-align: right; font-variant-numeric: tabular-nums; color: var(--fg); }
+dialog.epd select, dialog.epd input[type=text] { font: inherit; width: 100%; padding: 7px 9px; border: 1px solid var(--input-border); border-radius: 3px; background: var(--input-bg); color: var(--fg); min-width: 0; }
+dialog.epd input[type=checkbox], dialog.epd input[type=radio] { width: 18px; height: 18px; margin: 0; padding: 0; flex: none; accent-color: var(--fg); }
+dialog.epd .epd-opts { display: flex; flex-wrap: wrap; gap: 6px 16px; }
+dialog.epd .epd-schemes { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: 6px; }
+dialog.epd .epd-schemes label { padding: 6px 8px; border: 1px solid var(--border); border-radius: 3px; }
+dialog.epd .epd-schemes label:has(input:checked) { border-color: var(--fg); background: rgba(var(--fg-rgb), .1); }
+dialog.epd .epd-prev { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 2.6em; height: 1.7em; border-radius: 3px; border: 1px solid; font-weight: bold; font-size: .875rem; }
+dialog.epd .epd-chk { margin: 6px 0 2px; }
+dialog.epd .epd-note { margin: 4px 0 8px; font-size: .8125rem; color: var(--muted); }
+dialog.epd .epd-note:empty { display: none; }
+dialog.epd button.epd-b { font: inherit; font-size: .875rem; line-height: 1.25; margin: 0; padding: 6px 12px; min-height: 2rem; border: 1px solid var(--fg); border-radius: 3px; background: transparent; color: var(--fg); cursor: pointer; }
+dialog.epd button.epd-b:hover { background: rgba(var(--fg-rgb), .1); }
+dialog.epd button.epd-b.epd-main, dialog.epd button.epd-b[aria-pressed=true] { background: var(--fg); color: var(--bg); font-weight: bold; }
+dialog.epd button.epd-b.epd-danger { border-color: var(--err); color: var(--err); }
+dialog.epd button:focus-visible, dialog.epd input:focus-visible, dialog.epd select:focus-visible, dialog.epd [tabindex]:focus-visible { outline: 2px solid var(--fg); outline-offset: 2px; }
+dialog.epd .epd-colors { list-style: none; margin: 0; padding: 0; }
+dialog.epd .epd-colors > li { border-bottom: 1px dashed var(--border); padding: 6px 0; }
+dialog.epd .epd-crow { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+dialog.epd .epd-sw { flex: none; width: 1.6em; height: 1.6em; border-radius: 3px; border: 1px solid var(--input-border); }
+dialog.epd .epd-cname { flex: 1 1 12em; min-width: 0; }
+dialog.epd .epd-crow code { font-family: inherit; font-size: .8125rem; color: var(--muted); background: none; border: 0; padding: 0; }
+dialog.epd .epd-pick { margin: 8px 0 4px; padding: 10px; border: 1px solid var(--border); border-radius: 3px; background: var(--input-bg); }
+dialog.epd .epd-svw { position: relative; height: 150px; border-radius: 3px; touch-action: none; cursor: crosshair; border: 1px solid var(--input-border); }
+dialog.epd .epd-sv { position: absolute; inset: 0; border-radius: 2px; background: linear-gradient(to top, #000, rgba(0, 0, 0, 0)), linear-gradient(to right, #fff, rgba(255, 255, 255, 0)); }
+dialog.epd .epd-dot { position: absolute; width: 18px; height: 18px; margin: -9px 0 0 -9px; border-radius: 50%; border: 2px solid #fff; box-shadow: 0 0 0 2px #000; pointer-events: none; }
+dialog.epd .epd-hue { width: 100%; margin: 10px 0 6px; accent-color: var(--fg); }
+dialog.epd .epd-fields { display: grid; grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr)); gap: 6px 10px; }
+dialog.epd .epd-fields label { display: grid; gap: 2px; font-size: .8125rem; font-weight: bold; }
+dialog.epd .epd-fields input { padding: 6px 8px; }
+dialog.epd .epd-swl { display: flex; flex-wrap: wrap; gap: 4px; margin: 8px 0; padding: 0; list-style: none; }
+dialog.epd .epd-swl button { width: 30px; height: 30px; min-height: 0; padding: 0; border-radius: 3px; border: 1px solid var(--input-border); cursor: pointer; }
+dialog.epd .epd-err { color: var(--err); font-size: .8125rem; margin: 4px 0 0; }
+dialog.epd .epd-err:empty { display: none; }
+dialog.epd .epd-check { list-style: none; margin: 0; padding: 0; font-size: .875rem; }
+dialog.epd .epd-check li { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; padding: 4px 0; border-bottom: 1px dashed var(--border); }
+dialog.epd .epd-check .epd-cl { flex: 1 1 12em; min-width: 0; }
+dialog.epd .epd-check .epd-r { font-variant-numeric: tabular-nums; min-width: 4.5em; text-align: right; }
+dialog.epd .epd-check .epd-st { font-weight: bold; min-width: 7em; }
+dialog.epd .epd-check .ok { color: var(--fg); }
+dialog.epd .epd-check .bad { color: var(--err); }
+dialog.epd .epd-sum { margin: 6px 0 0; font-weight: bold; color: var(--fg); }
+dialog.epd .epd-zooms { display: flex; flex-wrap: wrap; gap: 4px; }
+dialog.epd .epd-zooms button.epd-b { min-width: 3.8em; padding: 6px; }
+dialog.epd .epd-confirm { margin: 8px 0 0; padding: 10px; border: 1px solid var(--err); border-radius: 3px; display: flex; flex-wrap: wrap; gap: 8px; }
+dialog.epd .epd-confirm[hidden] { display: none; }
+dialog.epd .epd-confirm p { margin: 0; flex-basis: 100%; }
+dialog.epd .epd-store { font-size: .8125rem; color: var(--muted); margin: 14px 0 0; }
+dialog.epd .epd-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; margin: 0; padding: 0; }
+html.ep-big dialog.epd button.epd-b, html.ep-big dialog.epd .epd-schemes label, html.ep-big dialog.epd .epd-opts label, html.ep-big dialog.epd .epd-chk { min-height: 44px; }
+html.ep-big dialog.epd .epd-swl button { width: 44px; height: 44px; }
+@media (max-width: 600px) {
+  dialog.epd {
+    width: 100%; max-width: 100%; margin: auto 0 0; border-radius: 6px 6px 0 0; border-bottom: none;
+    max-height: calc(100vh - 12px); max-height: calc(100dvh - 12px);
+    padding-bottom: env(safe-area-inset-bottom); padding-left: env(safe-area-inset-left); padding-right: env(safe-area-inset-right);
+  }
+  dialog.epd .epd-box { max-height: calc(100vh - 14px); max-height: calc(100dvh - 14px); }
+  dialog.epd .epd-scroll { padding: 4px 12px 14px; }
+  dialog.epd .epd-schemes { grid-template-columns: minmax(0, 1fr); }
+}
+/* Eingabefelder im Dialog am Handy/iPhone mindestens 16 px (sonst zoomt Safari hinein) */
+@media screen and (max-width: 600px), screen and (hover: none) and (pointer: coarse) {
+  dialog.epd select, dialog.epd input[type=text] { font-size: max(calc(16px / var(--ep-zoom, 1)), 1rem) !important; }
+}
+</style>
+<script>
+(function () {
+  'use strict';
+  var KEY = 'epochalypse.display';
+  var root = document.documentElement;
+
+  // ------------------------------------------------------------------ Werte
+  var ZOOMS = [0.5, 0.67, 0.75, 0.8, 0.9, 1, 1.1, 1.25, 1.5, 1.75, 2, 2.5, 3];
+  var LH = [0, 1.2, 1.4, 1.5, 1.6, 1.8, 2];
+  var BS = ['solid', 'dashed', 'dotted', 'double'];
+  var RADII = ['std', 'square', 'round'];
+  var FOCUS = [0, 2, 3, 4, 5, 6];
+  var WEIGHTS = [400, 600, 700];
+  var DEF = {
+    v: 1, scheme: 'green', colors: {}, noFx: null, contrast: false,
+    font: 'mono', customFont: '', fontScale: 1, fontWeight: 400, lineHeight: 0, letterSpacing: 0, wordSpacing: 0,
+    borderWidth: 1, borderStyle: 'solid', radius: 'std', strongBorders: false, focusWidth: 0,
+    zoom: 1, underlineLinks: false, bigTargets: false, noMotion: false
+  };
+  // Eigene Farben: Platz → CSS-Variable
+  var SLOTS = ['bg', 'panel', 'fg', 'soft', 'muted', 'border', 'warn', 'err', 'focus'];
+  // [id, Schriftstapel, Name(n) für die Prüfung „installiert?“] – nur installierte Schriften, nichts wird geladen
+  var FONTS = [
+    ['mono', null, null],
+    ['verdana', 'Verdana, Geneva, sans-serif', ['Verdana']],
+    ['arial', 'Arial, Helvetica, sans-serif', ['Arial']],
+    ['georgia', 'Georgia, "Times New Roman", serif', ['Georgia']],
+    ['comic', '"Comic Sans MS", "Comic Sans", "Comic Neue", sans-serif', ['Comic Sans MS']],
+    ['atkinson', '"Atkinson Hyperlegible", "Atkinson Hyperlegible Next", sans-serif', ['Atkinson Hyperlegible', 'Atkinson Hyperlegible Next']],
+    ['custom', null, null]
+  ];
+
+  // Farbschemas. Alle Paare geprüft auf WCAG AA: Text 4,5:1, Rahmen/Bedienelemente/Zeichen 3:1.
+  // green = Standard der Seite (Farben aus dem CSS der Seite). fx = Effekte (Leuchten, Scanlines, Cursor) von vornherein an.
+  var SCHEMES = {
+    green: { fx: true, v: null },
+    amber: { fx: true, v: {
+      bg: '#0a0700', panel: '#130d02', fg: '#ffb000', 'fg-soft': '#ffd27a', dim: '#c98a00', muted: '#b08a45', border: '#80590f',
+      'input-border': '#9a6c14', 'input-bg': '#060400', warn: '#fff0a8', err: '#ff7a5c', focus: '#ffb000',
+      strong: '#ffe3a8', 'link-hover': '#ffe3a8', 'faq-bg': '#0f0a02', picker: 'invert(.7) sepia(1) saturate(4) hue-rotate(-5deg)' } },
+    white: { fx: true, v: {
+      bg: '#000000', panel: '#0d0d0d', fg: '#ececec', 'fg-soft': '#ffffff', dim: '#a6a6a6', muted: '#b3b3b3', border: '#6b6b6b',
+      'input-border': '#8f8f8f', 'input-bg': '#000000', warn: '#ffd23f', err: '#ff7b72', focus: '#ffffff',
+      strong: '#ffffff', 'link-hover': '#ffffff', 'faq-bg': '#080808', picker: 'invert(1)' } },
+    bw: { fx: false, light: true, v: {
+      bg: '#ffffff', panel: '#ffffff', fg: '#000000', 'fg-soft': '#1a1a1a', dim: '#4d4d4d', muted: '#4a4a4a', border: '#8c8c8c',
+      'input-border': '#595959', 'input-bg': '#ffffff', warn: '#8a4b00', err: '#b00020', focus: '#0050c8',
+      strong: '#000000', 'link-hover': '#333333', 'faq-bg': '#f7f7f7', picker: 'none' } },
+    paper: { fx: false, light: true, v: {
+      bg: '#f4f1e6', panel: '#fffdf5', fg: '#0b5d1e', 'fg-soft': '#1f3d27', dim: '#3b6b47', muted: '#4f5f53', border: '#738a79',
+      'input-border': '#647d6a', 'input-bg': '#ffffff', warn: '#7a4a00', err: '#a4161a', focus: '#0b5d1e',
+      strong: '#14301c', 'link-hover': '#06401a', 'faq-bg': '#faf8ef', picker: 'none' } },
+    hc: { fx: false, v: {
+      bg: '#000000', panel: '#000000', fg: '#ffff00', 'fg-soft': '#ffffff', dim: '#ffff00', muted: '#e6e6e6', border: '#ffff00',
+      'input-border': '#ffff00', 'input-bg': '#000000', warn: '#00ffff', err: '#ff9a9a', focus: '#ff66ff',
+      strong: '#ffffff', 'link-hover': '#ffffff', 'faq-bg': '#000000', picker: 'invert(1)' } }
+  };
+  var SCHEME_ORDER = ['green', 'amber', 'white', 'bw', 'paper', 'hc'];
+  var VARS = ['bg', 'panel', 'fg', 'fg-soft', 'dim', 'muted', 'border', 'input-border', 'input-bg', 'warn', 'err'];
+
+  // ------------------------------------------------------------------ Texte (Deutsch und Englisch)
+  var TXT = {
+    de: {
+      open: 'Anzeige', close: 'Anzeige-Einstellungen schließen', closeTitle: 'Schließen (Esc)',
+      intro: 'Änderungen wirken sofort und gelten für Epochalypse und die Seite „Über“. Sie werden nur in diesem Browser gespeichert. Der Druck bleibt immer im Standard.',
+      secScheme: 'Farbschema',
+      schemes: { green: 'Terminal grün (Standard)', amber: 'Bernstein (alter CRT-Monitor)', white: 'Weiß auf Schwarz', bw: 'Schwarz auf Weiß', paper: 'Papier (Dunkelgrün auf hellem Grund)', hc: 'Hoher Kontrast (Gelb auf Schwarz)' },
+      fx: 'Effekte aus (Leuchten, Scanlines, blinkender Cursor)', fxHint: 'Bei „Schwarz auf Weiß“, „Papier“ und „Hoher Kontrast“ sind die Effekte von vornherein aus.',
+      contrastUp: 'Kontrast erhöhen', contrastUpHint: 'Gedämpfte Texte und Zeichen in kräftiger Farbe, alle Rahmen deutlich.',
+      secColors: 'Eigene Farben', colorsHint: 'Eigene Farben gelten zusätzlich zum gewählten Farbschema. Was du nicht änderst, passt sich an.',
+      slots: { bg: 'Hintergrund', panel: 'Flächen (Kästen, Fenster)', fg: 'Text und Akzent', soft: 'Heller Text (Überschriften)', muted: 'Gedämpfter Text', border: 'Rahmen', warn: 'Hinweise', err: 'Fehler', focus: 'Fokusrahmen (Tastatur)' },
+      std: 'Standard', change: 'Ändern', toStd: 'Standard', toStdLabel: function (s) { return s + ' auf Standard'; }, done: 'Fertig',
+      sv: 'Sättigung und Helligkeit', svText: function (s, v) { return 'Sättigung ' + s + ' %, Helligkeit ' + v + ' %'; }, hue: 'Farbton',
+      hex: 'HEX', rgb: 'RGB', hsl: 'HSL', name: 'Farbname', near: 'nächster Farbname', bad: 'Unbekannte Farbe – bitte z. B. #1a2b3c, rgb(26, 43, 60), hsl(210, 40%, 17%) oder navy eingeben.', swatches: 'Schnellauswahl',
+      pickerFor: function (s) { return 'Farbwähler: ' + s; }, svKeys: 'Pfeiltasten: Sättigung (links/rechts) und Helligkeit (hoch/runter), mit Umschalt in größeren Schritten.',
+      secCheck: 'Kontrastprüfung (WCAG 2.2)', aaa: 'AAA ✓', aa: 'AA ✓', fail: 'zu schwach ✗', fix: 'Verbessern', fixLabel: function (r) { return 'Verbessern: ' + r; }, need: 'mindestens',
+      allOk: 'Alle Prüfungen bestanden.', nFail: function (n) { return n === 1 ? '1 Prüfung ist zu schwach.' : n + ' Prüfungen sind zu schwach.'; },
+      failHint: 'Tipp: „Verbessern“ passt die betroffene Farbe an. Sonst hilft „Kontrast erhöhen“ oder das Schema „Hoher Kontrast“.',
+      rows: { text: 'Text auf Hintergrund', textPanel: 'Text auf Flächen', soft: 'Heller Text', muted: 'Gedämpfter Text', dim: 'Zeichen wie „>“ und „$“', field: 'Rahmen der Eingabefelder', fieldIn: 'Rahmen der Eingabefelder (innen)', warn: 'Hinweise', err: 'Fehler', focus: 'Fokusrahmen' },
+      secFont: 'Schrift', font: 'Schriftart',
+      fonts: { mono: 'Monospace (Standard)', verdana: 'Verdana', arial: 'Arial', georgia: 'Georgia (mit Serifen)', comic: 'Comic Sans MS', atkinson: 'Atkinson Hyperlegible (falls installiert)', custom: 'Eigene installierte Schrift …' },
+      fontNote: 'Es werden nur Schriften verwendet, die auf diesem Gerät installiert sind. Nichts wird aus dem Internet geladen.',
+      customName: 'Name der installierten Schrift', customPh: 'z. B. Calibri', found: 'Schrift gefunden.', notFound: 'Nicht installiert – es wird die Standardschrift verwendet.', missing: 'Auf diesem Gerät nicht installiert – es wird eine Ersatzschrift verwendet.',
+      size: 'Schriftgröße', weight: 'Schriftstärke', w400: 'Normal', w600: 'Halbfett', w700: 'Fett',
+      lh: 'Zeilenabstand', lhStd: 'Standard', ls: 'Buchstabenabstand', ws: 'Wortabstand',
+      secBorder: 'Rahmen', bw: 'Rahmenstärke', bs: 'Rahmenart', bsNames: { solid: 'durchgezogen', dashed: 'gestrichelt', dotted: 'gepunktet', double: 'doppelt' },
+      radius: 'Ecken', radii: { std: 'Standard', square: 'eckig', round: 'rund' }, fw: 'Fokusrahmen (Tastatur)', fwStd: 'Standard', strong: 'Kräftige Rahmen',
+      secZoom: 'Zoom', zoomHint: 'Vergrößert oder verkleinert die ganze Seite. Der Zoom des Browsers (Strg + Plus/Minus, am Handy mit zwei Fingern) wirkt zusätzlich.',
+      zoomLabel: function (p) { return 'Zoom ' + p + ' %'; },
+      zoomCapped: function (e) { return 'Auf diesem Bildschirm wirken höchstens ' + e + ' %, damit die Seite nicht seitlich verrutscht. Für mehr: Schriftgröße erhöhen oder (am Handy) mit zwei Fingern zoomen.'; },
+      secUse: 'Bedienung', ul: 'Links unterstreichen', big: 'Große Klickflächen (mindestens 44 × 44 Pixel)', motion: 'Animationen ausschalten',
+      secReset: 'Zurücksetzen', resetSec: 'Abschnitt zurücksetzen', resetSecLabel: function (s) { return s + ': zurücksetzen'; }, resetAll: 'Alles zurücksetzen',
+      resetQ: 'Alle Anzeige-Einstellungen auf Standard zurücksetzen?', yes: 'Ja, zurücksetzen', no: 'Abbrechen',
+      resetDone: 'Alle Anzeige-Einstellungen sind zurückgesetzt.', secDone: function (s) { return s + ' zurückgesetzt.'; },
+      store: 'Gespeichert unter „epochalypse.display“ im Speicher dieses Browsers. Nichts wird gesendet.',
+      set: function (l, v) { return l + ': ' + v; }, on: 'ein', off: 'aus', pct: ' %', dec: ','
+    },
+    en: {
+      open: 'Display', close: 'Close display settings', closeTitle: 'Close (Esc)',
+      intro: 'Changes take effect immediately and apply to Epochalypse and the “About” page. They are stored in this browser only. Printing always stays standard.',
+      secScheme: 'Colour scheme',
+      schemes: { green: 'Terminal green (standard)', amber: 'Amber (old CRT monitor)', white: 'White on black', bw: 'Black on white', paper: 'Paper (dark green on a light background)', hc: 'High contrast (yellow on black)' },
+      fx: 'Effects off (glow, scanlines, blinking cursor)', fxHint: 'With “Black on white”, “Paper” and “High contrast” the effects are off from the start.',
+      contrastUp: 'Increase contrast', contrastUpHint: 'Muted texts and symbols in a strong colour, all borders clearly visible.',
+      secColors: 'Custom colours', colorsHint: 'Custom colours apply on top of the chosen colour scheme. Whatever you do not change adapts.',
+      slots: { bg: 'Background', panel: 'Surfaces (boxes, windows)', fg: 'Text and accent', soft: 'Light text (headings)', muted: 'Muted text', border: 'Borders', warn: 'Notices', err: 'Errors', focus: 'Focus outline (keyboard)' },
+      std: 'Standard', change: 'Change', toStd: 'Standard', toStdLabel: function (s) { return s + ' to standard'; }, done: 'Done',
+      sv: 'Saturation and brightness', svText: function (s, v) { return 'Saturation ' + s + ' %, brightness ' + v + ' %'; }, hue: 'Hue',
+      hex: 'HEX', rgb: 'RGB', hsl: 'HSL', name: 'Colour name', near: 'nearest colour name', bad: 'Unknown colour – please enter e.g. #1a2b3c, rgb(26, 43, 60), hsl(210, 40%, 17%) or navy.', swatches: 'Quick selection',
+      pickerFor: function (s) { return 'Colour picker: ' + s; }, svKeys: 'Arrow keys: saturation (left/right) and brightness (up/down); hold Shift for bigger steps.',
+      secCheck: 'Contrast check (WCAG 2.2)', aaa: 'AAA ✓', aa: 'AA ✓', fail: 'too weak ✗', fix: 'Improve', fixLabel: function (r) { return 'Improve: ' + r; }, need: 'at least',
+      allOk: 'All checks passed.', nFail: function (n) { return n === 1 ? '1 check is too weak.' : n + ' checks are too weak.'; },
+      failHint: 'Tip: “Improve” adjusts the colour concerned. Otherwise try “Increase contrast” or the “High contrast” scheme.',
+      rows: { text: 'Text on background', textPanel: 'Text on surfaces', soft: 'Light text', muted: 'Muted text', dim: 'Symbols such as “>” and “$”', field: 'Input field borders', fieldIn: 'Input field borders (inside)', warn: 'Notices', err: 'Errors', focus: 'Focus outline' },
+      secFont: 'Font', font: 'Typeface',
+      fonts: { mono: 'Monospace (standard)', verdana: 'Verdana', arial: 'Arial', georgia: 'Georgia (serif)', comic: 'Comic Sans MS', atkinson: 'Atkinson Hyperlegible (if installed)', custom: 'Your own installed font …' },
+      fontNote: 'Only fonts installed on this device are used. Nothing is loaded from the internet.',
+      customName: 'Name of the installed font', customPh: 'e.g. Calibri', found: 'Font found.', notFound: 'Not installed – the standard font is used.', missing: 'Not installed on this device – a substitute font is used.',
+      size: 'Font size', weight: 'Font weight', w400: 'Normal', w600: 'Semibold', w700: 'Bold',
+      lh: 'Line spacing', lhStd: 'Standard', ls: 'Letter spacing', ws: 'Word spacing',
+      secBorder: 'Borders', bw: 'Border width', bs: 'Border style', bsNames: { solid: 'solid', dashed: 'dashed', dotted: 'dotted', double: 'double' },
+      radius: 'Corners', radii: { std: 'Standard', square: 'square', round: 'round' }, fw: 'Focus outline (keyboard)', fwStd: 'Standard', strong: 'Strong borders',
+      secZoom: 'Zoom', zoomHint: 'Enlarges or reduces the whole page. The browser zoom (Ctrl + plus/minus, pinch on phones) applies on top.',
+      zoomLabel: function (p) { return 'Zoom ' + p + ' %'; },
+      zoomCapped: function (e) { return 'On this screen at most ' + e + ' % takes effect so that the page does not need sideways scrolling. For more: increase the font size or (on phones) pinch to zoom.'; },
+      secUse: 'Operation', ul: 'Underline links', big: 'Large click areas (at least 44 × 44 pixels)', motion: 'Turn off animations',
+      secReset: 'Reset', resetSec: 'Reset section', resetSecLabel: function (s) { return s + ': reset'; }, resetAll: 'Reset everything',
+      resetQ: 'Reset all display settings to standard?', yes: 'Yes, reset', no: 'Cancel',
+      resetDone: 'All display settings have been reset.', secDone: function (s) { return s + ' reset.'; },
+      store: 'Stored as “epochalypse.display” in this browser’s storage. Nothing is sent.',
+      set: function (l, v) { return l + ': ' + v; }, on: 'on', off: 'off', pct: ' %', dec: '.'
+    }
+  };
+  function L() { return /^en/i.test(root.lang || '') ? TXT.en : TXT.de; }
+
+  // ------------------------------------------------------------------ Speicher
+  var S;
+  function clone(o) { return JSON.parse(JSON.stringify(o)); }
+  function pick(v, list, d) { return list.indexOf(v) >= 0 ? v : d; }
+  function num(v, a, b, d) { v = +v; return isFinite(v) && v >= a && v <= b ? v : d; }
+  function hexOk(x) { return typeof x === 'string' && /^#[0-9a-f]{6}$/.test(x) ? x : null; }
+  function sanitize(v) {
+    var s = clone(DEF);
+    if (!v || typeof v !== 'object') return s;
+    s.scheme = SCHEMES.hasOwnProperty(v.scheme) ? v.scheme : 'green';
+    SLOTS.forEach(function (k) { var h = hexOk(v.colors && v.colors[k]); if (h) s.colors[k] = h; });
+    s.noFx = v.noFx === true || v.noFx === false ? v.noFx : null;
+    s.contrast = v.contrast === true;
+    s.font = FONTS.some(function (f) { return f[0] === v.font; }) ? v.font : 'mono';
+    s.customFont = typeof v.customFont === 'string' ? v.customFont.replace(/[^\w \-.]/g, '').slice(0, 60) : '';
+    s.fontScale = Math.round(num(v.fontScale, 0.8, 2, 1) * 10) / 10;
+    s.fontWeight = pick(v.fontWeight, WEIGHTS, 400);
+    s.lineHeight = pick(v.lineHeight, LH, 0);
+    s.letterSpacing = Math.round(num(v.letterSpacing, 0, 0.12, 0) * 100) / 100;
+    s.wordSpacing = Math.round(num(v.wordSpacing, 0, 0.16, 0) * 100) / 100;
+    s.borderWidth = Math.round(num(v.borderWidth, 1, 4, 1));
+    s.borderStyle = pick(v.borderStyle, BS, 'solid');
+    s.radius = pick(v.radius, RADII, 'std');
+    s.strongBorders = v.strongBorders === true;
+    s.focusWidth = pick(v.focusWidth, FOCUS, 0);
+    s.zoom = pick(v.zoom, ZOOMS, 1);
+    s.underlineLinks = v.underlineLinks === true;
+    s.bigTargets = v.bigTargets === true;
+    s.noMotion = v.noMotion === true;
+    return s;
+  }
+  function load() { try { return sanitize(JSON.parse(localStorage.getItem(KEY))); } catch (e) { return clone(DEF); } }
+  function isDefault() { return JSON.stringify(S) === JSON.stringify(DEF); }
+  function save() { try { if (isDefault()) localStorage.removeItem(KEY); else localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* Speicher gesperrt */ } }
+  S = load();
+
+  // ------------------------------------------------------------------ Farbrechnung
+  function clamp(v, a, b) { return Math.min(b, Math.max(a, v)); }
+  function hexToRgb(h) { var n = parseInt(h.slice(1), 16); return [n >> 16 & 255, n >> 8 & 255, n & 255]; }
+  function rgbToHex(r, g, b) { return '#' + [r, g, b].map(function (v) { return ('0' + clamp(Math.round(v), 0, 255).toString(16)).slice(-2); }).join(''); }
+  function rgbToHsv(r, g, b) {
+    r /= 255; g /= 255; b /= 255;
+    var mx = Math.max(r, g, b), mn = Math.min(r, g, b), d = mx - mn, h = 0;
+    if (d) h = mx === r ? ((g - b) / d) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4;
+    return [(h * 60 + 360) % 360, mx ? d / mx : 0, mx];
+  }
+  function hsvToRgb(h, s, v) { function f(n) { var k = (n + h / 60) % 6; return (v - v * s * Math.max(0, Math.min(k, 4 - k, 1))) * 255; } return [f(5), f(3), f(1)]; }
+  function rgbToHsl(r, g, b) {
+    r /= 255; g /= 255; b /= 255;
+    var mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 2, d = mx - mn, h = 0, s = 0;
+    if (d) { s = d / (1 - Math.abs(2 * l - 1)); h = mx === r ? ((g - b) / d) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4; }
+    return [Math.round((h * 60 + 360) % 360), Math.round(s * 100), Math.round(l * 100)];
+  }
+  function lum(hex) {
+    var c = hexToRgb(hex).map(function (v) { v /= 255; return v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); });
+    return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
+  }
+  function contrast(a, b) { var x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); }
+  function mix(a, b, t) { var A = hexToRgb(a), B = hexToRgb(b); return rgbToHex(A[0] + (B[0] - A[0]) * t, A[1] + (B[1] - A[1]) * t, A[2] + (B[2] - A[2]) * t); }
+  function isLight(bg) { return contrast(bg, '#000000') > contrast(bg, '#ffffff'); }
+  // Vordergrund so lange Richtung Schwarz bzw. Weiß schieben, bis das Verhältnis erreicht ist
+  function ensure(fg, bg, ratio) {
+    if (contrast(fg, bg) >= ratio) return fg;
+    var target = isLight(bg) ? '#000000' : '#ffffff';
+    for (var t = 0.05; t < 1; t += 0.05) { var c = mix(fg, target, t); if (contrast(c, bg) >= ratio) return c; }
+    return target;
+  }
+  var ctx2d = null;
+  // akzeptiert #hex, #abc, rgb(), hsl() und CSS-Farbnamen; Ergebnis #rrggbb oder null
+  function parseAny(str) {
+    str = String(str || '').trim().toLowerCase();
+    if (!str) return null;
+    if (/^#?[0-9a-f]{6}$/.test(str)) return '#' + str.replace('#', '');
+    if (/^#?[0-9a-f]{3}$/.test(str)) return '#' + str.replace('#', '').split('').map(function (c) { return c + c; }).join('');
+    if (!/^[a-z]+$/.test(str) && !/^(rgb|hsl)a?\(/.test(str)) {
+      var m3 = str.match(/^(\d{1,3})\s*[,; ]\s*(\d{1,3})\s*[,; ]\s*(\d{1,3})$/);
+      if (m3) str = 'rgb(' + m3[1] + ',' + m3[2] + ',' + m3[3] + ')'; else return null;
+    }
+    if (!ctx2d) try { ctx2d = document.createElement('canvas').getContext('2d'); } catch (e) { return null; }
+    if (!ctx2d) return null;
+    ctx2d.fillStyle = '#010203'; ctx2d.fillStyle = str;
+    var v = ctx2d.fillStyle;
+    if (v === '#010203' && str !== 'rgb(1,2,3)') return null;
+    if (v.charAt(0) === '#') return v;
+    var m = v.match(/[\d.]+/g); return m ? rgbToHex(+m[0], +m[1], +m[2]) : null;
+  }
+  var NAMES = ('aliceblue antiquewhite aqua aquamarine azure beige bisque black blanchedalmond blue blueviolet brown burlywood cadetblue chartreuse chocolate coral ' +
+    'cornflowerblue cornsilk crimson cyan darkblue darkcyan darkgoldenrod darkgray darkgreen darkkhaki darkmagenta darkolivegreen darkorange darkorchid darkred ' +
+    'darksalmon darkseagreen darkslateblue darkslategray darkturquoise darkviolet deeppink deepskyblue dimgray dodgerblue firebrick floralwhite forestgreen fuchsia ' +
+    'gainsboro ghostwhite gold goldenrod gray green greenyellow honeydew hotpink indianred indigo ivory khaki lavender lavenderblush lawngreen lemonchiffon lightblue ' +
+    'lightcoral lightcyan lightgoldenrodyellow lightgray lightgreen lightpink lightsalmon lightseagreen lightskyblue lightslategray lightsteelblue lightyellow lime ' +
+    'limegreen linen magenta maroon mediumaquamarine mediumblue mediumorchid mediumpurple mediumseagreen mediumslateblue mediumspringgreen mediumturquoise ' +
+    'mediumvioletred midnightblue mintcream mistyrose moccasin navajowhite navy oldlace olive olivedrab orange orangered orchid palegoldenrod palegreen paleturquoise ' +
+    'palevioletred papayawhip peachpuff peru pink plum powderblue purple rebeccapurple red rosybrown royalblue saddlebrown salmon sandybrown seagreen seashell sienna ' +
+    'silver skyblue slateblue slategray snow springgreen steelblue tan teal thistle tomato turquoise violet wheat white whitesmoke yellow yellowgreen').split(' ');
+  var nameHex = null;
+  function nearestName(hex) {
+    if (!nameHex) nameHex = NAMES.map(function (n) { return [n, parseAny(n)]; }).filter(function (x) { return x[1]; });
+    var A = hexToRgb(hex), best = null, bd = 1e9;
+    nameHex.forEach(function (x) {
+      var B = hexToRgb(x[1]), d = Math.pow(A[0] - B[0], 2) * 0.3 + Math.pow(A[1] - B[1], 2) * 0.59 + Math.pow(A[2] - B[2], 2) * 0.11;
+      if (d < bd) { bd = d; best = x; }
+    });
+    return best ? best[0] + (bd < 1 ? '' : ' (≈)') : '';
+  }
+
+  // ------------------------------------------------------------------ Farben der Seite (Standard) einmal lesen
+  var PAGE = (function () {
+    var o = {}, cs = getComputedStyle(root);
+    VARS.concat(['strong', 'link-hover', 'faq-bg', 'mono']).forEach(function (k) { o[k] = cs.getPropertyValue('--' + k).trim(); });
+    VARS.forEach(function (k) { o[k] = parseAny(o[k]) || '#000000'; });
+    o.focus = o.fg;
+    return o;
+  })();
+
+  var EFF = null; // wirksame Farben (für Kontrastprüfung und Farbwähler)
+  function effFx() { return S.noFx === null ? SCHEMES[S.scheme].fx : !S.noFx; }
+  function computeVars() {
+    var sc = SCHEMES[S.scheme], cust = S.colors, k;
+    var hasCust = SLOTS.some(function (x) { return cust[x]; });
+    var o = {}, base = sc.v || PAGE;
+    for (k in base) o[k] = base[k];
+    if (!sc.v) { o.strong = o.strong || o['fg-soft']; o['link-hover'] = o['link-hover'] || o['fg-soft']; o['faq-bg'] = o['faq-bg'] || o.panel; }
+    var light = !!sc.light;
+    if (!sc.v && !hasCust && !S.contrast && !S.strongBorders) { EFF = o; return null; }
+    if (cust.bg) {
+      o.bg = cust.bg; light = isLight(cust.bg);
+      if (!cust.panel) o.panel = light ? mix(cust.bg, '#ffffff', 0.6) : mix(cust.bg, '#ffffff', 0.03);
+      o['input-bg'] = light ? mix(o.panel, '#ffffff', 0.7) : mix(cust.bg, '#000000', 0.5);
+    }
+    if (cust.panel) o.panel = cust.panel;
+    if (cust.bg || cust.panel) o['faq-bg'] = mix(o.bg, o.panel, 0.5);
+    if (cust.fg) {
+      o.fg = cust.fg;
+      if (!cust.soft) o['fg-soft'] = mix(cust.fg, light ? '#000000' : '#ffffff', 0.45);
+      o.dim = mix(cust.fg, o.panel, 0.3);
+      o.focus = cust.fg;
+    }
+    if (cust.soft) o['fg-soft'] = cust.soft;
+    if (cust.fg || cust.soft) { o.strong = o['fg-soft']; o['link-hover'] = o['fg-soft']; }
+    if (cust.bg || cust.panel || cust.fg) {
+      if (!cust.muted) o.muted = mix(o.fg, o.panel, 0.4);
+      if (!cust.border) { o.border = mix(o.panel, o.fg, 0.45); o['input-border'] = mix(o.panel, o.fg, 0.6); }
+      o.picker = light ? 'none' : 'invert(1)';
+    }
+    if (cust.muted) o.muted = cust.muted;
+    if (cust.border) { o.border = cust.border; o['input-border'] = cust.border; }
+    if (cust.warn) o.warn = cust.warn;
+    if (cust.err) o.err = cust.err;
+    if (cust.focus) o.focus = cust.focus;
+    if (S.contrast) {
+      if (!cust.muted) o.muted = o['fg-soft'];
+      o.dim = o.fg;
+      if (!cust.border) { o['input-border'] = ensure(o['input-border'], o.panel, 4.5); o.border = o['input-border']; }
+    }
+    if (S.strongBorders) o.border = o['input-border'];
+    // Abgeleitete Farben sicher lesbar halten; selbst gewählte Farben bleiben so, wie gewählt (die Prüfung zeigt sie an)
+    var T = S.contrast ? 7 : 4.5;
+    if (!cust.soft) o['fg-soft'] = ensure(ensure(o['fg-soft'], o.panel, T), o.bg, T);
+    if (!cust.muted) o.muted = ensure(ensure(o.muted, o.panel, T), o.bg, T);
+    o.dim = ensure(ensure(o.dim, o.panel, 3), o.bg, 3);
+    if (!cust.border) { o['input-border'] = ensure(ensure(o['input-border'], o.panel, 3), o['input-bg'], 3); if (S.strongBorders || S.contrast) o.border = o['input-border']; }
+    if (!cust.warn) o.warn = ensure(ensure(o.warn, o.panel, T), o.bg, T);
+    if (!cust.err) o.err = ensure(ensure(o.err, o.panel, T), o.bg, T);
+    if (!cust.focus) o.focus = ensure(o.focus, o.panel, 3);
+    o.light = light;
+    EFF = o;
+    return o;
+  }
+  function rgbList(h) { return hexToRgb(h).join(', '); }
+  function fontStack() {
+    if (S.font === 'custom') return S.customFont ? '"' + S.customFont + '", ' + PAGE.mono : null;
+    var f = FONTS.filter(function (x) { return x[0] === S.font; })[0];
+    return f && f[1];
+  }
+  // Wirksamer Zoom: höchstens so groß, dass die Seite noch mindestens 320 CSS-Pixel breit ist (WCAG 1.4.10)
+  function zoomCap() { var w = window.innerWidth || root.clientWidth || 1280; return Math.max(1, Math.floor(w / 320 * 100) / 100); }
+  function cssZoom() { return S.zoom > 1 ? Math.min(S.zoom, zoomCap()) : S.zoom; }
+
+  // Media-Abfragen der Seite (max-width/min-width) mit dem Zoom umrechnen: So wechselt die Seite wie beim
+  // Browser-Zoom ins schmale Layout. Die Originaltexte bleiben gemerkt und kommen bei 100 % zurück.
+  var media = null;
+  function scanMedia() {
+    media = [];
+    function walk(rules) {
+      for (var i = 0; i < rules.length; i++) {
+        var r = rules[i];
+        if (r.media && r.cssRules && /(min|max)-width\s*:\s*[\d.]+px/.test(r.media.mediaText)) media.push([r, r.media.mediaText]);
+        if (r.cssRules) walk(r.cssRules);
+      }
+    }
+    for (var i = 0; i < document.styleSheets.length; i++) { try { walk(document.styleSheets[i].cssRules); } catch (e) { /* fremdes Blatt */ } }
+  }
+  function setMedia(z) {
+    if (z === 1 && !media) return;
+    if (!media) scanMedia();
+    media.forEach(function (m) {
+      var t = z === 1 ? m[1] : m[1].replace(/((?:min|max)-width\s*:\s*)([\d.]+)px/g, function (_, a, n) { return a + Math.round(n * z * 100) / 100 + 'px'; });
+      if (m[0].media.mediaText !== t) m[0].media.mediaText = t;
+    });
+  }
+
+  var styleVars = document.createElement('style'); styleVars.id = 'ep-disp';
+  (document.head || root).appendChild(styleVars);
+  var curZoom = 1;
+
+  function apply() {
+    var v = computeVars(), d = [], k, fx = effFx();
+    if (v) {
+      VARS.forEach(function (n) { d.push('--' + n + ':' + v[n]); });
+      d.push('--fg-rgb:' + rgbList(v.fg), '--warn-rgb:' + rgbList(v.warn), '--strong:' + v.strong, '--link-hover:' + v['link-hover'], '--faq-bg:' + v['faq-bg'],
+        '--ep-focus:' + v.focus, 'color-scheme:' + (v.light ? 'light' : 'dark'));
+      if (v.picker) d.push('--picker-filter:' + v.picker);
+    }
+    if (!fx) d.push('--glow:none');
+    var stack = fontStack(), z = cssZoom();
+    if (stack) d.push('--mono:' + stack);
+    if (S.fontScale !== 1) d.push('font-size:' + Math.round(S.fontScale * 100) + '%', '--ep-fs:' + S.fontScale);
+    if (S.fontWeight !== 400) d.push('--ep-fwb:' + S.fontWeight);
+    if (S.lineHeight) d.push('--ep-lh:' + S.lineHeight);
+    if (S.letterSpacing) d.push('--ep-ls:' + S.letterSpacing + 'em');
+    if (S.wordSpacing) d.push('--ep-ws:' + S.wordSpacing + 'em');
+    var bd = S.borderWidth !== 1 || S.borderStyle !== 'solid';
+    if (bd) d.push('--ep-bw:' + S.borderWidth + 'px', '--ep-bs:' + S.borderStyle);
+    var focusOn = !!(S.focusWidth || S.colors.focus || (v && S.scheme !== 'green'));
+    if (focusOn) d.push('--ep-fwid:' + (S.focusWidth || 3) + 'px');
+    if (z !== 1) d.push('zoom:' + z, '--ep-zoom:' + z, '--ep-vw:calc(1vw / ' + z + ')');
+    var css = d.length ? '@media screen{:root:root{' + d.join(';') + '}}' : '';
+    if (styleVars.textContent !== css) styleVars.textContent = css;
+    var cl = root.classList;
+    cl.toggle('ep-nofx', !fx);
+    cl.toggle('ep-fw', S.fontWeight !== 400);
+    cl.toggle('ep-lh', !!S.lineHeight);
+    cl.toggle('ep-ls', !!S.letterSpacing);
+    cl.toggle('ep-ws', !!S.wordSpacing);
+    cl.toggle('ep-bd', bd);
+    cl.toggle('ep-r0', S.radius === 'square');
+    cl.toggle('ep-r2', S.radius === 'round');
+    cl.toggle('ep-focus', focusOn);
+    cl.toggle('ep-ul', S.underlineLinks);
+    cl.toggle('ep-big', S.bigTargets);
+    cl.toggle('ep-nomotion', S.noMotion);
+    cl.toggle('ep-zoom', z !== 1);
+    cl.toggle('ep-sz', z > 1 || S.fontScale > 1 || !!stack || S.fontWeight !== 400 || !!S.letterSpacing || !!S.wordSpacing || S.bigTargets);
+    if (!cl.length) root.removeAttribute('class');
+    setMedia(z);
+    var zChanged = z !== curZoom; curZoom = z;
+    try { document.dispatchEvent(new CustomEvent('ep-display')); } catch (e) { /* sehr alte Browser */ }
+    // Seiten, die Breiten messen (Sprachumschalter auf „Über“), neu messen lassen
+    if (zChanged || stack || S.fontScale !== 1) try { window.dispatchEvent(new Event('resize')); } catch (e) { /* egal */ }
+  }
+
+  // Inhalt für das Mini-Fenster (eigenes Dokument): Farben, Schrift, Effekte
+  function popupCss() {
+    var v = computeVarsActive() ? EFF : null, d = [], stack = fontStack();
+    if (v) {
+      ['bg', 'fg', 'fg-soft', 'muted', 'warn'].forEach(function (n) { d.push('--' + n + ':' + v[n]); });
+      d.push('--fg-rgb:' + rgbList(v.fg), 'color-scheme:' + (v.light ? 'light' : 'dark'));
+    }
+    if (stack) d.push('--mono:' + stack);
+    var css = d.length ? ':root{' + d.join(';') + '}' : '';
+    if (!effFx()) css += '#c,#u{text-shadow:none!important}';
+    return css;
+  }
+  function computeVarsActive() { return !!(SCHEMES[S.scheme].v || SLOTS.some(function (x) { return S.colors[x]; }) || S.contrast || S.strongBorders); }
+
+  apply();
+
+  // Druck: Media-Abfragen und Zoom wie im Standard
+  window.addEventListener('beforeprint', function () { setMedia(1); });
+  window.addEventListener('afterprint', function () { setMedia(cssZoom()); });
+  var rzT = null;
+  window.addEventListener('resize', function (e) {
+    if (S.zoom <= 1 || !e.isTrusted) return;
+    clearTimeout(rzT); rzT = setTimeout(function () { if (cssZoom() !== curZoom) { apply(); sync(); } }, 120);
+  });
+  // Änderung in einem anderen Tab (z. B. „Über“ und Epochalypse gleichzeitig offen), Zurück-Taste
+  window.addEventListener('storage', function (e) { if (e.key === KEY || e.key === null) { S = load(); apply(); sync(); } });
+  window.addEventListener('pageshow', function (e) { if (e.persisted) { S = load(); apply(); sync(); } });
+
+  // ------------------------------------------------------------------ Dialog
+  var dlg = null, opener = null, live = null, openPicker = null, lastFail = -1, liveTimer = null;
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function pct(v) { return Math.round(v * 100) + L().pct; }
+  function fmtNum(v, d) { return v.toFixed(d).replace('.', L().dec); }
+  function say(msg) {
+    if (!live) return;
+    clearTimeout(liveTimer);
+    live.textContent = '';
+    liveTimer = setTimeout(function () { live.textContent = msg; }, 60); // leeren und neu setzen: wird jedes Mal angesagt
+  }
+  function $(sel) { return dlg ? dlg.querySelector(sel) : null; }
+  function $$(sel) { return dlg ? Array.prototype.slice.call(dlg.querySelectorAll(sel)) : []; }
+
+  function build() {
+    var T = L();
+    var rad = function (name, k, val, label) { return '<label><input type="radio" name="' + name + '" data-k="' + k + '" value="' + val + '"> <span>' + label + '</span></label>'; };
+    var rng = function (id, label, k, min, max, step) {
+      return '<div class="epd-row"><label for="' + id + '">' + esc(label) + '</label><div class="epd-rng"><input type="range" id="' + id + '" data-k="' + k +
+        '" min="' + min + '" max="' + max + '" step="' + step + '"><output for="' + id + '" data-o="' + k + '"></output></div></div>';
+    };
+    var sel = function (id, label, k, opts, desc) {
+      return '<div class="epd-row"><label for="' + id + '">' + esc(label) + '</label><select id="' + id + '" data-k="' + k + '"' + (desc ? ' aria-describedby="' + desc + '"' : '') + '>' +
+        opts.map(function (o) { return '<option value="' + o[0] + '">' + esc(o[1]) + '</option>'; }).join('') + '</select></div>';
+    };
+    var chk = function (k, label, hint) {
+      return '<label class="epd-chk"><input type="checkbox" data-k="' + k + '"' + (hint ? ' aria-describedby="epd-h-' + k + '"' : '') + '> <span>' + esc(label) + '</span></label>' +
+        (hint ? '<p class="epd-note" id="epd-h-' + k + '">' + esc(hint) + '</p>' : '');
+    };
+    var rs = function (sec, label) { return '<button type="button" class="epd-b epd-rs" data-reset="' + sec + '" aria-label="' + esc(T.resetSecLabel(label)) + '">' + esc(T.resetSec) + '</button>'; };
+    var h = '<div class="epd-box"><div class="epd-head">' +
+      // × steht im HTML vor der Überschrift (per CSS rechts): Tab von der Überschrift führt zuerst zu „Zurücksetzen“ beim Farbschema, dann zum ersten Schema
+      '<button type="button" class="epd-x" aria-label="' + esc(T.close) + '" title="' + esc(T.closeTitle) + '"><span aria-hidden="true">×</span></button>' +
+      '<h2 id="epd-title" tabindex="-1"><span class="epd-gt" aria-hidden="true">&gt; </span>' + esc(T.open) + '</h2></div>' +
+      '<div class="epd-scroll"><p class="epd-intro" id="epd-intro">' + esc(T.intro) + '</p>';
+    // Farbschema
+    h += '<section aria-labelledby="epd-s-col"><h3 id="epd-s-col">' + esc(T.secScheme) + rs('colors', T.secScheme) + '</h3>' +
+      '<fieldset><legend class="epd-sr">' + esc(T.secScheme) + '</legend><div class="epd-schemes">' + SCHEME_ORDER.map(function (id) {
+        var v = SCHEMES[id].v || PAGE;
+        return '<label><input type="radio" name="epd-scheme" data-k="scheme" value="' + id + '"> <span class="epd-prev" aria-hidden="true" style="background:' + v.bg + ';color:' + v.fg + ';border-color:' + v['input-border'] +
+          '">Aa</span> <span>' + esc(T.schemes[id]) + '</span></label>';
+      }).join('') + '</div></fieldset>' +
+      chk('noFx', T.fx, T.fxHint) + chk('contrast', T.contrastUp, T.contrastUpHint) + '</section>';
+    // Eigene Farben
+    h += '<section aria-labelledby="epd-s-own"><h3 id="epd-s-own">' + esc(T.secColors) + '</h3><p class="epd-note">' + esc(T.colorsHint) + '</p><ul class="epd-colors">' +
+      SLOTS.map(function (k) {
+        return '<li data-slot="' + k + '"><div class="epd-crow"><span class="epd-sw" aria-hidden="true"></span><span class="epd-cname" id="epd-c-' + k + '">' + esc(T.slots[k]) + ' <code></code></span>' +
+          '<button type="button" class="epd-b" data-pick="' + k + '" aria-expanded="false" aria-describedby="epd-c-' + k + '">' + esc(T.change) + '</button>' +
+          '<button type="button" class="epd-b" data-clear="' + k + '" aria-label="' + esc(T.toStdLabel(T.slots[k])) + '">' + esc(T.toStd) + '</button></div></li>';
+      }).join('') + '</ul></section>';
+    // Kontrastprüfung
+    h += '<section aria-labelledby="epd-s-chk"><h3 id="epd-s-chk">' + esc(T.secCheck) + '</h3><ul class="epd-check" id="epd-check"></ul><p class="epd-sum" id="epd-sum"></p><p class="epd-note" id="epd-fhint"></p></section>';
+    // Schrift
+    h += '<section aria-labelledby="epd-s-font"><h3 id="epd-s-font">' + esc(T.secFont) + rs('font', T.secFont) + '</h3>' +
+      sel('epd-font', T.font, 'font', FONTS.map(function (f) { return [f[0], T.fonts[f[0]]]; }), 'epd-font-st') +
+      '<div class="epd-row" id="epd-cust-row"><label for="epd-cust">' + esc(T.customName) + '</label><input type="text" id="epd-cust" data-k="customFont" autocomplete="off" spellcheck="false" placeholder="' + esc(T.customPh) + '" aria-describedby="epd-font-st"></div>' +
+      '<p class="epd-note" id="epd-font-st" aria-live="polite"></p><p class="epd-note">' + esc(T.fontNote) + '</p>' +
+      rng('epd-fs', T.size, 'fontScale', 0.8, 2, 0.1) +
+      '<fieldset><legend>' + esc(T.weight) + '</legend><div class="epd-opts">' + rad('epd-fw', 'fontWeight', 400, esc(T.w400)) + rad('epd-fw', 'fontWeight', 600, esc(T.w600)) + rad('epd-fw', 'fontWeight', 700, esc(T.w700)) + '</div></fieldset>' +
+      sel('epd-lh', T.lh, 'lineHeight', LH.map(function (v) { return [v, v ? fmtNum(v, 1) : T.lhStd]; })) +
+      rng('epd-ls', T.ls, 'letterSpacing', 0, 0.12, 0.02) + rng('epd-ws', T.ws, 'wordSpacing', 0, 0.16, 0.04) + '</section>';
+    // Rahmen
+    h += '<section aria-labelledby="epd-s-bd"><h3 id="epd-s-bd">' + esc(T.secBorder) + rs('borders', T.secBorder) + '</h3>' +
+      rng('epd-bw', T.bw, 'borderWidth', 1, 4, 1) +
+      sel('epd-bs', T.bs, 'borderStyle', BS.map(function (b) { return [b, T.bsNames[b]]; })) +
+      sel('epd-rad', T.radius, 'radius', RADII.map(function (r) { return [r, T.radii[r]]; })) +
+      sel('epd-fwid', T.fw, 'focusWidth', FOCUS.map(function (f) { return [f, f ? f + ' px' : T.fwStd]; })) +
+      chk('strongBorders', T.strong) + '</section>';
+    // Zoom
+    h += '<section aria-labelledby="epd-s-zoom"><h3 id="epd-s-zoom">' + esc(T.secZoom) + rs('zoom', T.secZoom) + '</h3>' +
+      '<div class="epd-zooms" role="group" aria-labelledby="epd-s-zoom">' + ZOOMS.map(function (z) {
+        return '<button type="button" class="epd-b" data-zoom="' + z + '" aria-pressed="false" aria-label="' + esc(T.zoomLabel(Math.round(z * 100))) + '">' + Math.round(z * 100) + ' %</button>';
+      }).join('') + '</div><p class="epd-note">' + esc(T.zoomHint) + '</p><p class="epd-note" id="epd-zcap" aria-live="polite"></p></section>';
+    // Bedienung
+    h += '<section aria-labelledby="epd-s-use"><h3 id="epd-s-use">' + esc(T.secUse) + rs('use', T.secUse) + '</h3>' +
+      chk('underlineLinks', T.ul) + chk('bigTargets', T.big) + chk('noMotion', T.motion) + '</section>';
+    // Zurücksetzen
+    h += '<section aria-labelledby="epd-s-rs"><h3 id="epd-s-rs">' + esc(T.secReset) + '</h3>' +
+      '<button type="button" class="epd-b epd-danger" id="epd-all" aria-expanded="false" aria-controls="epd-confirm">' + esc(T.resetAll) + '</button>' +
+      '<div class="epd-confirm" id="epd-confirm" role="group" aria-labelledby="epd-cq" hidden><p id="epd-cq">' + esc(T.resetQ) + '</p>' +
+      '<button type="button" class="epd-b epd-main" id="epd-yes">' + esc(T.yes) + '</button><button type="button" class="epd-b" id="epd-no">' + esc(T.no) + '</button></div>' +
+      '<p class="epd-store">' + esc(T.store) + '</p></section>';
+    h += '<div class="epd-sr" role="status" aria-live="polite" id="epd-live"></div></div></div>';
+    return h;
+  }
+
+  function create() {
+    dlg = document.createElement('dialog');
+    dlg.className = 'epd';
+    dlg.setAttribute('aria-labelledby', 'epd-title');
+    dlg.setAttribute('aria-describedby', 'epd-intro');
+    document.body.appendChild(dlg);
+    dlg.addEventListener('close', function () {
+      closePicker(true);
+      root.classList.remove('ep-lock');
+      if (opener && document.contains(opener)) try { opener.focus(); } catch (e) { /* egal */ }
+    });
+    // Tipp auf den abgedunkelten Hintergrund schließt (nur wenn Drücken und Loslassen dort waren)
+    var downOut = false;
+    dlg.addEventListener('pointerdown', function (e) { downOut = e.target === dlg && outside(e); });
+    dlg.addEventListener('click', function (e) {
+      if (e.target === dlg && downOut && outside(e)) dlg.close();
+      downOut = false;
+      onClick(e);
+    });
+    dlg.addEventListener('input', onInput);
+    dlg.addEventListener('change', onInput);
+  }
+  function outside(e) { var r = dlg.getBoundingClientRect(); return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom; }
+
+  function open(btn) {
+    if (typeof HTMLDialogElement !== 'function') return;
+    opener = btn || document.activeElement;
+    if (!dlg) create();
+    if (dlg.open) return;
+    dlg.lang = L() === TXT.en ? 'en' : 'de';
+    dlg.innerHTML = build();
+    live = $('#epd-live');
+    lastFail = -1;
+    sync();
+    root.classList.add('ep-lock');
+    dlg.showModal();
+    // Fokus auf die Überschrift, nicht auf ein Feld: sonst klappt am Handy sofort eine Auswahl oder die Tastatur auf
+    var t = $('#epd-title'); if (t) t.focus();
+    $('.epd-scroll').scrollTop = 0;
+  }
+
+  // Bedienelemente auf den gespeicherten Stand setzen (ohne neu aufzubauen: der Fokus bleibt, wo er ist)
+  function sync() {
+    if (!dlg || !dlg.innerHTML) return;
+    var T = L(), fx = effFx();
+    $$('input[data-k]').forEach(function (el) {
+      var k = el.getAttribute('data-k');
+      if (el.type === 'radio') el.checked = String(S[k]) === el.value;
+      else if (el.type === 'checkbox') el.checked = k === 'noFx' ? !fx : !!S[k];
+      else if (el.type === 'range') el.value = S[k];
+      else if (el.type === 'text' && document.activeElement !== el) el.value = S[k] || '';
+    });
+    $$('select[data-k]').forEach(function (el) { el.value = String(S[el.getAttribute('data-k')]); });
+    $$('output[data-o]').forEach(function (o) {
+      var k = o.getAttribute('data-o'), v = S[k];
+      o.textContent = k === 'fontScale' ? pct(v) : k === 'borderWidth' ? v + ' px' : fmtNum(v, 2) + ' em';
+      var r = dlg.querySelector('input[data-k="' + k + '"]'); if (r) r.setAttribute('aria-valuetext', o.textContent);
+    });
+    $$('li[data-slot]').forEach(function (li) {
+      var k = li.getAttribute('data-slot'), val = S.colors[k], shown = val || effColor(k);
+      li.querySelector('.epd-sw').style.background = shown;
+      li.querySelector('code').textContent = val ? val : T.std + ' (' + shown + ')';
+      li.querySelector('[data-clear]').hidden = !val;
+    });
+    var cr = $('#epd-cust-row'); if (cr) cr.hidden = S.font !== 'custom';
+    fontStatus();
+    $$('[data-zoom]').forEach(function (b) { b.setAttribute('aria-pressed', String(+b.getAttribute('data-zoom') === S.zoom)); });
+    var zc = $('#epd-zcap'); if (zc) { var ez = cssZoom(); zc.textContent = S.zoom > ez ? T.zoomCapped(Math.round(ez * 100)) : ''; }
+    renderCheck();
+  }
+  function effColor(k) {
+    var e = EFF || PAGE;
+    return { bg: e.bg, panel: e.panel, fg: e.fg, soft: e['fg-soft'], muted: e.muted, border: e['input-border'], warn: e.warn, err: e.err, focus: e.focus || e.fg }[k] || '#000000';
+  }
+
+  // Ist eine Schrift auf dem Gerät installiert? (Breitenmessung gegen zwei Ersatzschriften, lokal, ohne Anfrage)
+  function fontAvailable(name) {
+    try {
+      var c = document.createElement('canvas').getContext('2d'), t = 'mmmmmmmmmmlliWW@#ÄÖÜß0123';
+      return ['monospace', 'serif'].some(function (fb) {
+        c.font = '32px ' + fb; var w0 = c.measureText(t).width;
+        c.font = '32px "' + name + '", ' + fb; return c.measureText(t).width !== w0;
+      });
+    } catch (e) { return true; }
+  }
+  function fontStatus() {
+    var el = $('#epd-font-st'); if (!el) return;
+    var T = L(), msg = '', f = FONTS.filter(function (x) { return x[0] === S.font; })[0];
+    if (S.font === 'custom') msg = S.customFont ? (fontAvailable(S.customFont) ? T.found : T.notFound) : '';
+    else if (f && f[2]) msg = f[2].some(fontAvailable) ? '' : T.missing;
+    if (el.textContent !== msg) el.textContent = msg;
+  }
+
+  // Kontrastprüfung: [Schlüssel, Vordergrund, Hintergrund, Mindestwert, Farbe, die „Verbessern“ anpasst]
+  function checks() {
+    var e = EFF || PAGE;
+    return [
+      ['text', e.fg, e.bg, 4.5, 'fg'], ['textPanel', e.fg, e.panel, 4.5, 'fg'], ['soft', e['fg-soft'], e.panel, 4.5, 'soft'],
+      ['muted', e.muted, e.panel, 4.5, 'muted'], ['dim', e.dim, e.panel, 3, null], ['field', e['input-border'], e.panel, 3, 'border'],
+      ['fieldIn', e['input-border'], e['input-bg'], 3, 'border'], ['warn', e.warn, e.panel, 4.5, 'warn'], ['err', e.err, e.panel, 4.5, 'err'],
+      ['focus', e.focus || e.fg, e.panel, 3, 'focus']
+    ];
+  }
+  function renderCheck() {
+    var ul = $('#epd-check'); if (!ul) return;
+    var T = L(), fails = 0;
+    ul.innerHTML = checks().map(function (c) {
+      if (!/^#/.test(c[1] || '') || !/^#/.test(c[2] || '')) return '';
+      var r = contrast(c[1], c[2]), need = c[3], aaa = need === 4.5 ? 7 : 4.5;
+      var ok = r >= need, st = r >= aaa ? T.aaa : ok ? T.aa : T.fail;
+      if (!ok) fails++;
+      var lbl = T.rows[c[0]];
+      return '<li data-row="' + c[0] + '"><span class="epd-cl">' + esc(lbl) + ' <span class="epd-sr">(' + esc(T.need + ' ' + fmtNum(need, 1) + ':1') + ')</span></span>' +
+        '<span class="epd-r">' + fmtNum(Math.floor(r * 10) / 10, 1) + ':1</span><span class="epd-st ' + (ok ? 'ok' : 'bad') + '">' + esc(st) + '</span>' +
+        (!ok && c[4] ? '<button type="button" class="epd-b" data-fix="' + c[0] + '" aria-label="' + esc(T.fixLabel(lbl)) + '">' + esc(T.fix) + '</button>' : '') + '</li>';
+    }).join('');
+    var sum = fails ? T.nFail(fails) : T.allOk;
+    $('#epd-sum').textContent = sum;
+    $('#epd-fhint').textContent = fails ? T.failHint : '';
+    if (lastFail >= 0 && (lastFail === 0) !== (fails === 0)) say(sum);
+    lastFail = fails;
+  }
+  function fix(key) {
+    var c = checks().filter(function (x) { return x[0] === key; })[0]; if (!c || !c[4] || !EFF) return;
+    var fg = ensure(c[1], c[2], c[3] + 0.05);
+    // Text und Rahmen stehen auf mehreren Flächen: für alle ausreichend machen
+    if (c[4] === 'fg' || c[4] === 'soft' || c[4] === 'muted' || c[4] === 'warn' || c[4] === 'err') fg = ensure(ensure(fg, EFF.bg, c[3] + 0.05), EFF.panel, c[3] + 0.05);
+    if (c[4] === 'border') fg = ensure(ensure(fg, EFF.panel, 3.05), EFF['input-bg'], 3.05);
+    S.colors[c[4]] = fg;
+    commit();
+    var btn = $('[data-pick="' + c[4] + '"]'); if (btn) btn.focus();
+  }
+
+  function commit(msg) { save(); apply(); sync(); if (openPicker) openPicker.refresh(); if (msg) say(msg); }
+
+  function onInput(e) {
+    var el = e.target, k = el.getAttribute && el.getAttribute('data-k');
+    if (!k) return;
+    if (el.type === 'range' && e.type === 'change') return; // „input“ reicht bei Reglern
+    if (el.type === 'text' && e.type === 'input') { S[k] = sanitize({ customFont: el.value }).customFont; save(); apply(); fontStatus(); return; }
+    if ((el.type === 'radio' || el.type === 'checkbox' || el.tagName === 'SELECT') && e.type === 'input') return; // nur „change“
+    var T = L(), msg;
+    if (k === 'scheme') {
+      S.scheme = el.value; S.noFx = null; // Effekte folgen wieder dem Schema
+      commit(T.set(T.secScheme, T.schemes[el.value]));
+      return;
+    }
+    if (k === 'noFx') { S.noFx = el.checked === !SCHEMES[S.scheme].fx ? null : el.checked; commit(T.set(T.fx, el.checked ? T.on : T.off)); return; }
+    var v = el.type === 'checkbox' ? el.checked : el.type === 'range' || /^(fontWeight|lineHeight|focusWidth)$/.test(k) ? +el.value : el.value;
+    var next = clone(S); next[k] = v; S = sanitize(next);
+    save(); apply(); sync();
+    // Regler sagen ihren Wert selbst an (aria-valuetext); Schalter und Listen über die Ansage
+    if (el.type === 'range') return;
+    if (el.type === 'checkbox') msg = T.set(el.parentNode.textContent.trim(), v ? T.on : T.off);
+    else if (el.type === 'radio') msg = T.set(el.closest('fieldset').querySelector('legend').textContent, el.parentNode.textContent.trim());
+    else msg = T.set(dlg.querySelector('label[for="' + el.id + '"]').textContent, el.options[el.selectedIndex].text);
+    say(msg);
+  }
+
+  function onClick(e) {
+    var b = e.target.closest && e.target.closest('button'); if (!b || !dlg.contains(b)) return;
+    var T = L();
+    if (b.classList.contains('epd-x')) { dlg.close(); return; }
+    if (b.hasAttribute('data-zoom')) { S.zoom = +b.getAttribute('data-zoom'); commit(); say(T.zoomLabel(Math.round(S.zoom * 100))); return; }
+    if (b.hasAttribute('data-pick')) { var k = b.getAttribute('data-pick'); if (openPicker && openPicker.slot === k) closePicker(); else showPicker(k, b); return; }
+    if (b.hasAttribute('data-clear')) {
+      var s = b.getAttribute('data-clear');
+      delete S.colors[s];
+      if (openPicker && openPicker.slot === s) closePicker(true);
+      commit(T.set(T.slots[s], T.std));
+      var pb = $('[data-pick="' + s + '"]'); if (pb) pb.focus();
+      return;
+    }
+    if (b.hasAttribute('data-fix')) { var fk = b.getAttribute('data-fix'); fix(fk); say(T.set(T.rows[fk], T.aa)); return; }
+    if (b.hasAttribute('data-reset')) { resetSection(b.getAttribute('data-reset')); return; }
+    if (b.id === 'epd-all') { var c = $('#epd-confirm'); c.hidden = !c.hidden; b.setAttribute('aria-expanded', String(!c.hidden)); if (!c.hidden) $('#epd-yes').focus(); return; }
+    if (b.id === 'epd-no') { $('#epd-confirm').hidden = true; $('#epd-all').setAttribute('aria-expanded', 'false'); $('#epd-all').focus(); return; }
+    if (b.id === 'epd-yes') {
+      closePicker(true);
+      S = clone(DEF);
+      $('#epd-confirm').hidden = true; $('#epd-all').setAttribute('aria-expanded', 'false');
+      commit(T.resetDone);
+      $('#epd-all').focus();
+    }
+  }
+  function resetSection(sec) {
+    var T = L(), keys = {
+      colors: ['scheme', 'colors', 'noFx', 'contrast'],
+      font: ['font', 'customFont', 'fontScale', 'fontWeight', 'lineHeight', 'letterSpacing', 'wordSpacing'],
+      borders: ['borderWidth', 'borderStyle', 'radius', 'focusWidth', 'strongBorders'],
+      zoom: ['zoom'], use: ['underlineLinks', 'bigTargets', 'noMotion']
+    }[sec];
+    if (!keys) return;
+    if (sec === 'colors') closePicker(true);
+    keys.forEach(function (k) { S[k] = clone(DEF[k]); });
+    var name = { colors: T.secScheme, font: T.secFont, borders: T.secBorder, zoom: T.secZoom, use: T.secUse }[sec];
+    commit(T.secDone(name));
+  }
+
+  // ------------------------------------------------------------------ Farbwähler
+  function closePicker(silent) {
+    if (!openPicker) return;
+    var p = openPicker; openPicker = null;
+    if (p.el.parentNode) p.el.parentNode.removeChild(p.el);
+    if (p.btn) { p.btn.setAttribute('aria-expanded', 'false'); if (!silent) p.btn.focus(); }
+  }
+  function showPicker(slot, btn) {
+    closePicker(true);
+    var T = L(), li = btn.closest('li'), id = 'epd-p-' + slot;
+    var el = document.createElement('div');
+    el.className = 'epd-pick'; el.id = id; el.setAttribute('role', 'group'); el.setAttribute('aria-label', T.pickerFor(T.slots[slot]));
+    var sws = ['#000000', '#ffffff', '#33ff66', '#0b5d1e', '#ffb000', '#ffd23f', '#ffff00', '#00ffff', '#ff66ff', '#ff6b5f', '#b00020', '#0050c8', '#f4f1e6', '#050805', '#174d27', '#9dffb5'];
+    el.innerHTML = '<div class="epd-svw"><div class="epd-sv"></div><div class="epd-dot"></div></div>' +
+      '<p class="epd-note" id="' + id + '-k">' + esc(T.svKeys) + '</p>' +
+      '<input type="range" class="epd-hue" min="0" max="359" step="1" aria-label="' + esc(T.hue) + '">' +
+      '<div class="epd-fields">' +
+      '<label>' + T.hex + '<input type="text" data-f="hex" maxlength="7" autocomplete="off" spellcheck="false"></label>' +
+      '<label>' + T.rgb + '<input type="text" data-f="rgb" autocomplete="off" spellcheck="false"></label>' +
+      '<label>' + T.hsl + '<input type="text" data-f="hsl" autocomplete="off" spellcheck="false"></label>' +
+      '<label>' + esc(T.name) + '<input type="text" data-f="name" autocomplete="off" spellcheck="false" aria-describedby="' + id + '-n"></label></div>' +
+      '<p class="epd-note" id="' + id + '-n"></p><p class="epd-err" id="' + id + '-e" role="alert"></p>' +
+      '<p class="epd-note" id="' + id + '-s">' + esc(T.swatches) + '</p><ul class="epd-swl" aria-labelledby="' + id + '-s">' +
+      sws.map(function (c) { return '<li><button type="button" data-sw="' + c + '" style="background:' + c + '" aria-label="' + c + ' (' + nearestName(c) + ')" title="' + c + '"></button></li>'; }).join('') +
+      '</ul><button type="button" class="epd-b epd-main" data-done>' + esc(T.done) + '</button>';
+    li.appendChild(el);
+    btn.setAttribute('aria-expanded', 'true'); btn.setAttribute('aria-controls', id);
+    var svw = el.querySelector('.epd-svw'), dot = el.querySelector('.epd-dot'), hue = el.querySelector('.epd-hue');
+    svw.setAttribute('role', 'slider'); svw.setAttribute('tabindex', '0'); svw.setAttribute('aria-label', T.sv);
+    svw.setAttribute('aria-describedby', id + '-k'); svw.setAttribute('aria-valuemin', '0'); svw.setAttribute('aria-valuemax', '100');
+    var f = {}; Array.prototype.forEach.call(el.querySelectorAll('[data-f]'), function (i) { f[i.getAttribute('data-f')] = i; });
+    var H = 0, Sa = 0, V = 0;
+    function cur() { return S.colors[slot] || effColor(slot); }
+    function fromHex(x) { var hv = rgbToHsv.apply(null, hexToRgb(x)); if (hv[1] > 0.001 && hv[2] > 0.001) H = hv[0]; Sa = hv[1]; V = hv[2]; }
+    function hex() { return rgbToHex.apply(null, hsvToRgb(H, Sa, V)); }
+    function render(skip) {
+      var x = hex(), rgb = hexToRgb(x), hsl = rgbToHsl(rgb[0], rgb[1], rgb[2]);
+      svw.style.background = 'hsl(' + Math.round(H) + ',100%,50%)';
+      dot.style.left = (Sa * 100) + '%'; dot.style.top = ((1 - V) * 100) + '%'; dot.style.background = x;
+      hue.value = Math.round(H); hue.setAttribute('aria-valuetext', Math.round(H) + '°');
+      var s = Math.round(Sa * 100), v = Math.round(V * 100);
+      svw.setAttribute('aria-valuenow', String(s)); svw.setAttribute('aria-valuetext', T.svText(s, v) + ' – ' + x + ', ' + nearestName(x));
+      if (skip !== 'hex') f.hex.value = x;
+      if (skip !== 'rgb') f.rgb.value = rgb.join(', ');
+      if (skip !== 'hsl') f.hsl.value = hsl[0] + ', ' + hsl[1] + '%, ' + hsl[2] + '%';
+      if (skip !== 'name') f.name.value = '';
+      el.querySelector('#' + id + '-n').textContent = T.near + ': ' + nearestName(x);
+    }
+    var pend = null;
+    function emit(skip) {
+      render(skip);
+      S.colors[slot] = hex();
+      // Zeichnen sofort, Speichern und Kontrastprüfung gebündelt
+      apply();
+      clearTimeout(pend); pend = setTimeout(function () { save(); sync(); }, 120);
+    }
+    function setText(kind, val) {
+      var txt = kind === 'rgb' && /^\s*\d/.test(val) ? 'rgb(' + val + ')' : kind === 'hsl' && /^\s*\d/.test(val) ? 'hsl(' + val + ')' : val;
+      var p = parseAny(txt), err = el.querySelector('#' + id + '-e');
+      if (!p) { err.textContent = val.trim() ? T.bad : ''; return; }
+      err.textContent = ''; fromHex(p); emit(kind);
+    }
+    fromHex(cur()); render();
+    function fromPointer(ev) { var r = svw.getBoundingClientRect(); Sa = clamp((ev.clientX - r.left) / r.width, 0, 1); V = 1 - clamp((ev.clientY - r.top) / r.height, 0, 1); emit(); }
+    svw.addEventListener('pointerdown', function (ev) { ev.preventDefault(); svw.focus(); try { svw.setPointerCapture(ev.pointerId); } catch (x) { /* egal */ } fromPointer(ev); });
+    svw.addEventListener('pointermove', function (ev) { if (svw.hasPointerCapture && svw.hasPointerCapture(ev.pointerId)) fromPointer(ev); });
+    svw.addEventListener('keydown', function (ev) {
+      var st = ev.shiftKey ? 0.1 : 0.01, k = ev.key, d = { ArrowLeft: [-st, 0], ArrowRight: [st, 0], ArrowUp: [0, st], ArrowDown: [0, -st], PageUp: [0, 0.1], PageDown: [0, -0.1] }[k];
+      if (k === 'Home') { Sa = 0; } else if (k === 'End') { Sa = 1; } else if (d) { Sa = clamp(Sa + d[0], 0, 1); V = clamp(V + d[1], 0, 1); } else return;
+      ev.preventDefault(); emit();
+    });
+    hue.addEventListener('input', function () { H = +hue.value; emit(); });
+    Object.keys(f).forEach(function (kind) {
+      f[kind].addEventListener('change', function () { setText(kind, f[kind].value); });
+      f[kind].addEventListener('keydown', function (ev) { if (ev.key === 'Enter') { ev.preventDefault(); setText(kind, f[kind].value); } });
+    });
+    el.addEventListener('click', function (ev) {
+      var sb = ev.target.closest('[data-sw]');
+      if (sb) { fromHex(sb.getAttribute('data-sw')); emit(); say(T.set(T.slots[slot], sb.getAttribute('data-sw') + ', ' + nearestName(sb.getAttribute('data-sw')))); }
+      if (ev.target.closest('[data-done]')) { save(); sync(); closePicker(); }
+    });
+    openPicker = { slot: slot, el: el, btn: btn, refresh: function () { if (document.activeElement && el.contains(document.activeElement) && document.activeElement !== svw && document.activeElement !== hue) return; fromHex(cur()); render(); } };
+    svw.focus();
+  }
+
+  // ------------------------------------------------------------------ Knöpfe auf der Seite
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('.ep-disp-open');
+    if (b) { e.preventDefault(); open(b); }
+  });
+  // Ohne <dialog> (sehr alte Browser): Knöpfe ausblenden; gespeicherte Einstellungen gelten trotzdem
+  if (typeof HTMLDialogElement !== 'function') {
+    document.addEventListener('DOMContentLoaded', function () { Array.prototype.forEach.call(document.querySelectorAll('.ep-disp-open'), function (b) { b.hidden = true; }); });
+  }
+
+  // Schnittstelle für die Seite (Mini-Fenster) und für Tests
+  window.EpDisplay = {
+    open: open,
+    popupCss: popupCss,
+    settings: function () { return clone(S); },
+    set: function (v) { S = sanitize(v); save(); apply(); sync(); },
+    effective: function () { var o = {}, e = EFF || PAGE, k; for (k in e) o[k] = e[k]; o.fx = effFx(); o.zoom = cssZoom(); return o; },
+    schemes: SCHEME_ORDER.slice(),
+    contrast: contrast,
+    fontAvailable: fontAvailable
+  };
+})();
+</script>
+<!-- EP-DISPLAY END -->
 </head>
 <body>
 <div class="wrap">
@@ -569,6 +1530,7 @@ dialog.fb button:focus-visible, .fb-pre:focus-visible, .fb-chk input:focus-visib
   <p class="footer-links">
     <a href="about.html" id="aboutLink" data-i18n="footer.about"></a>
     <button type="button" class="fb-open" id="fbOpen" aria-haspopup="dialog" data-i18n-html="fb.open"></button>
+    <button type="button" class="ep-disp-open" id="dispOpen" aria-haspopup="dialog" data-i18n-html="disp.open"></button>
     <a href="https://github.com/schelter87/Epochalypse" target="_blank" rel="noopener" data-i18n="footer.source"></a>
     <a href="https://github.com/schelter87/Epochalypse/blob/main/LICENSE" target="_blank" rel="noopener" data-i18n="footer.license"></a>
   </p>
@@ -772,11 +1734,12 @@ const I18N = {
     'region.Africa': 'Afrika', 'region.America': 'Amerika', 'region.Antarctica': 'Antarktis', 'region.Arctic': 'Arktis',
     'region.Asia': 'Asien', 'region.Atlantic': 'Atlantik', 'region.Australia': 'Australien', 'region.Europe': 'Europa',
     'region.Indian': 'Indischer Ozean', 'region.Pacific': 'Pazifik', 'region.Other': 'Sonstige',
-    'footer': '<p><b>Datenschutz:</b> Diese Seite verwendet ausschließlich die Systemuhr und die Zeitzonen-Einstellung deines Geräts (über die Browser-Funktion Intl). Es gibt keine Standortabfrage, keine IP-Ermittlung und keine Anfragen ins Internet – das wird zusätzlich per Content-Security-Policy blockiert. Gespeichert werden nur Sprache, Ansicht, Sommerzeit-Modus, deine Städte-/Zeitzonenauswahl und die Sprachwahl der Über-Seite, lokal in deinem Browser.</p>',
+    'footer': '<p><b>Datenschutz:</b> Diese Seite verwendet ausschließlich die Systemuhr und die Zeitzonen-Einstellung deines Geräts (über die Browser-Funktion Intl). Es gibt keine Standortabfrage, keine IP-Ermittlung und keine Anfragen ins Internet – das wird zusätzlich per Content-Security-Policy blockiert. Gespeichert werden nur Sprache, Ansicht, Sommerzeit-Modus, deine Städte-/Zeitzonenauswahl, die Sprachwahl der Über-Seite und die Anzeige-Einstellungen, lokal in deinem Browser.</p>',
     'footer.about': 'ℹ️ Über',
     'footer.source': 'Quellcode auf GitHub',
     'footer.license': 'MIT-Lizenz · © 2026 schelter87',
     'fb.open': '<span aria-hidden="true">💬 </span>Feedback',
+    'disp.open': '<span aria-hidden="true">🎨 </span>Anzeige',
     // Feedback-Dialog (Aufbau siehe fbSetup). Technische Infos: nur diese fünf Angaben, nie gespeicherte Daten.
     fb: {
       html: 'de', head: 'Feedback geben', close: 'Schließen',
@@ -988,11 +1951,12 @@ const I18N = {
     'region.Africa': 'Africa', 'region.America': 'Americas', 'region.Antarctica': 'Antarctica', 'region.Arctic': 'Arctic',
     'region.Asia': 'Asia', 'region.Atlantic': 'Atlantic', 'region.Australia': 'Australia', 'region.Europe': 'Europe',
     'region.Indian': 'Indian Ocean', 'region.Pacific': 'Pacific', 'region.Other': 'Other',
-    'footer': '<p><b>Privacy:</b> this page only uses your device’s system clock and time zone setting (via the browser’s Intl API). There is no location lookup, no IP detection and no request to the internet – this is additionally blocked by a Content Security Policy. Only your language, view, DST mode, your selection of cities/time zones and the language chosen on the About page are stored, locally in your browser.</p>',
+    'footer': '<p><b>Privacy:</b> this page only uses your device’s system clock and time zone setting (via the browser’s Intl API). There is no location lookup, no IP detection and no request to the internet – this is additionally blocked by a Content Security Policy. Only your language, view, DST mode, your selection of cities/time zones, the language chosen on the About page and the display settings are stored, locally in your browser.</p>',
     'footer.about': 'ℹ️ About',
     'footer.source': 'Source code on GitHub',
     'footer.license': 'MIT License · © 2026 schelter87',
     'fb.open': '<span aria-hidden="true">💬 </span>Feedback',
+    'disp.open': '<span aria-hidden="true">🎨 </span>Display',
     // Feedback dialog (see fbSetup). Technical info: only these five items, never stored data.
     fb: {
       html: 'en', head: 'Send feedback', close: 'Close',
@@ -2250,6 +3214,8 @@ function popupMain() {
   };
   var st = { lang: 'de', locale: 'de-DE', adj: 0 }, fT, fD, nf;
   function $(id) { return document.getElementById(id); }
+  // Anzeige-Einstellungen der Hauptseite (Farben, Schrift, Effekte) als CSS übernehmen
+  window.EP_style = function (css) { var s = $('ep-v'); if (s && s.textContent !== css) s.textContent = css; };
   window.EP_set = function (lang, locale, adj) {
     st.lang = T[lang] ? lang : 'en'; st.locale = locale; st.adj = adj;
     fT = new Intl.DateTimeFormat(locale, { timeZone: 'UTC', hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23' });
@@ -2282,21 +3248,27 @@ function popupMain() {
 
 function popupHTML() {
   return '<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Epochalypse</title><style>' +
-    'html,body{margin:0;height:100%;background:#050805;color:#33ff66;font-family:ui-monospace,"Cascadia Mono",Consolas,Menlo,"Courier New",monospace}' +
+    // Farben und Schrift über Variablen; ohne Anzeige-Einstellungen gelten die Werte hinter dem Komma (wie bisher)
+    'html,body{margin:0;height:100%;background:var(--bg,#050805);color:var(--fg,#33ff66);font-family:var(--mono,ui-monospace,"Cascadia Mono",Consolas,Menlo,"Courier New",monospace)}' +
     'body{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:8px;box-sizing:border-box}' +
-    '#c{font-size:min(18vw,30vh);font-weight:bold;line-height:1.05;text-shadow:0 0 12px rgba(51,255,102,.55);font-variant-numeric:tabular-nums}' +
-    '#c.manual{color:#ffd23f}#d,#g{color:#9dffb5;font-size:min(5vw,7vh)}#l{color:#5f8f6a;margin-top:2vh;font-size:min(4.5vw,6vh)}' +
-    '#u{font-size:min(10vw,14vh);font-weight:bold;text-shadow:0 0 6px rgba(51,255,102,.45);font-variant-numeric:tabular-nums}#m{color:#ffd23f;font-size:min(4vw,5vh)}' +
-    '</style></head><body><div id="c">--:--:--</div><div id="d"></div><div id="l"></div><div id="u"></div><div id="g"></div><div id="m"></div>' +
+    '#c{font-size:min(18vw,30vh);font-weight:bold;line-height:1.05;text-shadow:0 0 12px rgba(var(--fg-rgb,51,255,102),.55);font-variant-numeric:tabular-nums}' +
+    '#c.manual{color:var(--warn,#ffd23f)}#d,#g{color:var(--fg-soft,#9dffb5);font-size:min(5vw,7vh)}#l{color:var(--muted,#5f8f6a);margin-top:2vh;font-size:min(4.5vw,6vh)}' +
+    '#u{font-size:min(10vw,14vh);font-weight:bold;text-shadow:0 0 6px rgba(var(--fg-rgb,51,255,102),.45);font-variant-numeric:tabular-nums}#m{color:var(--warn,#ffd23f);font-size:min(4vw,5vh)}' +
+    '</style><style id="ep-v">' + (window.EpDisplay ? window.EpDisplay.popupCss() : '') + '</style></head><body><div id="c">--:--:--</div><div id="d"></div><div id="l"></div><div id="u"></div><div id="g"></div><div id="m"></div>' +
     '<script>(' + popupMain.toString() + ')();<\/script></body></html>';
 }
 
 function syncPopup() {
   const w = state.popup;
   if (w && !w.closed && typeof w.EP_set === 'function') {
-    try { w.EP_set(state.lang, state.locale, state.adj); } catch (e) { /* Fenster nicht erreichbar */ }
+    try {
+      if (typeof w.EP_style === 'function' && window.EpDisplay) w.EP_style(window.EpDisplay.popupCss());
+      w.EP_set(state.lang, state.locale, state.adj);
+    } catch (e) { /* Fenster nicht erreichbar */ }
   }
 }
+// Anzeige-Einstellungen geändert (auch in einem anderen Tab): Mini-Fenster mitziehen
+document.addEventListener('ep-display', syncPopup);
 
 function openPopup() {
   const msg = $('popupMsg');
@@ -2721,7 +3693,7 @@ function fbSetup(cfg) {
   return { text: fullText, url: function () { return gitHubUrl(); } };
 }
 // Versionsnummer für die technischen Infos im Feedback – bei einer neuen Version auch about.html anpassen
-const APP_VERSION = '4';
+const APP_VERSION = '5';
 const fb = fbSetup({ lang: () => state.lang, strings: () => t('fb'), page: 'Epochalypse (index.html)', version: APP_VERSION });
 
 // Für Tests und Neugierige

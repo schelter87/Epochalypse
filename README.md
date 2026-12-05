@@ -31,13 +31,14 @@ Oben neben DE/EN gibt es den Ansicht-Umschalter **„Einzeln / Alles“**:
 - **Responsive:** funktioniert auch auf dem Handy.
 - **Über-Seite (`about.html`):** Häufige Fragen, ausführliche Dokumentation, Datenschutz, Lizenzen und Versionen – durchsuchbar, in drei Fassungen (Deutsch, Einfache Sprache, Englisch). Erreichbar über den Link „ℹ️ Über“ unten in der App.
 - **Feedback:** Der Knopf „💬 Feedback“ (unten in der App neben „ℹ️ Über“ und oben auf der Über-Seite) öffnet ein Fenster für Fehler, Ideen, Barrierefreiheit, Fragen und Lob. „Auf GitHub öffnen“ öffnet erst auf Klick das passende Issue-Formular (Vorlagen in `.github/ISSUE_TEMPLATE/`) mit vorausgefüllten Feldern, „Text kopieren“ legt den Text in die Zwischenablage. Technische Infos (Version, Seite, Sprache, Browser/Gerät, Fenstergröße) nur mit Häkchen, standardmäßig aus.
+- **Anzeige (Barrierefreiheit):** Der Knopf „🎨 Anzeige“ (unten in der App neben „💬 Feedback“ und oben auf der Über-Seite neben dem Sprachschalter) öffnet die Anzeige-Einstellungen: sechs Farbschemas (Terminal grün, Bernstein, Weiß auf Schwarz, Schwarz auf Weiß, Papier, Hoher Kontrast – alle WCAG 2.2 AA), „Effekte aus“ (Leuchten, Scanlines, blinkender Cursor), eigene Farben mit Farbwähler und Kontrastprüfung, Schrift (nur installierte Schriften: Art, Größe, Stärke, Abstände), Rahmen, Zoom 50–300 %, unterstrichene Links, große Klickflächen und Animationen aus. Gilt für App, Über-Seite und Mini-Fenster; der Druck bleibt Standard.
 
 ## Datenschutz
 
 - Verwendet werden **nur die Systemuhr und die Zeitzonen-Einstellung** des Geräts (über die Browser-Funktion `Intl`).
 - **Keine Standortdaten:** keine Geolocation, keine IP-Ermittlung.
 - **Keine Netzwerkdaten:** keine Anfragen ins Internet, keine externen Schriften oder Bibliotheken. Eine Content-Security-Policy in der Datei blockiert zusätzlich jede Netzwerkanfrage.
-- Im Browser (`localStorage`) gespeichert werden nur die gewählte Sprache, die Ansicht (Einzeln/Alles), der Sommerzeit-Modus, die Städte der Weltuhr, die Ziel-Zeitzonen des Rechners und die Sprachwahl der Über-Seite.
+- Im Browser (`localStorage`) gespeichert werden nur die gewählte Sprache, die Ansicht (Einzeln/Alles), der Sommerzeit-Modus, die Städte der Weltuhr, die Ziel-Zeitzonen des Rechners, die Sprachwahl der Über-Seite und die Anzeige-Einstellungen.
 - Der Link „Auf OpenStreetMap nachsehen“ ist ein normaler Link: Erst wenn du ihn anklickst, öffnet dein Browser openstreetmap.org in einem neuen Tab und übergibt dabei den Suchbegriff. Die Seite selbst stellt dafür keine Anfrage.
 
 - **Feedback nur auf Wunsch:** „💬 Feedback“ sendet nichts von selbst. GitHub öffnet sich erst beim Klick auf „Auf GitHub öffnen“, abgeschickt wird erst dort. Nie angehängt werden gespeicherte Daten wie Weltuhr-Orte, Rechner-Zeitzonen, die eigene Zeitzone, Eingaben im Umrechner oder der Sommer-/Winterzeit-Modus.
@@ -53,6 +54,10 @@ Veröffentlicht unter der MIT-Lizenz – siehe [LICENSE](LICENSE). © 2026 schel
 
 1. Von https://download.geonames.org/export/dump/ herunterladen und in einen Ordner entpacken: `cities15000.zip`, `alternateNamesV2.zip` (ca. 200 MB, entpackt ca. 800 MB) und `admin1CodesASCII.txt`.
 2. `node tools/build-cities.mjs <ordner>` ausführen (Node.js ab Version 18, keine weiteren Pakete). Das Skript ersetzt nur den Bereich zwischen den beiden Markierungen in `index.html`.
+
+### Anzeige-Einstellungen ändern
+
+Der Code der Anzeige-Einstellungen steht als gleicher Block in `index.html` und `about.html` (zwischen `<!-- EP-DISPLAY BEGIN -->` und `<!-- EP-DISPLAY END -->`), weil die Content-Security-Policy keine Skriptdateien erlaubt. Nur in `index.html` ändern, dann `node tools/sync-display.mjs` ausführen; `node tools/sync-display.mjs --check` prüft, ob beide Blöcke gleich sind.
 
 ---
 
@@ -87,13 +92,14 @@ Next to DE/EN at the top there is the view switch **“Single / All”**:
 - **Responsive:** works on phones too.
 - **About page (`about.html`):** FAQ, detailed documentation, privacy, licences and versions – searchable, in three versions (German, Easy German, English). Reachable via the “ℹ️ About” link at the bottom of the app.
 - **Feedback:** The “💬 Feedback” button (at the bottom of the app next to “ℹ️ About” and at the top of the About page) opens a window for bugs, ideas, accessibility, questions and praise. “Open on GitHub” only opens the matching issue form (templates in `.github/ISSUE_TEMPLATE/`) with pre-filled fields when clicked, “Copy text” puts the text on the clipboard. Technical info (version, page, language, browser/device, window size) only when ticked, off by default.
+- **Display (accessibility):** The “🎨 Display” button (at the bottom of the app next to “💬 Feedback” and at the top of the About page next to the language switch) opens the display settings: six colour schemes (Terminal green, Amber, White on black, Black on white, Paper, High contrast – all WCAG 2.2 AA), “Effects off” (glow, scanlines, blinking cursor), custom colours with colour picker and contrast check, font (installed fonts only: typeface, size, weight, spacing), borders, zoom 50–300 %, underlined links, large click areas and animations off. Applies to the app, the About page and the mini window; printing stays standard.
 
 ## Privacy
 
 - Only the device’s **system clock and time zone setting** are used (via the browser’s `Intl` API).
 - **No location data:** no geolocation, no IP lookup.
 - **No network data:** no requests to the internet, no external fonts or libraries. A Content Security Policy in the file additionally blocks every network request.
-- Only the selected language, the view (Single/All), the DST mode, the world clock cities, the calculator’s target time zones and the language chosen on the About page are stored in the browser (`localStorage`).
+- Only the selected language, the view (Single/All), the DST mode, the world clock cities, the calculator’s target time zones, the language chosen on the About page and the display settings are stored in the browser (`localStorage`).
 - The “Look it up on OpenStreetMap” link is an ordinary link: only when you click it does your browser open openstreetmap.org in a new tab and pass on the search term. The page itself makes no request for this.
 
 - **Feedback only if you want:** “💬 Feedback” sends nothing by itself. GitHub only opens when you click “Open on GitHub”, and nothing is submitted until you do so there. Stored data such as world clock places, calculator time zones, your own time zone, converter inputs or the DST mode is never attached.
@@ -109,3 +115,7 @@ Released under the MIT License – see [LICENSE](LICENSE). © 2026 schelter87
 
 1. Download from https://download.geonames.org/export/dump/ and extract into one folder: `cities15000.zip`, `alternateNamesV2.zip` (about 200 MB, about 800 MB extracted) and `admin1CodesASCII.txt`.
 2. Run `node tools/build-cities.mjs <folder>` (Node.js 18 or later, no other packages). The script only replaces the area between the two markers in `index.html`.
+
+### Changing the display settings
+
+The display settings code is an identical block in `index.html` and `about.html` (between `<!-- EP-DISPLAY BEGIN -->` and `<!-- EP-DISPLAY END -->`), because the Content Security Policy does not allow script files. Only edit it in `index.html`, then run `node tools/sync-display.mjs`; `node tools/sync-display.mjs --check` checks that both blocks are identical.
